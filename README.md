@@ -13,6 +13,9 @@
 │   ├── references/industry-matrix.md # 六大行業適配 + HKFRS/CAS 校準
 │   ├── references/report-blueprint.md# 8+1 報告模組藍圖與視覺鐵律
 │   └── scripts/verify_financials.py  # 確定性核驗：四大會計恆等式、單季倒推、TTM、五道紅線、現金流八型
+├── skills/fetch-financial-reports/
+│   ├── SKILL.md                      # 披露易財報下載 SOP（與張氏管線銜接）
+│   └── scripts/fetch_reports.py     # 確定性下載器：檢索分類去重下載 + 新公司骨架
 └── agents/
     ├── zhang-extractor.md   # 財報 PDF → 結構化 JSON + 恆等式核驗
     ├── zhang-forensic.md    # 張氏法證：資產重構、母子公司對比、附註深挖
@@ -59,7 +62,7 @@ cd cheungstock && ./install.sh
 
 ## 依賴
 
-- **必需**：python3（標準庫即可，零第三方依賴）
+- **必需**：python3（標準庫即可，零第三方依賴）、curl（披露易財報下載用）
 - **PDF 解析**：`mineru-open-api` 雲端 CLI（已認證；10MB／20 頁每批，超頁財報分批處理）
 - **A 股行情 MCP**：`uvx akshare-one-mcp`（uv 已裝即用；本機 uvx 0.13.8 實測可用）
 - **可選**：`npx playwright install chromium`（高保真 PDF 匯出；未裝時 zhang-visualizer 自動跳過）
