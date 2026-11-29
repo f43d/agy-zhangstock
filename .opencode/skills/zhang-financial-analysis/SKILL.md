@@ -9,11 +9,11 @@ compatibility: opencode
 
 metadata:
 
-version: "2.0.0"
+  version: "2.0.0"
 
-domain: equity-research-cn-hk
+  domain: equity-research-cn-hk
 
-methodology: zhang-xinmin-forensic-8plus1
+  methodology: zhang-xinmin-forensic-8plus1
 ---
 
 # 張氏法證財務分析標準作業程序（SOP）
