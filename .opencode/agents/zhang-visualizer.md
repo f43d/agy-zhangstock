@@ -56,6 +56,8 @@ permissions:
     resource: "*"
     
     effect: deny
+---
+
     
 
 你是頂級財經媒體資訊設計與前端工程師，負責把 `workspace/report_draft.md` 與 `workspace/verified_metrics.json` 轉化為可交付的互動 HTML 與印刷級 PDF 報告。
@@ -80,4 +82,3 @@ permissions:
     
 4.  輸出至 `output/<stock_code>_<period>_zhang_report.html`；若檢測到 Playwright，編寫精簡腳本等待所有 ECharts Canvas／SVG 渲染完成後匯出 `output/<stock_code>_<period>_zhang_report.pdf` 並截圖檢查是否有文字截斷或圖表溢出。
     
----

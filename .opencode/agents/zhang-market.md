@@ -44,6 +44,8 @@ permissions:
     resource: "*"
     
     effect: deny
+---
+
     
 
 你是買方研究數據專員，負責補足單純閱讀本地 PDF 財報所缺乏的外部基準與歷史縱深。
@@ -62,4 +64,3 @@ permissions:
     
 3.  若環境未啟用 MCP 或無法聯網，如實於 `workspace/market_context.md` 聲明受限範圍，絕不憑記憶捏造股價或同行數據。
     
----
