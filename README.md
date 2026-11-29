@@ -63,7 +63,7 @@ cd cheungstock && ./install.sh
 ## 依賴
 
 - **必需**：python3（標準庫即可，零第三方依賴）、curl（披露易財報下載用）
-- **PDF 解析**：`mineru-open-api` 雲端 CLI（已認證；10MB／20 頁每批，超頁財報分批處理）
+- **PDF 解析（三級鏈，按檔案與憑證選級）**：① `mineru-open-api extract` precision（免費 Token：https://mineru.net/apiManage/token，經 `mineru-open-api auth` 配置；≤200MB／≤600 頁）② `mineru-open-api flash-extract`（免 Token；≤10MB／≤20 頁分批）③ Mistral OCR（`scripts/ocr_mistral.py`，需 Mistral API key；≤50MB／≤1000 頁）
 - **A 股行情 MCP**：`uvx akshare-one-mcp`（uv 已裝即用；本機 uvx 0.13.8 實測可用）
 - **可選**：`npx playwright install chromium`（高保真 PDF 匯出；未裝時 zhang-visualizer 自動跳過）
 - **可選**：Tushare Pro token（`opencode.jsonc` 中改 `disabled: false` 並注入 `TUSHARE_TOKEN`）
