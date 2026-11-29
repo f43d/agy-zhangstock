@@ -1,0 +1,64 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // 主會話預設採用長文與中文敘事最強的旗艦模型（已按本機 opencode models 核實替換）
+  // 報告原文：anthropic/claude-opus-5-5
+  "model": "baidu-qianfan-tokenplan/deepseek-v4-pro-0813",
+
+  // 顯式掛載專案級與全域級技能目錄（本機全域技能目錄實測為 ~/.agents/skills）
+  "skills": [
+    "./.opencode/skills",
+    "~/.agents/skills"
+  ],
+
+  // 啟用上下文自動壓縮保護，防止百頁財報撐爆主會話
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 40000
+    },
+    "buffer": 20000
+  },
+
+  // OpenCode V2 原生 MCP 服務器配置（使用 mcp.servers 與 disabled 字段）
+  "mcp": {
+    "timeout": {
+      "catalog": 30000,
+      "execution": 60000
+    },
+    "servers": {
+      // 免費 A 股行情、估值與財務報表雙源 MCP（透過 uvx 即開即用）
+      // 本機實測：uv 已安裝（~/.local/bin/uvx），uvx akshare-one-mcp 啟動成功，維持報告原文啟用
+      "akshare-one": {
+        "type": "local",
+        "command": ["uvx", "akshare-one-mcp"],
+        "disabled": false
+      },
+      // 若持有 Tushare Pro 積分，可將 disabled 改為 false 並注入環境變數 TUSHARE_TOKEN
+      "tushare": {
+        "type": "local",
+        "command": ["python3", "/path/to/tushare_MCP/server.py", "--stdio"],
+        "environment": {
+          "TUSHARE_TOKEN": "{env:TUSHARE_TOKEN}"
+        },
+        "disabled": true
+      }
+    }
+  },
+
+  // V2 有序權限陣列：寬規則在前，例外在後，最後匹配生效
+  "permissions": [
+    { "action": "skill", "resource": "*", "effect": "allow" },
+    { "action": "subagent", "resource": "*", "effect": "deny" },
+    { "action": "subagent", "resource": "zhang-extractor", "effect": "allow" },
+    { "action": "subagent", "resource": "zhang-forensic", "effect": "allow" },
+    { "action": "subagent", "resource": "zhang-market", "effect": "allow" },
+    { "action": "subagent", "resource": "zhang-visualizer", "effect": "allow" },
+    { "action": "subagent", "resource": "zhang-auditor", "effect": "allow" },
+    // 禁止任何代理私自讀取 .env 敏感憑證或執行危險刪除指令
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf*", "effect": "deny" },
+    // 安裝第三方技能前強制彈窗請用戶審批
+    { "action": "shell", "resource": "npx skills add*", "effect": "ask" }
+  ]
+}
