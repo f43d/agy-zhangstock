@@ -49,7 +49,7 @@ metadata:
         
     -   中港行情與財務 MCP（`akshare-one-mcp`、`tushare`、`firecrawl`）
         
-    -   本機 PDF 解析三級鏈（按檔案大小與憑證可用性逐級選擇）：① `mineru-open-api extract`（precision，需 `mineru-open-api auth` 配置 Token，≤200MB／≤600頁，表格公式完整保真）② `mineru-open-api flash-extract`（免 Token，≤10MB／≤20頁，表格為佔位符）③ `scripts/ocr_mistral.py`（Mistral OCR，需 `MISTRAL_API_KEY` 環境變數或 `~/.secrets/mistral_api_key`，≤50MB／≤1000頁，表格 markdown 級；憑證不寫入倉庫不進對話）。`playwright`（可選，`npx playwright install chromium`）
+    -   本機 PDF 解析三級鏈（①為首選，②為恆等式不過時的自動重抽層）：① `scripts/ocr_mistral.py`（Mistral OCR 首選，整份一次處理 ≤50MB／≤1000頁、輸出帶 `<!-- page N -->` 頁碼標記、$4/千頁約 $1.6/份年報；憑證從 `MISTRAL_API_KEY` 或 `~/.secrets/mistral_api_key` 讀取，不寫入倉庫不進對話）② `mineru-open-api extract`（precision，需 `mineru-open-api auth` 配置 Token，≤200MB／≤600頁，表格公式保真度最高 — **Mistral 抽取結果經 verify_financials.py 恆等式 FAIL 時自動改用本級重抽同一份**）③ `mineru-open-api flash-extract`（免 Token，≤10MB／≤20頁，表格為佔位符）。`playwright`（可選，`npx playwright install chromium`）
         
 2.  **複用與外部推薦**：若已安裝上述相輔相成之技能（例如 `stop-slop` 或 `frontend-design`），直接在對應階段調用其指令規範。若缺少關鍵能力（如行情 MCP 或信息圖工具），透過 `websearch` 或檢索 `skills.sh`（`npx skills find`）向用戶提供精簡推薦清單與安裝命令；**嚴禁在未經用戶明確授權前自動安裝任何第三方 Skill 或 MCP**。
     
@@ -62,7 +62,7 @@ metadata:
     
 3.  **派遣 `@zhang-extractor` 子代理**：
     
-    -   PDF 解析（本機適配，三級鏈）：①檔案 ≤200MB 且已配置 MinerU Token → `mineru-open-api extract <pdf> -o <目錄> -f md`；②小檔（≤10MB／≤20 頁）無 Token → `mineru-open-api flash-extract <pdf>`，**超過 20 頁須按 20 頁分批**（`--pages N-M`），每批輸出檔名帶 `_p{N-M}` 後綴防覆蓋後合併；③大檔無 MinerU Token → `python3 .opencode/skills/zhang-financial-analysis/scripts/ocr_mistral.py --input <pdf> --output workspace/<代碼>_<期間>_ocr.md`（Mistral OCR ≤50MB／≤1000頁，表格保真度中等，**必須以 verify_financials.py 恆等式核驗兜底**）。將財報三表及關鍵附註抽取為結構化 JSON（`workspace/raw_extracted.json`），記錄原始單位乘數（`unit_multiplier`，元=1、千元=1000、萬元=10000、百萬元=1000000）與頁碼（Mistral 輸出含 `<!-- page N -->` 標記，頁碼引用從中讀取）。（報告原文：MinerU（GPU 優先）→ Docling（CPU 優先）→ `pdfplumber`/`PyMuPDF`）
+    -   PDF 解析（本機適配，三級鏈，①為首選）：①整份一次處理 → `python3 .opencode/skills/zhang-financial-analysis/scripts/ocr_mistral.py --input <pdf> --output workspace/<代碼>_<期間>_ocr.md`（Mistral OCR ≤50MB／≤1000頁，輸出含 `<!-- page N -->` 頁碼標記）→ 抽取後跑 verify_financials.py，**恆等式 FAIL 時自動改用第②級重抽同一份**；② `mineru-open-api extract <pdf> -o <目錄> -f md`（precision，表格保真度最高）；③小檔無憑證 → `mineru-open-api flash-extract <pdf>`（≤10MB／≤20 頁，超 20 頁須按 20 頁分批 `--pages N-M`、輸出檔名帶 `_p{N-M}` 後綴防覆蓋後合併）。將財報三表及關鍵附註抽取為結構化 JSON（`workspace/raw_extracted.json`），記錄原始單位乘數（`unit_multiplier`，元=1、千元=1000、萬元=10000、百萬元=1000000）與頁碼（從 Mistral 的 `<!-- page N -->` 標記或 MinerU 輸出讀取）。（報告原文：MinerU（GPU 優先）→ Docling（CPU 優先）→ `pdfplumber`/`PyMuPDF`）
         
     -   執行 `python3 .opencode/skills/zhang-financial-analysis/scripts/verify_financials.py --input workspace/raw_extracted.json --output workspace/verified_metrics.json`。
         

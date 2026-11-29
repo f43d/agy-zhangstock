@@ -18,13 +18,13 @@
 - **綁定邏輯**：沿用本機全域 opencode.jsonc 既有路由慣例 — orchestrator `deepseek-v4-pro-0813`（1M context，長文中文敘事）、executor `deepseek-v4.1-flash-1017`（便宜快速、機械工作）、reviewer `glm-5.3`（與 DeepSeek **異構**交叉核驗）。報告的硬性要求「審計者與主編必須跨廠家」由 zhang-auditor(glm) vs 主編(deepseek) 滿足；forensic 與主編同模型（深度推理用途相同）。
 - **可逆性**：完全可逆 — 原文 ID 以 `# 報告原文：...` 註釋保留在每個 `model:` 行；日後加入 Gemini API 或其他供應商後直接換字段值即可。
 
-## 2. PDF 解析路徑：三級鏈（MinerU precision → MinerU flash → Mistral OCR）
+## 2. PDF 解析路徑：三級鏈（Mistral OCR 首選 → MinerU precision 重抽 → MinerU flash）
 
 - **報告原文**：本地降級鏈 MinerU（GPU 優先）→ Docling（CPU 優先）→ pdfplumber／PyMuPDF。
-- **本機現實**：本地解析三者皆不可裝（無 GPU、無 pip）；雲端 CLI `mineru-open-api` 已裝（`~/.local/node/bin/`）。flash-extract 免認證但限 ≤10MB／≤20 頁；precision（`extract`）需免費 Token（`mineru-open-api auth` 交互配置，https://mineru.net/apiManage/token），≤200MB／≤600 頁。
-- **適配（2026-11-29 滙豐實戰後升級）**：實戰暴露「大檔無 Token」斷檔（滙豐年報 18.6MB／377 頁超 flash 上限），加入第 3 級 `scripts/ocr_mistral.py`（Mistral OCR：POST /v1/ocr、base64 上傳、`table_format: markdown`，≤50MB／≤1000 頁；憑證從 `MISTRAL_API_KEY` 或 `~/.secrets/mistral_api_key` 讀取，不寫入倉庫不進對話）。選擇規則寫入 SKILL.md Phase 1 與 zhang-extractor.md 步驟 1；原降級鏈以括號註釋保留。zhang-extractor permissions 已含 `python3 *` allow（Mistral 腳本經 python3 調用）與 `mineru-open-api *` allow。
-- **表格保真度分級**：MinerU precision（完整）> flash（佔位符）／Mistral OCR（markdown 級）；後兩級產出必須經 verify_financials.py 恆等式核驗兜底。
-- **可逆性**：可逆 — 裝回本地 MinerU/Docling 後刪除適配文字、按註釋還原。
+- **本機現實**：本地解析三者皆不可裝（無 GPU、無 pip）；雲端可用兩服務 — `mineru-open-api`（`~/.local/node/bin/`，flash 免認證 ≤10MB／≤20 頁；precision（`extract`）需免費 Token，≤200MB／≤600 頁）與 Mistral OCR（POST /v1/ocr、base64、`table_format: markdown`，≤50MB／≤1000 頁，$4/千頁）。
+- **適配（2026-11-29 兩輪演進）**：初版以 flash 為主；滙豐實戰暴露「大檔無 Token」斷檔後加入 Mistral OCR 第 3 級；經費用評估（$4/千頁 → 一份 377 頁年報 $1.51、五間公司一年約 $10）與用戶拍板後**反轉為 Mistral 首選**。最終鏈：① Mistral OCR（`scripts/ocr_mistral.py`，整份一次處理、`<!-- page N -->` 頁碼標記、憑證從 `MISTRAL_API_KEY` 或 `~/.secrets/mistral_api_key` 讀取不進倉不進對話）→ ② 恆等式 FAIL 時自動改用 `mineru-open-api extract` precision 重抽（表格保真度最高、免費）→ ③ flash（無憑證小檔）。降級觸發是確定性的：`verify_financials.py` 退出碼 2（恆等式 FAIL），非模型主觀判斷。
+- **選擇邏輯**：錯誤探測交給恆等式腳本（張氏「禁止心算」精神）；Mistral 的 markdown 級表格若導致數字錯位，恆等式會 FAIL，自動落到保真度更高的 MinerU precision。
+- **可逆性**：可逆 — 選擇規則全寫在 SKILL.md Phase 1 與 zhang-extractor.md 步驟 1 的文字層，換環境時按括號註釋的報告原文還原。
 
 ## 3. akshare-one MCP：維持報告原文啟用（適配撤銷記錄）
 
