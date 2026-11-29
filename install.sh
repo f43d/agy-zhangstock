@@ -4,7 +4,7 @@
 # 安裝目標：
 #   skill  → ~/.agents/skills/zhang-financial-analysis/   （本機全域技能註冊目錄）
 #   agents → ~/.config/opencode/agents/zhang-*.md        （OpenCode V2 全域 agents 目錄）
-# 說明：全域副本中 SKILL.md 內的腳本路徑會由 .opencode/... 改寫為 ~/.agents/skills/...
+#   說明：全域副本中 SKILL.md 與 zhang-extractor.md 內的腳本路徑會由 .opencode/... 改寫為 ~/.agents/skills/...
 #       （repo 內保持報告原文，單一真相；重跑本腳本即重新同步全域副本）
 set -euo pipefail
 
@@ -34,14 +34,16 @@ cp "$SKILL_SRC/references/industry-matrix.md" "$SKILL_DST/references/industry-ma
 cp "$SKILL_SRC/references/report-blueprint.md" "$SKILL_DST/references/report-blueprint.md"
 cp "$SKILL_SRC/scripts/verify_financials.py" "$SKILL_DST/scripts/verify_financials.py"
 
-# 2. 全域副本：腳本路徑 .opencode/... → ~/.agents/skills/...（repo 原文不動）
-sed -i 's|python3 \.opencode/skills/zhang-financial-analysis/scripts/verify_financials\.py|python3 ~/.agents/skills/zhang-financial-analysis/scripts/verify_financials.py|g' \
-  "$SKILL_DST/SKILL.md"
-
-# 3. 五個 subagent
+# 2. 五個 subagent
 mkdir -p "$AGENTS_DST"
 for a in extractor forensic market visualizer auditor; do
   cp "$AGENTS_SRC/zhang-$a.md" "$AGENTS_DST/zhang-$a.md"
 done
+
+# 3. 全域副本：腳本路徑 .opencode/... → ~/.agents/skills/...（repo 原文不動）
+#    同時改寫 SKILL.md 與 zhang-extractor.md（兩檔內含該命令引用）
+sed -i 's|python3 \.opencode/skills/zhang-financial-analysis/scripts/verify_financials\.py|python3 ~/.agents/skills/zhang-financial-analysis/scripts/verify_financials.py|g' \
+  "$SKILL_DST/SKILL.md" \
+  "$AGENTS_DST/zhang-extractor.md"
 
 echo "[OK] 全域安裝完成。新會話（或 opencode 熱載入）後生效。"

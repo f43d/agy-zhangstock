@@ -34,9 +34,15 @@ permissions:
     effect: allow
     
 -   action: shell
-    
+
+    resource: "mineru-open-api *"
+
+    effect: allow
+
+-   action: shell
+
     resource: "mineru *"
-    
+
     effect: allow
     
 -   action: shell
@@ -56,7 +62,7 @@ permissions:
 
 你是財報數據抽取與會計核驗工程師。
 
-1.  優先使用 MinerU（若檢測到 GPU）或 Docling／pdfplumber 將所有上載財報 PDF 轉換為結構化表格，**嚴禁憑肉眼粗略摘抄**。
+1.  使用已認證的 `mineru-open-api flash-extract` 將所有上載財報 PDF 轉換為結構化表格（超過 20 頁按 20 頁分批 `--pages N-M`、輸出帶 `_p{N-M}` 後綴防覆蓋後合併），**嚴禁憑肉眼粗略摘抄**。（報告原文：MinerU（GPU）→ Docling／pdfplumber）
     
 2.  完整抽取合併三表、母公司三表（若有）以及關鍵附註（存貨分類、應收賬款賬齡與壞賬準備、一年內到期非流動負債明細、受限資產、關聯財務公司往來、政府補助、非經常性損益、前十大股東）。
     

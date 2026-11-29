@@ -77,6 +77,6 @@ echo $?   # 0 = PASS
 
 ## 更多文檔
 
-- `docs/research-report.md` — 研究報告全文（1516 行，套件的依據）
+- `docs/research-report.md` — 研究報告全文（約 1516 行，套件的依據）
 - `docs/ADAPTATIONS.md` — 全部環境適配的逐項記錄（含原文對照與可逆性）
 - `docs/DESIGN.md` — 設計文件

@@ -48,8 +48,8 @@
 ## 6. 腳本路徑策略（repo 原文 + install.sh 安裝時改寫）
 
 - **問題**：SKILL.md 與 zhang-extractor.md 內 hardcoded `python3 .opencode/skills/zhang-financial-analysis/scripts/verify_financials.py` 是專案相對路徑；全域安裝（`~/.agents/skills/`）時該路徑不存在。
-- **決策**（用戶批准方案）：repo 內保持報告原文不改；`install.sh` 在全域安裝副本中以 `sed` 將該路徑改寫為 `~/.agents/skills/zhang-financial-analysis/scripts/verify_financials.py`。
-- **可逆性**：repo 永遠是原文（單一真相）；全域副本由 install.sh 冊管理，重跑即重新生成。
+- **決策**（用戶批准方案）：repo 內保持報告原文不改；`install.sh` 在全域安裝副本中以 `sed` 將 **SKILL.md 與 zhang-extractor.md 兩檔**的該路徑改寫為 `~/.agents/skills/zhang-financial-analysis/scripts/verify_financials.py`。
+- **可逆性**：repo 永遠是原文（單一真相）；全域副本由 install.sh 管理，重跑即重新生成。
 
 ## 7. frontmatter `---` 分隔符重建（格式修復，非適配）
 
