@@ -1,0 +1,9 @@
+# Scratch analysis workspace (per-run data, not part of the kit)
+workspace/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local ledger scratch
+.superpowers/
