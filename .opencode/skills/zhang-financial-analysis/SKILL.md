@@ -58,7 +58,7 @@ metadata:
 
 1.  **盤點用戶上載檔案**：掃描工作區所有財報 PDF，建立時間軸清單（標的代碼、名稱、上市地 A 股／港股／A+H、會計準則 CAS／HKFRS、報告類型 FY／H1／Q1／Q3／快報、覆蓋期間）。
     
-2.  **識別行業並載入專屬規則**：根據主營業務判定所屬行業，**強制調用 `read` 工具載入 `references/industry-matrix.md`** 中對應行業的指標替換、禁止項與專屬排雷清單（支援：製造硬科技、銀行、電訊與公用事業、高速與快遞物流、房地產與建築基建、白酒消費／醫藥／SaaS，及港股 HKFRS 校準規則）。
+2.  **識別行業並載入專屬規則**：根據主營業務判定所屬行業，**強制調用 `read` 工具載入 `references/industry-matrix.md`** 中對應行業的指標替換、禁止項與專屬排雷清單（支援：製造硬科技、銀行、電訊與公用事業、高速與快遞物流、房地產與建築基建、白酒消費／醫藥／SaaS，及港股 HKFRS 校準規則）；並**載入第 8 模組「補充法證透鏡」**（銀行資本質量、保險索賠三角、地產重估分解、聯營分類轉換、處置、負債三分法、週期 mid-cycle、收入五警號等），按標的行業／情境套用；其中**「8K 觸發式選配（P2）」由主代理依標的行業與業務特徵自動匹配並啟用（科技/高股份支付→稀釋調整；長壽命公用→fade/現行成本；收入或準備異常→預設 checklist），無需向用戶提問**，命中與否均於報告附錄註明。
     
 3.  **派遣 `@zhang-extractor` 子代理**：
     
@@ -90,7 +90,7 @@ metadata:
 
 ### Phase 3：主報告撰寫與可視化製作
 
-1.  **載入報告藍圖**：主代理讀取 `references/report-blueprint.md`、`workspace/verified_metrics.json`、`workspace/forensic_findings.md` 與 `workspace/market_context.md`。
+1.  **載入報告藍圖**：主代理讀取 `references/report-blueprint.md`、`workspace/verified_metrics.json`、`workspace/forensic_findings.md` 與 `workspace/market_context.md`（含藍圖第八節「估值錨與盈利質量計算紀律」：經濟利潤錨、成長質量、ROTE 三口徑、應計分型、對沖/幣種、mid-cycle）。
     
 2.  **撰寫深度分析正文（`workspace/report_draft.md`）** — **必須嚴格遵循 `references/report-blueprint.md` 之「通俗版寫作規範 v2」**：
 
