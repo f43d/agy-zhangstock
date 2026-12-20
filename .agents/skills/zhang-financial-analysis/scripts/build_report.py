@@ -71,21 +71,79 @@ def is_sep(row):
     return all(re.fullmatch(r":?-{2,}:?", c or "-") for c in row)
 
 
-def table_html(rows, cls="", head=True):
+_NUM_UNIT_RE = re.compile(
+    r"^[+＋−-]?\s*(?:US\$|HK\$|RMB|CNY|¥|\$)?\s*"
+    r"[\d,]+(?:\.\d+)?\s*"
+    r"(?:%|pp|[xX]|倍|億|萬|千|百萬|十億|天|元|港仙|美仙|股|億股|萬股)?"
+    r"(?:（[^）]{1,6}）|\([^)]{1,6}\))?$"
+)
+_NEG_NUM_RE = re.compile(
+    r"^[−-]\s*(?:US\$|HK\$|RMB|CNY|¥|\$)?\s*[\d,]"
+)
+_PLACEHOLDER_RE = re.compile(r"^(?:|[—–-]+|n/a|N/A)$")
+
+
+def _strip_md(c: str) -> str:
+    t = (c or "").strip()
+    if len(t) >= 4 and t.startswith("**") and t.endswith("**"):
+        t = t[2:-2].strip()
+    if len(t) >= 2 and t.startswith("`") and t.endswith("`"):
+        t = t[1:-1].strip()
+    return t
+
+
+def _is_numeric_cell(c: str) -> bool:
+    return bool(_NUM_UNIT_RE.fullmatch(_strip_md(c)))
+
+
+def _is_placeholder(c: str) -> bool:
+    return bool(_PLACEHOLDER_RE.fullmatch(_strip_md(c)))
+
+
+def _is_negative_cell(c: str) -> bool:
+    return bool(_NEG_NUM_RE.match(_strip_md(c)))
+
+
+def table_html(rows, cls="", head=True, aligns=None):
     out = [f'<table class="{cls}">' if cls else "<table>"]
+    body = rows[1:] if (head and rows) else rows
+    ncols = max((len(r) for r in rows), default=0)
+
+    # 欄級對齊判定：整欄統一右對齊（含表頭 th.num、粗體數字、負數與佔位符），
+    # 混合敘述文字欄則整欄統一左對齊，杜絕同欄左右跳動與表頭錯位。
+    col_is_num = [False] * ncols
+    for j in range(ncols):
+        if aligns and j < len(aligns) and aligns[j] in ("left", "right"):
+            col_is_num[j] = (aligns[j] == "right")
+            continue
+        if j == 0:
+            col_is_num[j] = False
+            continue
+        non_ph = [r[j] for r in body if j < len(r) and not _is_placeholder(r[j])]
+        if non_ph and all(_is_numeric_cell(c) for c in non_ph):
+            col_is_num[j] = True
+
     if head and rows:
-        out.append("<thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in rows[0]) + "</tr></thead>")
-        body = rows[1:]
-    else:
-        body = rows
+        ths = []
+        for j, c in enumerate(rows[0]):
+            k = ' class="num"' if (j < ncols and col_is_num[j]) else ""
+            ths.append(f"<th{k}>{inline(c)}</th>")
+        out.append("<thead><tr>" + "".join(ths) + "</tr></thead>")
+
     out.append("<tbody>")
     for r in body:
         tds = []
-        for c in r:
-            klass = "num" if re.fullmatch(r"[-+]?[\d,\.]+%?x?倍?", c or "") else ""
-            if re.match(r"^[-−]\s?[\d,]", c):
-                klass = "neg"
-            tds.append(f'<td class="{klass}">{inline(c)}</td>' if klass else f"<td>{inline(c)}</td>")
+        for j, c in enumerate(r):
+            classes = []
+            if j < ncols and col_is_num[j]:
+                classes.append("num")
+            is_neg = _is_negative_cell(c) and _is_numeric_cell(c)
+            if is_neg:
+                classes.append("neg")
+            # td.neg 已設 font-weight:700；移除外層重複 ** 以免 strong{color:var(--ink)} 蓋掉紅色語義
+            cell_txt = _strip_md(c) if (is_neg and (c or "").strip().startswith("**") and (c or "").strip().endswith("**")) else c
+            klass = " ".join(classes)
+            tds.append(f'<td class="{klass}">{inline(cell_txt)}</td>' if klass else f"<td>{inline(cell_txt)}</td>")
         out.append("<tr>" + "".join(tds) + "</tr>")
     out.append("</tbody></table>")
     return "\n".join(out)
@@ -210,9 +268,18 @@ def convert(md, charts):
         # tables / special grids
         if s.startswith("|"):
             rows = []
+            aligns = None
             while i < len(lines) and lines[i].strip().startswith("|"):
-                rows.append(cells(lines[i])); i += 1
-            rows = [r for r in rows if not is_sep(r)]
+                r_cells = cells(lines[i])
+                if is_sep(r_cells) and aligns is None:
+                    aligns = [
+                        "right" if (c.endswith(":") and not c.startswith(":"))
+                        else ("left" if (c.startswith(":") and not c.endswith(":")) else None)
+                        for c in r_cells
+                    ]
+                else:
+                    rows.append(r_cells)
+                i += 1
             prev = out[-1] if out else ""
             marker = prev.replace("<!--", "").replace("-->", "").strip() if prev.startswith("<!--") else ""
             if marker == "kpi":
@@ -222,7 +289,7 @@ def convert(md, charts):
             elif marker == "terms":
                 out.pop(); out.append(terms_html(rows))
             else:
-                out.append(table_html(rows))
+                out.append(table_html(rows, aligns=aligns))
             continue
 
         # explicit grid markers
