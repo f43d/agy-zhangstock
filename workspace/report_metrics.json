@@ -1,0 +1,197 @@
+{
+  "ttm_to_2026_09_30": {
+    "revenue_usd_m": 100973.0,
+    "cogs_usd_m": 84791.8,
+    "ocf_usd_m": 3251.7,
+    "capex_usd_m": 1777.3,
+    "adj_parent_profit_usd_m": 3583.3
+  },
+  "working_capital_days": {
+    "FY2025": {
+      "inventory_days": 49.9,
+      "receivable_days": 54.5,
+      "payable_days": 75.4,
+      "cash_conversion_cycle_days": 29.0
+    },
+    "FY2026": {
+      "inventory_days": 60.9,
+      "receivable_days": 64.0,
+      "payable_days": 99.9,
+      "cash_conversion_cycle_days": 24.9
+    },
+    "TTM_to_2026H1": {
+      "inventory_days": 88.6,
+      "receivable_days": 72.2,
+      "payable_days": 123.4,
+      "cash_conversion_cycle_days": 37.5
+    }
+  },
+  "per_share_and_valuation": {
+    "shares_outstanding": 12826044682,
+    "mktcap_hkd_bn": 242.67,
+    "mktcap_usd_bn": 31.111,
+    "adj_ttm_profit_usd_m": 3583.3,
+    "reported_ttm_parent_usd_m": -182.1,
+    "bvps_hkd": 3.887,
+    "pb_x": 4.87,
+    "tnav_per_share_hkd": -0.135,
+    "goodwill_plus_trademark_usd_m": 6613.0,
+    "tangible_equity_usd_m": -2491.4,
+    "goodwill_pct_of_assets": 8.65,
+    "adj_ttm_eps_usd": 0.2324,
+    "adj_ttm_eps_hkd": 1.813,
+    "pe_on_adj_ttm_x": 10.44,
+    "fully_diluted_shares_m": 15723.3,
+    "fully_diluted_shares_incl_2033_m": 16161.7,
+    "dilution_pct_so_far": 22.6,
+    "adj_ttm_eps_fully_diluted_hkd": 1.778,
+    "pe_on_fully_diluted_adj_x": 10.64,
+    "roe_reported_ttm_pct": -2.8,
+    "roe_adj_ttm_pct": 56.1,
+    "roe_adj_ttm_ex_warrant_liab_pct": 35.5,
+    "ev_usd_bn_fully_diluted": 38.0,
+    "ev_over_adj_ebit_ttm_x": 7.31,
+    "p_fcf_ttm_x": 21.1,
+    "fcf_conversion_ttm_pct": 41.1,
+    "adj_ttm_eps_basic_hkd": 2.179,
+    "pe_on_adj_ttm_basic_x": 8.68,
+    "pe_note": "pe_on_adj_ttm_basic_x = 基本股數口徑；pe_on_fully_diluted_adj_x = 全稀釋口徑（含認股權證及 2028 債券轉股）"
+  },
+  "cash_quality": {
+    "FY2025_ocf_over_adj": 0.76,
+    "FY2026_ocf_over_adj": 1.96,
+    "H1FY2026_ocf_over_adj": 3.07,
+    "H1FY2027_ocf_over_adj": 0.82,
+    "TTM_ocf_over_adj": 0.91,
+    "FY2026_fcf_usd_m": 2164.7,
+    "H1FY2027_fcf_usd_m": 1206.6,
+    "TTM_fcf_usd_m": 1474.4,
+    "FY2026_capex_over_dna": 1.37,
+    "TTM_capex_over_dna": 1.31
+  },
+  "working_capital_cash_drag_h1fy2027": {
+    "inventory_change_usd_m": 8870.4,
+    "receivables_change_usd_m": 7389.3,
+    "payables_change_usd_m": 14108.8,
+    "net_wc_cash_absorbed_usd_m": 2150.9
+  },
+  "receivables_ageing": {
+    "over_90d_hkd": {
+      "2026-03-31": 589663,
+      "2026-09-30": 1534141,
+      "change_pct": 160.2
+    },
+    "overdue_net": {
+      "2026-03-31": 590155,
+      "2026-09-30": 1359740,
+      "change_pct": 130.4
+    },
+    "loss_allowance": {
+      "2026-03-31": 203536,
+      "2026-09-30": 364901
+    },
+    "overdue_share_of_ar_pct": {
+      "2026-03-31": 4.18,
+      "2026-09-30": 7.0
+    }
+  },
+  "five_year": {
+    "revenue": {
+      "FY2022": 71618216,
+      "FY2023": 61946854,
+      "FY2024": 56863784,
+      "FY2025": 69076968,
+      "FY2026": 83074555
+    },
+    "pbt": {
+      "FY2022": 2767731,
+      "FY2023": 2135987,
+      "FY2024": 1365454,
+      "FY2025": 1480870,
+      "FY2026": 2669908
+    },
+    "net_parent": {
+      "FY2022": 2029818,
+      "FY2023": 1607722,
+      "FY2024": 1010506,
+      "FY2025": 1384445,
+      "FY2026": 1911951
+    },
+    "eps_basic_us_c": {
+      "FY2022": 17.45,
+      "FY2023": 13.5,
+      "FY2024": 8.41,
+      "FY2025": 11.3,
+      "FY2026": 15.63
+    },
+    "total_assets": {
+      "FY2022": 44510444,
+      "FY2023": 38920057,
+      "FY2024": 38750954,
+      "FY2025": 44230812,
+      "FY2026": 57129094
+    },
+    "net_assets": {
+      "FY2022": 5394701,
+      "FY2023": 6047021,
+      "FY2024": 6081187,
+      "FY2025": 6659917,
+      "FY2026": 8443613
+    },
+    "roe_pct": {
+      "FY2022": 37.6,
+      "FY2023": 26.6,
+      "FY2024": 16.6,
+      "FY2025": 20.8,
+      "FY2026": 22.6
+    },
+    "revenue_yoy_pct": {
+      "FY2023": -13.5,
+      "FY2024": -8.2,
+      "FY2025": 21.5,
+      "FY2026": 20.3
+    }
+  },
+  "scenarios": {
+    "bear": {
+      "assumption": "AI 伺服器毛利回落＋PC 成本受壓；經調整年度利潤 US$2.0bn、10x、全稀釋",
+      "price_hkd": 9.9
+    },
+    "base": {
+      "assumption": "AI 伺服器盈利可持續但增速放緩；US$3.6bn、12x、全稀釋",
+      "price_hkd": 21.4
+    },
+    "bull": {
+      "assumption": "訂單儲備兌現、ISG 利潤率企穩 9%＋；US$5.0bn、14x、全稀釋",
+      "price_hkd": 34.7
+    }
+  },
+  "adjusted_profit_reported": {
+    "FY2025": 1441291,
+    "FY2026": 2048739,
+    "H1FY2026": 901089,
+    "H1FY2027": 2435694
+  },
+  "extra": {
+    "tax_rate_on_adj_pretax_h1_pct": 20.19,
+    "rd_pct_rev_h1": 2.58,
+    "isg_margin_h1_pct": 9.41,
+    "idg_margin_h1_pct": 7.07,
+    "ssg_margin_h1_pct": 25.12,
+    "isg_margin_fy26_pct": 0.38,
+    "idg_margin_fy26_pct": 7.16,
+    "ssg_margin_fy26_pct": 22.35,
+    "core_gross_minus_3exp_usd_k": 3918688,
+    "core_after_recurring_other_usd_k": 3373557,
+    "core_after_finance_usd_k": 2933211,
+    "interest_cover_core_h1_x": 7.87,
+    "adj_op_ttm_usd_m": 5196.3,
+    "net_cash_company_usd_m": 530.2,
+    "net_debt_incl_warrant_usd_m": 3161.4,
+    "net_debt_incl_warrant_lease_usd_m": 3539.4,
+    "adj_eps_fy26_hkd": 1.288,
+    "payout_ratio_fy26_pct": 32.8,
+    "div_yield_fy26_pct": 2.23,
+    "rev_per_employee_usd_k": 1342.7
+  }
+}

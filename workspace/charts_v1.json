@@ -1,0 +1,813 @@
+{
+ "fig1": {
+  "title": "圖 1｜生意做大了多少？（收入，億美元）",
+  "height": 200,
+  "tell": "收入由 2024 全年 569 億的低谷，兩年內升到近 12 個月的 1,010 億，全靠伺服器業務接手；曲線不是穩定增長，而是斷層式跳升。",
+  "source": "資料來源：2025/26 年報第 267 頁五年財務摘要；近 12 個月＝2026 全年＋2026 年 4–9 月−2025 年 4–9 月。",
+  "option": {
+   "animation": false,
+   "textStyle": {
+    "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+   },
+   "color": [
+    "#1A73E8",
+    "#12B5CB",
+    "#FA903E",
+    "#1E8E3E",
+    "#D93025",
+    "#9AA0A6"
+   ],
+   "grid": {
+    "left": 64,
+    "right": 30,
+    "top": 26,
+    "bottom": 34
+   },
+   "xAxis": {
+    "type": "category",
+    "axisLabel": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+     "fontSize": 11
+    },
+    "data": [
+     "2022 全年",
+     "2023 全年",
+     "2024 全年",
+     "2025 全年",
+     "2026 全年",
+     "近 12 個月"
+    ]
+   },
+   "yAxis": {
+    "type": "value",
+    "name": "億美元",
+    "nameTextStyle": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+    },
+    "axisLabel": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+    },
+    "splitLine": {
+     "lineStyle": {
+      "color": "#EEE"
+     }
+    }
+   },
+   "series": [
+    {
+     "type": "bar",
+     "barWidth": "46%",
+     "data": [
+      716.18,
+      619.47,
+      568.64,
+      690.77,
+      830.75,
+      1009.73
+     ],
+     "itemStyle": {
+      "color": "#1A73E8",
+      "borderRadius": [
+       4,
+       4,
+       0,
+       0
+      ]
+     },
+     "label": {
+      "show": true,
+      "position": "top",
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+      "fontSize": 10
+     },
+     "markLine": {
+      "silent": true,
+      "symbol": "none",
+      "lineStyle": {
+       "color": "#FA903E",
+       "type": "dashed"
+      },
+      "label": {
+       "formatter": "800 億里程碑",
+       "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+       "color": "#FA903E",
+       "position": "insideStartTop"
+      },
+      "data": [
+       {
+        "yAxis": 800
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "fig2": {
+  "title": "圖 2｜兩個利潤數字差在哪？（億美元）",
+  "height": 240,
+  "tell": "上半圖：經調整盈利 24.4 億是真的，列賬 -12.5 億也是真的。下半圖說明差額從何而來——2026 年 4–9 月單一項權證估值就吞掉 36 億。",
+  "source": "資料來源：2026/27 中期報告綜合損益表及非 HKFRS 對賬表；2026/27 中期報告附註 15。",
+  "option": {
+   "animation": false,
+   "textStyle": {
+    "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+   },
+   "color": [
+    "#1A73E8",
+    "#12B5CB",
+    "#FA903E",
+    "#1E8E3E",
+    "#D93025",
+    "#9AA0A6"
+   ],
+   "grid": [
+    {
+     "left": 62,
+     "right": 30,
+     "top": 42,
+     "height": 96
+    },
+    {
+     "left": 62,
+     "right": 30,
+     "top": 182,
+     "height": 86
+    }
+   ],
+   "legend": {
+    "top": 8,
+    "textStyle": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+    }
+   },
+   "xAxis": [
+    {
+     "type": "category",
+     "gridIndex": 0,
+     "axisLabel": {
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+     },
+     "data": [
+      "2025 年 4–9 月",
+      "2026 年 4–9 月"
+     ]
+    },
+    {
+     "type": "category",
+     "gridIndex": 1,
+     "axisLabel": {
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+     },
+     "data": [
+      "2025 全年",
+      "2026 全年",
+      "2025 年 4–9 月",
+      "2026 年 4–9 月"
+     ]
+    }
+   ],
+   "yAxis": [
+    {
+     "type": "value",
+     "gridIndex": 0,
+     "axisLabel": {
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+     },
+     "min": -16,
+     "max": 28
+    },
+    {
+     "type": "value",
+     "gridIndex": 1,
+     "axisLabel": {
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+     },
+     "min": -40,
+     "max": 6
+    }
+   ],
+   "series": [
+    {
+     "type": "bar",
+     "xAxisIndex": 0,
+     "yAxisIndex": 0,
+     "name": "列賬歸母",
+     "barGap": "10%",
+     "data": [
+      8.4561,
+      -12.4846
+     ],
+     "itemStyle": {
+      "color": "#CCCCCC"
+     },
+     "label": {
+      "show": true,
+      "position": "top",
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+      "fontSize": 10
+     }
+    },
+    {
+     "type": "bar",
+     "xAxisIndex": 0,
+     "yAxisIndex": 0,
+     "name": "經調整歸母",
+     "data": [
+      9.0109,
+      24.3569
+     ],
+     "itemStyle": {
+      "color": "#1A73E8"
+     },
+     "label": {
+      "show": true,
+      "position": "top",
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+      "fontSize": 10
+     }
+    },
+    {
+     "type": "bar",
+     "xAxisIndex": 1,
+     "yAxisIndex": 1,
+     "name": "認股權證公允值（損）／益",
+     "barWidth": "40%",
+     "itemStyle": {
+      "color": "#1E8E3E"
+     },
+     "data": [
+      {
+       "value": 1.1828,
+       "itemStyle": {
+        "color": "#1E8E3E"
+       }
+      },
+      {
+       "value": 2.3042,
+       "itemStyle": {
+        "color": "#1E8E3E"
+       }
+      },
+      {
+       "value": 0.046,
+       "itemStyle": {
+        "color": "#1E8E3E"
+       }
+      },
+      {
+       "value": -35.9587,
+       "itemStyle": {
+        "color": "#D93025"
+       }
+      }
+     ],
+     "label": {
+      "show": true,
+      "position": "top",
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+      "fontSize": 10
+     }
+    }
+   ]
+  }
+ },
+ "fig3": {
+  "title": "圖 3｜三門生意誰在使力？（分部收入億美元／經營利潤率 %）",
+  "height": 240,
+  "tell": "基建業務半年收入 198.6 億已超過它上一個全年（191.9 億），利潤率由 0.38% 跳到 9.41%——這是整份業績的引擎，也是最大的不確定性。",
+  "source": "資料來源：2025/26 年報附註 3；2026/27 中期報告附註 2(a)。",
+  "option": {
+   "animation": false,
+   "textStyle": {
+    "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+   },
+   "color": [
+    "#1A73E8",
+    "#12B5CB",
+    "#FA903E",
+    "#1E8E3E",
+    "#D93025",
+    "#9AA0A6"
+   ],
+   "grid": [
+    {
+     "left": 62,
+     "right": 30,
+     "top": 40,
+     "height": 98
+    },
+    {
+     "left": 62,
+     "right": 30,
+     "top": 182,
+     "height": 88
+    }
+   ],
+   "legend": {
+    "top": 6,
+    "textStyle": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+     "fontSize": 10
+    }
+   },
+   "xAxis": [
+    {
+     "type": "category",
+     "gridIndex": 0,
+     "axisLabel": {
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+     },
+     "data": [
+      "2026 全年",
+      "2026 年 4–9 月"
+     ]
+    },
+    {
+     "type": "category",
+     "gridIndex": 1,
+     "axisLabel": {
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+     },
+     "data": [
+      "2026 全年",
+      "2026 年 4–9 月"
+     ]
+    }
+   ],
+   "yAxis": [
+    {
+     "type": "value",
+     "gridIndex": 0,
+     "axisLabel": {
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+     }
+    },
+    {
+     "type": "value",
+     "gridIndex": 1,
+     "axisLabel": {
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+     }
+    }
+   ],
+   "series": [
+    {
+     "type": "bar",
+     "xAxisIndex": 0,
+     "yAxisIndex": 0,
+     "name": "設備業務",
+     "stack": "a",
+     "data": [
+      589.35,
+      344.71
+     ],
+     "itemStyle": {
+      "color": "#1A73E8"
+     }
+    },
+    {
+     "type": "bar",
+     "xAxisIndex": 0,
+     "yAxisIndex": 0,
+     "name": "基建業務",
+     "stack": "a",
+     "data": [
+      191.88,
+      198.55
+     ],
+     "itemStyle": {
+      "color": "#12B5CB"
+     }
+    },
+    {
+     "type": "bar",
+     "xAxisIndex": 0,
+     "yAxisIndex": 0,
+     "name": "服務業務",
+     "stack": "a",
+     "data": [
+      100.28,
+      59.6
+     ],
+     "itemStyle": {
+      "color": "#FA903E"
+     }
+    },
+    {
+     "type": "line",
+     "xAxisIndex": 1,
+     "yAxisIndex": 1,
+     "name": "設備業務利潤率",
+     "data": [
+      7.16,
+      7.07
+     ],
+     "symbolSize": 7,
+     "lineStyle": {
+      "color": "#1A73E8"
+     },
+     "itemStyle": {
+      "color": "#1A73E8"
+     }
+    },
+    {
+     "type": "line",
+     "xAxisIndex": 1,
+     "yAxisIndex": 1,
+     "name": "基建業務利潤率",
+     "data": [
+      0.38,
+      9.41
+     ],
+     "symbolSize": 7,
+     "lineStyle": {
+      "color": "#12B5CB"
+     },
+     "itemStyle": {
+      "color": "#12B5CB"
+     },
+     "label": {
+      "show": true,
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+      "fontSize": 10,
+      "formatter": "{c}%"
+     }
+    },
+    {
+     "type": "line",
+     "xAxisIndex": 1,
+     "yAxisIndex": 1,
+     "name": "服務業務利潤率",
+     "data": [
+      22.35,
+      25.12
+     ],
+     "symbolSize": 7,
+     "lineStyle": {
+      "color": "#FA903E"
+     },
+     "itemStyle": {
+      "color": "#FA903E"
+     }
+    }
+   ]
+  }
+ },
+ "fig4": {
+  "title": "圖 4｜貨與錢壓得愈來愈久？（天數）",
+  "height": 200,
+  "tell": "存貨由 61 天升到 89 天是主要拖累；應付延長到 123 天幫了一半，但淨效果仍是現金週轉週期由 25 天升到 37.5 天——生意做大，現金卻要多墊 12.6 天。",
+  "source": "資料來源：年報附註 18、19；中期報告附註 9、10；天數＝期末餘額÷流量×365（存貨／應付用銷售成本）。",
+  "option": {
+   "animation": false,
+   "textStyle": {
+    "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+   },
+   "color": [
+    "#1A73E8",
+    "#12B5CB",
+    "#FA903E",
+    "#1E8E3E",
+    "#D93025",
+    "#9AA0A6"
+   ],
+   "grid": {
+    "left": 56,
+    "right": 30,
+    "top": 44,
+    "bottom": 34
+   },
+   "legend": {
+    "top": 6,
+    "textStyle": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+     "fontSize": 10
+    }
+   },
+   "xAxis": {
+    "type": "category",
+    "axisLabel": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+    },
+    "data": [
+     "2025 全年",
+     "2026 全年",
+     "近 12 個月"
+    ]
+   },
+   "yAxis": {
+    "type": "value",
+    "name": "天",
+    "nameTextStyle": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+    },
+    "axisLabel": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+    }
+   },
+   "series": [
+    {
+     "type": "line",
+     "name": "存貨",
+     "data": [
+      49.9,
+      60.9,
+      88.6
+     ],
+     "symbolSize": 8,
+     "lineStyle": {
+      "color": "#1A73E8"
+     },
+     "itemStyle": {
+      "color": "#1A73E8"
+     },
+     "label": {
+      "show": true,
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+      "fontSize": 10
+     }
+    },
+    {
+     "type": "line",
+     "name": "應收",
+     "data": [
+      54.5,
+      64.0,
+      72.2
+     ],
+     "symbolSize": 8,
+     "lineStyle": {
+      "color": "#12B5CB"
+     },
+     "itemStyle": {
+      "color": "#12B5CB"
+     },
+     "label": {
+      "show": true,
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+      "fontSize": 10
+     }
+    },
+    {
+     "type": "line",
+     "name": "應付（愈長愈好）",
+     "data": [
+      75.4,
+      99.9,
+      123.4
+     ],
+     "symbolSize": 8,
+     "lineStyle": {
+      "color": "#1E8E3E",
+      "type": "dashed"
+     },
+     "itemStyle": {
+      "color": "#1E8E3E"
+     }
+    },
+    {
+     "type": "line",
+     "name": "現金週轉週期",
+     "data": [
+      29.0,
+      24.9,
+      37.5
+     ],
+     "symbolSize": 8,
+     "lineStyle": {
+      "color": "#D93025"
+     },
+     "itemStyle": {
+      "color": "#D93025"
+     },
+     "label": {
+      "show": true,
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+      "fontSize": 10
+     }
+    }
+   ]
+  }
+ },
+ "fig5": {
+  "title": "圖 5｜賺到的錢真的到手了嗎？（近 12 個月，億美元）",
+  "height": 200,
+  "tell": "經調整賺 35.8 億，實收經營現金 32.5 億（相當於盈利的 91%），再扣資本開支 17.8 億後，真正可自由運用的只有 14.7 億——是盈利的 41%。中間蒸發的，主要是墊在存貨與應收上的營運資金。",
+  "source": "資料來源：三份現金流量表；經調整盈利取公司對賬表。",
+  "option": {
+   "animation": false,
+   "textStyle": {
+    "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+   },
+   "color": [
+    "#1A73E8",
+    "#12B5CB",
+    "#FA903E",
+    "#1E8E3E",
+    "#D93025",
+    "#9AA0A6"
+   ],
+   "grid": {
+    "left": 62,
+    "right": 30,
+    "top": 34,
+    "bottom": 40
+   },
+   "xAxis": {
+    "type": "category",
+    "axisLabel": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+     "fontSize": 11
+    },
+    "data": [
+     "經調整歸母利潤",
+     "經營現金流",
+     "自由現金流"
+    ]
+   },
+   "yAxis": {
+    "type": "value",
+    "name": "億美元",
+    "nameTextStyle": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+    },
+    "axisLabel": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+    },
+    "splitLine": {
+     "lineStyle": {
+      "color": "#EEE"
+     }
+    }
+   },
+   "series": [
+    {
+     "type": "bar",
+     "barWidth": "42%",
+     "data": [
+      {
+       "value": 35.833,
+       "itemStyle": {
+        "color": "#1A73E8"
+       }
+      },
+      {
+       "value": 32.517,
+       "itemStyle": {
+        "color": "#12B5CB"
+       }
+      },
+      {
+       "value": 14.744,
+       "itemStyle": {
+        "color": "#FA903E"
+       }
+      }
+     ],
+     "label": {
+      "show": true,
+      "position": "top",
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+      "fontSize": 11
+     },
+     "markLine": {
+      "silent": true,
+      "symbol": "none",
+      "lineStyle": {
+       "color": "#CCCCCC",
+       "type": "dashed"
+      },
+      "label": {
+       "formatter": "盈利的 41%",
+       "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+       "color": "#777",
+       "position": "insideEndTop"
+      },
+      "data": [
+       {
+        "yAxis": 14.744
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "fig6": {
+  "title": "圖 6｜現價在三個情景的哪裡？（港元）",
+  "height": 200,
+  "tell": "現價 18.92 貼近基準情景 21.4 的下緣；兩條灰色虛線是券商目標價區間 29–47，差距 53%–148%。但熊市情景 9.9 意味單邊下行接近一半——賠率不對稱。",
+  "source": "資料來源：情景假設見附錄 E；券商目標價見 workspace/market_context.md；股價為 2026-12-18 收市。",
+  "option": {
+   "animation": false,
+   "textStyle": {
+    "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+   },
+   "color": [
+    "#1A73E8",
+    "#12B5CB",
+    "#FA903E",
+    "#1E8E3E",
+    "#D93025",
+    "#9AA0A6"
+   ],
+   "grid": {
+    "left": 96,
+    "right": 64,
+    "top": 30,
+    "bottom": 34
+   },
+   "xAxis": {
+    "type": "value",
+    "axisLabel": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+    },
+    "min": 0,
+    "max": 50
+   },
+   "yAxis": {
+    "type": "category",
+    "axisLabel": {
+     "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+    },
+    "data": [
+     "熊市情景",
+     "基準情景",
+     "牛市情景"
+    ]
+   },
+   "series": [
+    {
+     "type": "bar",
+     "barWidth": "44%",
+     "data": [
+      {
+       "value": 9.9,
+       "itemStyle": {
+        "color": "#D93025"
+       }
+      },
+      {
+       "value": 21.4,
+       "itemStyle": {
+        "color": "#1A73E8"
+       }
+      },
+      {
+       "value": 34.7,
+       "itemStyle": {
+        "color": "#1E8E3E"
+       }
+      }
+     ],
+     "label": {
+      "show": true,
+      "position": "right",
+      "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+      "formatter": "HK${c}"
+     },
+     "markLine": {
+      "silent": true,
+      "symbol": "none",
+      "data": [
+       {
+        "xAxis": 18.92,
+        "lineStyle": {
+         "color": "#FA903E",
+         "width": 2
+        },
+        "label": {
+         "formatter": "現價 18.92",
+         "fontFamily": "'Noto Sans CJK TC','Noto Sans TC',sans-serif",
+         "color": "#FA903E",
+         "position": "end"
+        }
+       },
+       {
+        "xAxis": 29,
+        "lineStyle": {
+         "color": "#CCCCCC",
+         "type": "dashed"
+        },
+        "label": {
+         "show": false
+        }
+       },
+       {
+        "xAxis": 47,
+        "lineStyle": {
+         "color": "#CCCCCC",
+         "type": "dashed"
+        },
+        "label": {
+         "show": false
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

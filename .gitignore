@@ -1,5 +1,9 @@
-# Scratch analysis workspace (per-run data, not part of the kit)
-workspace/
+# 原始財報 PDF（單份可達 60MB；由 fetch_reports.py 可重新下載，不入倉）
+companies/*/reports/*.pdf
+# 解析中間物：分卷 PDF、OCR 圖片；文字與 JSON 仍入倉（法證軌跡）
+workspace/*.pdf
+workspace/**/images/
+workspace/*.png
 
 # Python
 __pycache__/

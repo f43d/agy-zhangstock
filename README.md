@@ -11,8 +11,14 @@
 ├── skills/zhang-financial-analysis/
 │   ├── SKILL.md                      # 主技能：張氏法證 SOP（Phase 0–5）
 │   ├── references/industry-matrix.md # 六大行業適配 + HKFRS/CAS 校準
-│   ├── references/report-blueprint.md# 8+1 報告模組藍圖與視覺鐵律
-│   └── scripts/verify_financials.py  # 確定性核驗：四大會計恆等式、單季倒推、TTM、五道紅線、現金流八型
+│   ├── references/report-blueprint.md# 8+1 報告模組藍圖（內容契約）
+│   ├── references/style-standard.md  # 報告風格與排版標準 v1.1（令牌／9 元件／圖表硬規範／分頁紀律）
+│   ├── assets/theme.css              # 唯一權威樣式表（含舊報告兼容層）— 改風格只改此檔
+│   ├── assets/echarts.min.js         # 內嵌用圖表庫（離線自包含）
+│   └── scripts/
+│       ├── verify_financials.py      # 確定性核驗：四大會計恆等式、單季倒推、TTM、五道紅線、現金流八型
+│       ├── build_report.py           # 統一渲染管線（零參數）：md 契約＋charts.json → HTML → A4 PDF
+│       └── migrate_legacy.py         # 舊報告換皮遷移（替換樣式、清 inline 色、圖表高度繼承）
 ├── skills/fetch-financial-reports/
 │   ├── SKILL.md                      # 披露易財報下載 SOP（與張氏管線銜接）
 │   └── scripts/fetch_reports.py     # 確定性下載器：檢索分類去重下載 + 新公司骨架
@@ -26,6 +32,17 @@ opencode.jsonc                  # 專案配置：模型、MCP、權限白名單
 install.sh                      # 全域安裝腳本
 tests/                          # verify_financials.py 冒煙測試（PASS + FAIL 路徑）
 docs/                           # 研究報告全文、設計文件、環境適配清單
+```
+
+## 報告樣式：一律走統一管線
+
+所有報告的視覺呈現只由 `assets/theme.css` ＋ `scripts/build_report.py` 決定；**禁止**在報告 HTML 內另寫 `<style>` 或自創元件。規範全文見 `references/style-standard.md`（v1.1，頁數不限、只約束空白率）。
+
+```sh
+# 用戶只需說「用張氏框架分析 XXX」；以下指令由技能自動執行，無需下參數
+python3 .opencode/skills/zhang-financial-analysis/scripts/build_report.py
+# 舊報告遷移
+python3 .opencode/skills/zhang-financial-analysis/scripts/migrate_legacy.py old.html new.html --pdf
 ```
 
 ## 安裝方式（二選一）

@@ -1,0 +1,401 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+build_report.py — 張氏法證財務分析 統一報告渲染器（v1.0）
+
+用途
+    把「內容」與「樣式」徹底分離：分析員只寫 Markdown ＋ charts.json，
+    本腳本套用 assets/theme.css 產出 HTML，再用 Chromium 列印 A4 PDF。
+    這樣同一套框架產出的每一份報告，字階、色票、元件、分頁完全一致。
+
+用法
+    python3 build_report.py --md report.md --charts charts.json \
+        --out output/00992_2026H1_zhang_report --pdf
+
+Markdown 契約（見 references/style-standard.md）
+    ---                        ← front matter（Hero 區）
+    title / subtitle / rating / rating_level / score / score_note / valuation / chips
+    ---
+    # 省略（H1 由 title 產生）
+    ## 第 2 章｜這家公司靠什麼賺錢？      → 章節眉標＋標題
+    > [!TLDR] 本章一句話…                → 黃框
+    > [!VERDICT] 建議：持有觀察 …         → 藍框（五級建議三要素）
+    > [!NOTE] / [!WARN] / [!NEG]         → 灰／橙／紅框
+    [[kpi]] + 3 欄表（指標｜數值｜說明）×6 → KPI 卡
+    [[cards]] + 4 欄表（狀態｜指標｜數值｜說明） → 資訊卡
+    [[fig:ID]]                           → 圖卡（標題/圖/圖說/來源取 charts.json）
+    | 表 | …                              → 細線表
+    ---（文末）---                        → 自動收成 <details> 技術附錄
+"""
+import argparse, html, json, re, shutil, subprocess, sys
+from pathlib import Path
+
+SKILL = Path(__file__).resolve().parent.parent
+THEME = SKILL / "assets/theme.css"
+CHART_THEME = SKILL / "assets/chart-theme.js"
+
+PALETTE = ["#1A73E8", "#12B5CB", "#FA903E", "#1E8E3E", "#D93025", "#9AA0A6"]
+FONT = "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
+ALLOWED_H = (200, 240, 300)          # 標準圖高，禁止任意高度
+
+
+# ---------------------------------------------------------------- front matter
+def split_front_matter(text):
+    if not text.lstrip().startswith("---"):
+        return {}, text
+    parts = text.split("\n---", 1)
+    head = parts[0].lstrip("-").strip()
+    body = parts[1].lstrip("-").strip() if len(parts) > 1 else ""
+    meta = {}
+    for ln in head.splitlines():
+        if ":" in ln:
+            k, v = ln.split(":", 1)
+            meta[k.strip()] = v.strip()
+    return meta, body
+
+
+# ---------------------------------------------------------------- inline markup
+def inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
+    return t
+
+
+def cells(line):
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def is_sep(row):
+    return all(re.fullmatch(r":?-{2,}:?", c or "-") for c in row)
+
+
+def table_html(rows, cls="", head=True):
+    out = [f'<table class="{cls}">' if cls else "<table>"]
+    if head and rows:
+        out.append("<thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in rows[0]) + "</tr></thead>")
+        body = rows[1:]
+    else:
+        body = rows
+    out.append("<tbody>")
+    for r in body:
+        tds = []
+        for c in r:
+            klass = "num" if re.fullmatch(r"[-+]?[\d,\.]+%?x?倍?", c or "") else ""
+            if re.match(r"^[-−]\s?[\d,]", c):
+                klass = "neg"
+            tds.append(f'<td class="{klass}">{inline(c)}</td>' if klass else f"<td>{inline(c)}</td>")
+        out.append("<tr>" + "".join(tds) + "</tr>")
+    out.append("</tbody></table>")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- components
+
+def drop_header(rows):
+    """表格首列若是欄頭（KPI／狀態／指標／數值），略過"""
+    if rows:
+        first = " ".join(rows[0])
+        if re.search(r"^(KPI|狀態|指標|項目)|數值|一句話解讀|說明$", first):
+            return rows[1:]
+    return rows
+
+def kpi_html(rows):
+    """狀態欄可留空；數值顏色由狀態決定"""
+    rows = drop_header(rows)
+    blocks = []
+    for r in rows[:6]:
+        state = (r[0] if len(r) > 3 else "").strip().lower()
+        if len(r) > 3:
+            label, val, note = r[1], r[2], r[3]
+        else:
+            label, val, note = r[0], r[1], r[2]
+        cls = {"紅": "neg", "橙": "warn", "綠": "pos", "red": "neg", "amber": "warn", "green": "pos"}.get(state, "")
+        blocks.append(
+            f'<div class="kpi {cls}"><div class="l">{inline(label)}</div>'
+            f'<div class="v">{inline(val)}</div><div class="n">{inline(note)}</div></div>')
+    return '<div class="kpi-grid">' + "".join(blocks) + "</div>"
+
+
+def cards_html(rows):
+    rows = drop_header(rows)
+    blocks = []
+    for r in rows:
+        state = (r[0] or "").strip().lower()
+        label, val, note = r[1], r[2], r[3] if len(r) > 3 else ""
+        cls = {"紅": "neg", "橙": "warn", "黃": "warn", "綠": "pos",
+               "red": "neg", "amber": "warn", "green": "pos", "info": "info"}.get(state, "")
+        blocks.append(
+            f'<div class="card {cls}"><div class="k">{inline(label)}</div>'
+            f'<div class="v">{inline(val)}</div><div class="n">{inline(note)}</div></div>')
+    return '<div class="cards">' + "".join(blocks) + "</div>"
+
+
+def terms_html(rows):
+    rows = drop_header(rows)
+    out = ['<div class="terms">']
+    for r in rows:
+        out.append(f'<div class="row"><dt>{inline(r[0])}</dt><dd>{inline(r[1])}</dd></div>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def fig_html(fid, charts):
+    c = charts.get(fid) or {}
+    h = c.get("height", 240)
+    if h not in ALLOWED_H:
+        raise SystemExit(f"[ERROR] 圖 {fid} 高度 {h} 不在標準值 {ALLOWED_H} 內")
+    src = f'<div class="source">{inline(c.get("source",""))}</div>' if c.get("source") else ""
+    return (f'<figure class="fig" id="{fid}">' +
+            f'<div class="figtitle">{inline(c.get("title", fid))}</div>' +
+            f'<div class="chart" id="{fid}_c" style="height:{h}px"></div>' +
+            f'<div class="whathis"><b>這張圖告訴你什麼：</b>{inline(c.get("tell",""))}</div>' +
+            src + "</figure>")
+
+
+def hero_html(meta):
+    level = meta.get("rating_level", "hold")
+    chips = [c.strip() for c in meta.get("chips", "").split("|") if c.strip()]
+    chip_html = "".join(
+        f'<span class="chip {"g" if ("通過" in c or "PASS" in c) else ("o" if "非投資建議" in c else "")}">{inline(c)}</span>'
+        for c in chips)
+    score_cls = meta.get("score_class", "")
+    val = meta.get("valuation", "")
+    return f"""<header class="hero">
+  <h1>{inline(meta.get("title",""))}</h1>
+  <div class="meta">{inline(meta.get("subtitle",""))}</div>
+  {f'<div style="margin-top:2.5mm">{chip_html}</div>' if chips else ''}
+  <div class="conclusion">{inline(meta.get("conclusion",""))}</div>
+  <div class="verdict-line">
+    <span class="rating lv-{level}">{inline(meta.get("rating",""))}</span>
+    <span class="score {score_cls}">財務質地 {inline(meta.get("score",""))} / 100</span>
+    {f'<span class="chip o">{inline(val)}</span>' if val else ''}
+  </div>
+  {f'<p class="note" style="margin-top:2mm">{inline(meta.get("score_note",""))}</p>' if meta.get("score_note") else ''}
+</header>"""
+
+
+# ---------------------------------------------------------------- markdown → html
+def convert(md, charts):
+    out, lines, i = [], md.split("\n"), 0
+    in_code = False
+
+    while i < len(lines):
+        ln, s = lines[i], lines[i].strip()
+
+        if s.startswith("```"):
+            out.append("</pre>" if in_code else '<pre class="code">')
+            in_code = not in_code
+            i += 1
+            continue
+        if in_code:
+            out.append(html.escape(ln)); i += 1; continue
+        if not s:
+            i += 1; continue
+
+        # blockquote callouts
+        if s.startswith(">"):
+            buf = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                buf.append(lines[i].strip().lstrip(">").strip()); i += 1
+            txt = " ".join(x for x in buf if x)
+            m = re.match(r"\[!(\w+)\]\s*(.*)$", txt)
+            kind, body = (m.group(1).upper(), m.group(2)) if m else ("NOTE", txt)
+            klass = {"TLDR": "tldr", "VERDICT": "verdict-box", "NOTE": "callout",
+                     "WARN": "callout warn", "NEG": "callout neg", "POS": "callout pos"}.get(kind, "callout")
+            out.append(f'<div class="{klass}"><p>{inline(body)}</p></div>')
+            continue
+
+        # tables / special grids
+        if s.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append(cells(lines[i])); i += 1
+            rows = [r for r in rows if not is_sep(r)]
+            prev = out[-1] if out else ""
+            marker = prev.replace("<!--", "").replace("-->", "").strip() if prev.startswith("<!--") else ""
+            if marker == "kpi":
+                out.pop(); out.append(kpi_html(rows))
+            elif marker == "cards":
+                out.pop(); out.append(cards_html(rows))
+            elif marker == "terms":
+                out.pop(); out.append(terms_html(rows))
+            else:
+                out.append(table_html(rows))
+            continue
+
+        # explicit grid markers
+        if s in ("[[kpi]]", "[[cards]]", "[[terms]]"):
+            out.append(f"<!--{s[2:-2]}-->")
+            i += 1; continue
+
+        # figures
+        m = re.match(r"\[\[fig:([\w\-]+)\]\]", s)
+        if m:
+            out.append(fig_html(m.group(1), charts)); i += 1; continue
+
+        if s.startswith("---"):
+            out.append("<!--APPENDIX-->"); i += 1; continue
+
+        m = re.match(r"^(#{1,4})\s+(.*)$", s)
+        if m:
+            lvl, txt = len(m.group(1)), m.group(2)
+            if lvl == 2:
+                mm = re.match(r"^第\s*(\d+)\s*章\s*[｜|]?\s*(.*)$", txt)
+                if mm:
+                    out.append(f'<h2><span class="no">第 {mm.group(1)} 章</span>{inline(mm.group(2))}</h2>')
+                else:
+                    out.append(f"<h2>{inline(txt)}</h2>")
+            else:
+                out.append(f"<h{lvl}>{inline(txt)}</h{lvl}>")
+            i += 1; continue
+
+        if re.match(r"^\s*[-*]\s+", ln):
+            items = []
+            while i < len(lines) and re.match(r"^\s*[-*]\s+", lines[i]):
+                items.append(re.sub(r"^\s*[-*]\s+", "", lines[i])); i += 1
+            out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>")
+            continue
+        if re.match(r"^\s*\d+\.\s+", ln):
+            items = []
+            while i < len(lines) and re.match(r"^\s*\d+\.\s+", lines[i]):
+                items.append(re.sub(r"^\s*\d+\.\s+", "", lines[i])); i += 1
+            out.append("<ol>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ol>")
+            continue
+
+        out.append(f"<p>{inline(s)}</p>"); i += 1
+
+    if in_code:
+        out.append("</pre>")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- charts payload
+def chart_js(charts):
+    """套用統一圖表主題：字體、色序、關動畫、禁用項檢查"""
+    payload = {}
+    for fid, c in charts.items():
+        opt = dict(c.get("option", {}))
+        opt.setdefault("animation", False)
+        opt.setdefault("textStyle", {"fontFamily": FONT})
+        opt.setdefault("color", PALETTE)
+        blob = json.dumps(opt, ensure_ascii=False)
+        for banned in ("radar", "graph", "sankey"):
+            if f'"{banned}"' in blob:
+                raise SystemExit(f"[ERROR] 圖 {fid} 使用禁用圖表類型：{banned}")
+        payload[fid + "_c"] = opt
+    return json.dumps(payload, ensure_ascii=False)
+
+
+# ---------------------------------------------------------------- assemble
+HTML_SHELL = """<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title}</title>
+<style>
+{css}
+</style></head>
+<body><div class="page">
+{hero}
+{body}
+</div>
+<script>{echarts}</script>
+<script>
+var OPTS = {opts};
+Object.keys(OPTS).forEach(function(id){{
+  var el = document.getElementById(id);
+  if(!el || typeof echarts === 'undefined') return;
+  var c = echarts.init(el, null, {{renderer:'svg'}});
+  c.setOption(OPTS[id]);
+  window.addEventListener('resize', function(){{ c.resize(); }});
+}});
+window.__chartsDone = true;
+</script>
+</body></html>"""
+
+
+def main():
+    ap = argparse.ArgumentParser(
+        description="零參數即可執行：自動偵測 workspace/report_v1.md 與 charts_v1.json")
+    ap.add_argument("--md", default=None, help="預設 workspace/report_v1.md（其次 report_draft.md）")
+    ap.add_argument("--charts", default=None, help="預設 workspace/charts_v1.json（可無）")
+    ap.add_argument("--out", default=None, help="不含副檔名；預設 output/<code>_<period>_zhang_report")
+    ap.add_argument("--no-pdf", dest="pdf", action="store_false", help="只出 HTML")
+    ap.add_argument("--echarts", default=None, help="echarts.min.js 路徑（預設自動尋找）")
+    ap.set_defaults(pdf=True)
+    a = ap.parse_args()
+
+    # ---- 自動偵測輸入 ----
+    if not a.md:
+        for cand in ("workspace/report_v1.md", "workspace/report_draft.md"):
+            if Path(cand).is_file():
+                a.md = cand; break
+        if not a.md:
+            raise SystemExit("[ERROR] 找不到內容契約：請先寫 workspace/report_v1.md")
+    if not a.charts and Path("workspace/charts_v1.json").is_file():
+        a.charts = "workspace/charts_v1.json"
+
+    meta, body_md = split_front_matter(Path(a.md).read_text(encoding="utf-8"))
+    charts = json.loads(Path(a.charts).read_text(encoding="utf-8")) if a.charts else {}
+    css = THEME.read_text(encoding="utf-8")
+    body = convert(body_md, charts)
+
+    if "<!--APPENDIX-->" in body:
+        main_part, app = body.split("<!--APPENDIX-->", 1)
+        body = (main_part + '<details class="appendix" open>'
+                '<summary>技術附錄：原始指標、恆等式日誌、情景價與名詞表</summary>'
+                + app + "</details>")
+
+    echarts = ""
+    if charts:
+        cand = Path(a.echarts) if a.echarts else None
+        if not cand or not cand.is_file():
+            for p in (SKILL / "assets/echarts.min.js",
+                      Path.cwd() / "output/echarts.min.js",
+                      Path.home() / ".cache/zhang/echarts.min.js"):
+                if p.is_file():
+                    cand = p; break
+        if not cand or not cand.is_file():
+            raise SystemExit("[ERROR] 找不到 echarts.min.js（--echarts 指定）")
+        echarts = cand.read_text(encoding="utf-8")
+
+    doc = HTML_SHELL.format(
+        title=meta.get("title", "張氏法證財務分析"),
+        css=css, hero=hero_html(meta), body=body,
+        echarts=echarts, opts=chart_js(charts))
+
+    if not a.out:
+        code = meta.get("code", "")
+        period = meta.get("period", "")
+        stem = "_".join(x for x in (code, period, "zhang_report") if x) or "report"
+        a.out = str(Path("output") / stem)
+
+    out_html = Path(str(a.out) + ".html")
+    out_html.parent.mkdir(parents=True, exist_ok=True)
+    out_html.write_text(doc, encoding="utf-8")
+    print(f"[OK] HTML {out_html}  ({len(doc)/1024:.0f} KB)")
+
+    if a.pdf:
+        chrome = (Path.home() / ".cache/ms-playwright"
+                  / "chromium-1259/chrome-linux64/chrome")
+        shell = (Path.home() / ".cache/ms-playwright"
+                 / "chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell")
+        binp = shell if shell.is_file() else chrome
+        if not binp.is_file():
+            raise SystemExit("[ERROR] 找不到 Chromium；請設 CHROME_BIN 或安裝 playwright chromium")
+        libs = Path.home() / ".chromium-libs/usr/lib/x86_64-linux-gnu"
+        env = dict(**__import__("os").environ)
+        if libs.is_dir():
+            env["LD_LIBRARY_PATH"] = str(libs) + ":" + env.get("LD_LIBRARY_PATH", "")
+        pdf = str(a.out) + ".pdf"
+        cmd = [str(binp), "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+               "--no-pdf-header-footer", f"--print-to-pdf={pdf}",
+               "--virtual-time-budget=25000", out_html.resolve().as_uri()]
+        subprocess.run(cmd, env=env, check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print(f"[OK] PDF  {pdf}  ({Path(pdf).stat().st_size/1024/1024:.2f} MB)")
+
+
+if __name__ == "__main__":
+    main()

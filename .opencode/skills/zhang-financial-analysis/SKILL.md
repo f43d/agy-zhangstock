@@ -30,7 +30,8 @@ metadata:
     
 4.  **必須穿透附註與母公司報表**：凡屬中報或年報全文，強制讀取「存貨明細」、「應收賬款賬齡與組合」、「一年內到期非流動負債明細」、「受限資產」、「關聯方與財務公司往來」、「非經常性損益」及「母公司三表與附註」；切忌只讀合併主表。
     
-5.  **視覺與排版嚴格紀律**：所有數據圖表嚴禁使用雙 Y 軸（Dual-Axis）或柱線混搭圖（Combo Chart），不同量綱指標必須拆分為垂直堆疊子圖；嚴禁使用雷達圖（Radar Chart）。
+5.  **樣式唯一權威（Style Single Source of Truth）**：報告的視覺呈現**只能**由 `assets/theme.css` ＋ `scripts/build_report.py` 決定。分析員與子代理**不得**在報告 HTML 內另寫 `<style>`、另選字體、另調色或自創元件；如需新元件，先改 `theme.css` 並升版，再全體共用。規範全文見 `references/style-standard.md`（v1.1）。用戶說「用張氏框架分析 XXX」即自動走此管線，不需再下任何指令。
+6.  **視覺與排版嚴格紀律**：所有數據圖表嚴禁使用雙 Y 軸（Dual-Axis）或柱線混搭圖（Combo Chart），不同量綱指標必須拆分為垂直堆疊子圖；嚴禁使用雷達圖（Radar Chart）。
     
 
 ## 執行流水線（Phase 0 至 Phase 5）
@@ -60,61 +61,24 @@ metadata:
     
 2.  **識別行業並載入專屬規則**：根據主營業務判定所屬行業，**強制調用 `read` 工具載入 `references/industry-matrix.md`** 中對應行業的指標替換、禁止項與專屬排雷清單（支援：製造硬科技、銀行、電訊與公用事業、高速與快遞物流、房地產與建築基建、白酒消費／醫藥／SaaS，及港股 HKFRS 校準規則）；並**載入第 8 模組「補充法證透鏡」**（銀行資本質量、保險索賠三角、地產重估分解、聯營分類轉換、處置、負債三分法、週期 mid-cycle、收入五警號等），按標的行業／情境套用；其中**「8K 觸發式選配（P2）」由主代理依標的行業與業務特徵自動匹配並啟用（科技/高股份支付→稀釋調整；長壽命公用→fade/現行成本；收入或準備異常→預設 checklist），無需向用戶提問**，命中與否均於報告附錄註明。
     
-3.  **派遣 `@zhang-extractor` 子代理**：
+3.  **產出報告（自動執行，無需用戶下指令）**：
     
-    -   PDF 解析（本機適配，三級鏈，①為首選）：①整份一次處理 → `python3 .opencode/skills/zhang-financial-analysis/scripts/ocr_mistral.py --input <pdf> --output workspace/<代碼>_<期間>_ocr.md`（Mistral OCR ≤50MB／≤1000頁，輸出含 `<!-- page N -->` 頁碼標記）→ 抽取後跑 verify_financials.py，**恆等式 FAIL 時自動改用第②級重抽同一份**；② `mineru-open-api extract <pdf> -o <目錄> -f md`（precision，表格保真度最高）；③小檔無憑證 → `mineru-open-api flash-extract <pdf>`（≤10MB／≤20 頁，超 20 頁須按 20 頁分批 `--pages N-M`、輸出檔名帶 `_p{N-M}` 後綴防覆蓋後合併）。將財報三表及關鍵附註抽取為結構化 JSON（`workspace/raw_extracted.json`），記錄原始單位乘數（`unit_multiplier`，元=1、千元=1000、萬元=10000、百萬元=1000000）與頁碼（從 Mistral 的 `<!-- page N -->` 標記或 MinerU 輸出讀取）。（報告原文：MinerU（GPU 優先）→ Docling（CPU 優先）→ `pdfplumber`/`PyMuPDF`）
+    -   用戶只需說「**用張氏框架分析 XXX**」。看到這句即代表整套 SOP（Phase 0–5）全部啟動，不得再向用戶索取路徑、參數或渲染指令。
         
-    -   執行 `python3 .opencode/skills/zhang-financial-analysis/scripts/verify_financials.py --input workspace/raw_extracted.json --output workspace/verified_metrics.json`。
+    -   把正文寫成 v1 內容契約：`workspace/report_v1.md`（front matter 含 `code`／`period`／`title`／`rating`／`score`／`valuation`／`chips`；正文用 `> [!TLDR]`／`> [!VERDICT]`／`[[kpi]]`／`[[fig:ID]]`）。語法見 `references/style-standard.md` 第 2、3 節。
         
-    -   **恆等式閘門**：驗證「資產 = 負債 + 所有者權益」、「貨幣資金 − 受限資金 = 現金流期末現金及等價物」、「OCF + ICF + FCF + FX = 期末 − 期初現金及等價物」與「存貨明細合計 = 存貨總額」。若任一誤差超過 1 萬元容差，立即要求 `@zhang-extractor` 重查對應頁碼修正，未通過前絕不進入下階段。
+    -   圖表數據寫成 `workspace/charts_v1.json`：只寫 ECharts 的 `option`（series／grid／title）；字體、色序、關動畫、SVG renderer、圖高由管線注入。圖高只准 200／240／300。**頁數不限。**
         
-
-### Phase 2：雙專家子代理並行深度分析（獨立子會話）
-
-確認 `workspace/verified_metrics.json` 通過校驗後，在同一回合**並行派遣**以下兩個子代理（若為低併發環境則按序執行）：
-
-1.  **派遣 `@zhang-forensic`（深度法證與附註偵探）**：
-    
-    -   讀取 `workspace/verified_metrics.json`、`references/industry-matrix.md` 與解析後的財報附註文本。
+    -   渲染（**零參數**即可，自動偵測上述兩個檔案並輸出到 `output/<code>_<period>_zhang_report.{html,pdf}`）：
+        ```bash
+        python3 ~/.agents/skills/zhang-financial-analysis/scripts/build_report.py
+        ```
         
-    -   執行完整張氏分析：資產負債表戰略重構、**母公司 vs 合併報表對比與控制性投資撬動**、應收賬齡與壞賬矩陣、存貨四大明細拆解、真實有息負債（剝離附註無息項）與五道紅線、雙口徑核心利潤（扣利息費用 vs 扣財務費用）與營業利潤三支柱、核心利潤獲現率、七大造假逐條附註核證、現金流肖像八型演變、關聯財務公司存貸利率差、少數股東權益／損益背離及前十大股東跨期籌碼變動。
+    -   禁止在 HTML 內另寫 `<style>`；禁止模型自行排版。若要新增元件，改 `assets/theme.css` 並升版。
         
-    -   若屬非通用製造業（如銀行、地產、電訊、高速），強制改用行業專屬架構產出法證筆記（`workspace/forensic_findings.md`）。
+    -   **舊報告遷移**：把 `<style>` 換成 `theme.css`（兼容層已映射舊 class）、刪 inline 硬編色、重跑渲染。
         
-2.  **派遣 `@zhang-market`（外部數據與同行對標員）**：
-    
-    -   若配置了 `akshare-one-mcp`／`tushare` MCP 或允許 `websearch`，補充過去 3–5 年歷史三表摘要（供計算滾動 TTM 與歷史現金流畫像對比）、當前估值（TTM PE、PB、股息率與歷史分位）、2–3 家同行可比核心指標基準，以及期後重大公告（如會計估計變更、分紅預案、大股東減持）。
-        
-    -   若環境無聯網／無 MCP，顯式標記「外部數據未啟用，僅基於上載財報分析」，寫入 `workspace/market_context.md`。
-        
-
-### Phase 3：主報告撰寫與可視化製作
-
-1.  **載入報告藍圖**：主代理讀取 `references/report-blueprint.md`、`workspace/verified_metrics.json`、`workspace/forensic_findings.md` 與 `workspace/market_context.md`（含藍圖第八節「估值錨與盈利質量計算紀律」：經濟利潤錨、成長質量、ROTE 三口徑、應計分型、對沖/幣種、mid-cycle）。
-    
-2.  **撰寫深度分析正文（`workspace/report_draft.md`）** — **必須嚴格遵循 `references/report-blueprint.md` 之「通俗版寫作規範 v2」**：
-
-    -   **目標讀者＝完全沒有財務訓練的普通投資者**。讀完要能：①看懂公司（靠什麼賺錢／健康嗎／風險在哪）②形成買／沽／持有看法，並知道「為何如此建議、與上次相比有無改變、下期看什麼參數修正」。
-    -   **BLUF**：第一頁即給「公司定位＋一句話結論＋五級建議＋財務質地評分（白話化）＋估值一句話＋6 個白話 KPI＋如何讀本報告小框」。
-    -   **術語鐵律**：任何專業術語首次出現，必須「白話解釋 ＋（術語）」並可在名詞速查表查到；正文禁用未解釋縮寫（CET1/RWA/LCR/FVOCI/bp/pp/FY/H1…）。
-    -   **五級建議**（強力買入｜買入｜持有觀察｜減持｜沽出）必附三要素：①一句話理由（扣連分析）②與上次相比（維持/上調/下調）③什麼會改變看法。
-    -   **下期修正觸發表**（≥3 條）：指標（白話）｜現值｜觸發線｜一旦觸發建議往哪移。
-    -   **重大事件章（必備）**：聯營/控制性投資減值或會計變更、私有化/併購、業務出售、一次性項目拆解、治理/管理層變動——凡本期或期後出現者，必須白話＋數字講清（現象→機理→影響→定性），不得只塞附錄。
-    -   **比喻僅用於概念**，不得套在數字或監管約束上；每個數字精確可回溯 `verified_metrics.json` 或財報頁碼。
-    -   **跨期分析**（凡 ≥2 份報告）：剖析 YoY／QoQ／TTM 變化與商業動因，季節性因素，並轉化為上述觸發表。
-    -   文風：書面語白話、短句、每段一個重點。若本機已安裝 `stop-slop`，調用其規則清除空洞套話。
-    -   **正文 ≤10 頁 A4**；完整指標、五維評分細項、84/84 恆等式日誌、情景價、名詞全表入「可折疊技術附錄」。
-    -   產出 `workspace/stance.md`：記錄本次五級建議＋6 KPI 快照，供下次報告自動 diff「建議有否改變」。
-        
-3.  **派遣 `@zhang-visualizer`（圖表與互動報告工程師）**：
-    
-    -   基於 `workspace/verified_metrics.json` 與 `workspace/report_draft.md`，產出視覺化資產並組裝自包含單頁 HTML 報告（`output/<stock_code>_<period>_zhang_report.html`）：
-        
-        -   使用 **ECharts 5** 繪製高精準金融數據圖（跨期單季柱狀圖、盈利能力折線圖、營業利潤變動瀑布橋接圖、存貨／應收結構拆解圖、母子公司資源對比圖；每圖單一 Y 軸，絕無雙軸）。
-            
-        -   使用 **`@antv/infographic`** 或精製內聯 SVG 繪製核心概念信息圖（張氏五道紅線體檢卡、現金流肖像八型定位圖、行業核心風險熱力記分卡）。
-            
-    -   若本機裝有 Playwright，執行無頭瀏覽器渲染並匯出支援中文字體與防斷頁控制的專業 PDF（`output/<stock_code>_<period>_zhang_report.pdf`）。
+    -   交付前過 `references/style-standard.md` 第 7 節驗收清單（圖高合規、無雙軸／雷達／混搭、表格欄頭無 FY/H1、平均空白 ≤18%、單頁 ≤35%）。
         
 
 ### Phase 4：跨廠家獨立唯讀審計（硬性品質門禁）
