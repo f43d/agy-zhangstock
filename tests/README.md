@@ -5,7 +5,7 @@
 ## PASS 路徑（恆等式全過）
 
 ```sh
-python3 .opencode/skills/zhang-financial-analysis/scripts/verify_financials.py \
+python3 scripts/verify_financials.py \
   --input tests/sample_raw_extracted.json --output /tmp/verify_pass.json
 echo $?   # 預期：0
 ```
@@ -21,7 +21,7 @@ d = json.load(open('tests/sample_raw_extracted.json'))
 d['periods'][4]['balance_sheet']['total_assets'] += 10_000_000   # 破壞資產=負債+權益
 json.dump(d, open('/tmp/verify_broken.json', 'w'), ensure_ascii=False)
 "
-python3 .opencode/skills/zhang-financial-analysis/scripts/verify_financials.py \
+python3 scripts/verify_financials.py \
   --input /tmp/verify_broken.json --output /tmp/verify_fail.json
 echo $?   # 預期：2（硬門禁：恆等式失敗必須以退出碼 2 終止）
 ```

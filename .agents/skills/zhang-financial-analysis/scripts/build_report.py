@@ -315,6 +315,52 @@ window.__chartsDone = true;
 </body></html>"""
 
 
+def resolve_chromium() -> Path:
+    """跨平台解析 Chromium 路徑：$CHROME_BIN → Playwright 快取 → macOS Chrome → Linux 原路徑。"""
+    import os
+    env_bin = os.environ.get("CHROME_BIN", "").strip()
+    if env_bin:
+        p = Path(env_bin).expanduser()
+        if p.is_file():
+            return p
+
+    for root in (
+        Path.home() / "Library/Caches/ms-playwright",
+        Path.home() / ".cache/ms-playwright",
+    ):
+        if not root.is_dir():
+            continue
+        for pat in (
+            "chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell",
+            "chromium-*/chrome-mac*/Chromium.app/Contents/MacOS/Chromium",
+            "chromium-*/chrome-linux*/chrome",
+        ):
+            for h in sorted(root.glob(pat), reverse=True):
+                if h.is_file():
+                    return h
+
+    for mac_p in (
+        Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+        Path("/Applications/Chromium.app/Contents/MacOS/Chromium"),
+    ):
+        if mac_p.is_file():
+            return mac_p
+
+    for lin_p in (
+        Path.home() / ".cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell",
+        Path.home() / ".cache/ms-playwright/chromium-1259/chrome-linux64/chrome",
+    ):
+        if lin_p.is_file():
+            return lin_p
+
+    for name in ("google-chrome", "chromium", "chromium-browser"):
+        found = shutil.which(name)
+        if found:
+            return Path(found)
+
+    raise SystemExit("[ERROR] 找不到 Chromium；請設 CHROME_BIN 或安裝 Google Chrome / playwright chromium")
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="零參數即可執行：自動偵測 workspace/report_v1.md 與 charts_v1.json")
@@ -377,21 +423,19 @@ def main():
     print(f"[OK] HTML {out_html}  ({len(doc)/1024:.0f} KB)")
 
     if a.pdf:
-        chrome = (Path.home() / ".cache/ms-playwright"
-                  / "chromium-1259/chrome-linux64/chrome")
-        shell = (Path.home() / ".cache/ms-playwright"
-                 / "chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell")
-        binp = shell if shell.is_file() else chrome
-        if not binp.is_file():
-            raise SystemExit("[ERROR] 找不到 Chromium；請設 CHROME_BIN 或安裝 playwright chromium")
-        libs = Path.home() / ".chromium-libs/usr/lib/x86_64-linux-gnu"
+        binp = resolve_chromium()
         env = dict(**__import__("os").environ)
-        if libs.is_dir():
-            env["LD_LIBRARY_PATH"] = str(libs) + ":" + env.get("LD_LIBRARY_PATH", "")
+        if sys.platform.startswith("linux"):
+            libs = Path.home() / ".chromium-libs/usr/lib/x86_64-linux-gnu"
+            if libs.is_dir():
+                env["LD_LIBRARY_PATH"] = str(libs) + ":" + env.get("LD_LIBRARY_PATH", "")
         pdf = str(a.out) + ".pdf"
-        cmd = [str(binp), "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-               "--no-pdf-header-footer", f"--print-to-pdf={pdf}",
-               "--virtual-time-budget=25000", out_html.resolve().as_uri()]
+        cmd = [str(binp)]
+        if "headless-shell" not in binp.name:
+            cmd.append("--headless")
+        cmd.extend(["--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                    "--no-pdf-header-footer", f"--print-to-pdf={pdf}",
+                    "--virtual-time-budget=25000", out_html.resolve().as_uri()])
         subprocess.run(cmd, env=env, check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print(f"[OK] PDF  {pdf}  ({Path(pdf).stat().st_size/1024/1024:.2f} MB)")

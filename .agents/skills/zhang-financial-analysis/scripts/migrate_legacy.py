@@ -5,11 +5,51 @@ migrate_legacy.py — 把舊版（模型自寫 HTML/CSS）報告遷移到 v1.1 �
 只換皮、不動內容：替換 <style>、清 inline 硬編色、統一圖表層（SVG／字體／色序／關動畫）。
 用法：python3 migrate_legacy.py old.html [new.html] [--pdf]
 """
-import os, re, subprocess, sys
+import os, re, shutil, subprocess, sys
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
 THEME = SKILL / "assets/theme.css"
+
+
+def resolve_chromium() -> Path:
+    """跨平台解析 Chromium 路徑：$CHROME_BIN → Playwright 快取 → macOS Chrome → Linux 原路徑。"""
+    env_bin = os.environ.get("CHROME_BIN", "").strip()
+    if env_bin:
+        p = Path(env_bin).expanduser()
+        if p.is_file():
+            return p
+    for root in (
+        Path.home() / "Library/Caches/ms-playwright",
+        Path.home() / ".cache/ms-playwright",
+    ):
+        if not root.is_dir():
+            continue
+        for pat in (
+            "chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell",
+            "chromium-*/chrome-mac*/Chromium.app/Contents/MacOS/Chromium",
+            "chromium-*/chrome-linux*/chrome",
+        ):
+            for h in sorted(root.glob(pat), reverse=True):
+                if h.is_file():
+                    return h
+    for mac_p in (
+        Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+        Path("/Applications/Chromium.app/Contents/MacOS/Chromium"),
+    ):
+        if mac_p.is_file():
+            return mac_p
+    for lin_p in (
+        Path.home() / ".cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell",
+        Path.home() / ".cache/ms-playwright/chromium-1259/chrome-linux64/chrome",
+    ):
+        if lin_p.is_file():
+            return lin_p
+    for name in ("google-chrome", "chromium", "chromium-browser"):
+        found = shutil.which(name)
+        if found:
+            return Path(found)
+    raise SystemExit("[ERROR] 找不到 Chromium；請設 CHROME_BIN 或安裝 Google Chrome / playwright chromium")
 
 LEGACY_CSS = """
 /* ===== legacy class map（僅供舊報告遷移）===== */
@@ -159,17 +199,19 @@ def migrate(path, out=None, do_pdf=False):
     print(f"[OK] {out}  ({len(h)/1024:.0f} KB)")
     if do_pdf:
         pdf = out.with_suffix(".pdf")
-        chrome = Path.home() / ".cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell"
-        if not chrome.is_file():
-            chrome = Path.home() / ".cache/ms-playwright/chromium-1259/chrome-linux64/chrome"
+        chrome = resolve_chromium()
         env = dict(os.environ)
-        libs = Path.home() / ".chromium-libs/usr/lib/x86_64-linux-gnu"
-        if libs.is_dir():
-            env["LD_LIBRARY_PATH"] = str(libs) + ":" + env.get("LD_LIBRARY_PATH", "")
-        subprocess.run([str(chrome), "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                        "--no-pdf-header-footer", f"--print-to-pdf={pdf}",
-                        "--virtual-time-budget=20000", out.resolve().as_uri()],
-                       env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if sys.platform.startswith("linux"):
+            libs = Path.home() / ".chromium-libs/usr/lib/x86_64-linux-gnu"
+            if libs.is_dir():
+                env["LD_LIBRARY_PATH"] = str(libs) + ":" + env.get("LD_LIBRARY_PATH", "")
+        cmd = [str(chrome)]
+        if "headless-shell" not in chrome.name:
+            cmd.append("--headless")
+        cmd.extend(["--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                    "--no-pdf-header-footer", f"--print-to-pdf={pdf}",
+                    "--virtual-time-budget=20000", out.resolve().as_uri()])
+        subprocess.run(cmd, env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print(f"[OK] {pdf}  ({pdf.stat().st_size/1024/1024:.2f} MB)")
     return out
 
