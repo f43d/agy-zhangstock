@@ -109,6 +109,63 @@ cash_q = {
     "TTM_capex_over_dna": round(ttm_capex / (521892 + 777958 + 58512), 2),
 }
 
+# ---------- 5b. Extra core/segment/leverage metrics & post-audit valuation ratios ----------
+h1_inc = h1_27["income_statement"]
+h1_bs = h1_27["balance_sheet"]
+core_gross_minus_3exp = (
+    h1_inc["revenue"] - h1_inc["operating_cost"]
+    - h1_inc["selling_expenses"] - h1_inc["admin_expenses"] - h1_inc["rd_expenses"]
+)
+core_after_recurring_other = core_gross_minus_3exp + h1_inc["other_income"]
+core_after_finance = core_after_recurring_other - h1_inc["finance_expenses"]
+net_cash_company_k = (h1_bs["monetary_funds"] + h1_bs["bank_deposits"]) - (
+    h1_bs["bonds_payable"] + h1_bs["short_term_borrowings"]
+)
+LEASE_TOTAL_H1_K = 378000  # 2026-09-30 流動+非流動租賃負債合計（附註 17(b)）
+ADJ_OP_TTM_USD_M = 5196.3  # 非 HKFRS 經調整經營溢利 TTM（FY26 + H1FY27 - H1FY26）
+ev_usd_bn_fully_diluted = round(
+    PRICE_HKD * (SHARES_30SEP26 + WARRANT_SHARES + CB2028_SHARES) / HKD_PER_USD / 1e9
+    - net_cash_company_k / 1e6 + LEASE_TOTAL_H1_K / 1e6,
+    1,
+)
+adj_ttm_eps_basic_hkd = round(adj_ttm * 1000 / SHARES_30SEP26 * HKD_PER_USD, 3)
+
+per_share.update({
+    "ev_usd_bn_fully_diluted": ev_usd_bn_fully_diluted,
+    "ev_over_adj_ebit_ttm_x": round(ev_usd_bn_fully_diluted * 1000 / ADJ_OP_TTM_USD_M, 2),
+    "p_fcf_ttm_x": round((MKTCAP_USD / 1e6) / cash_q["TTM_fcf_usd_m"], 1),
+    "fcf_conversion_ttm_pct": round(cash_q["TTM_fcf_usd_m"] / (adj_ttm / 1000) * 100, 1),
+    "adj_ttm_eps_basic_hkd": adj_ttm_eps_basic_hkd,
+    "pe_on_adj_ttm_basic_x": round(PRICE_HKD / adj_ttm_eps_basic_hkd, 2),
+    "pe_note": "pe_on_adj_ttm_basic_x = 基本股數口徑；pe_on_fully_diluted_adj_x = 全稀釋口徑（含認股權證及 2028 債券轉股）",
+})
+
+# 分部數據來自 2025/26 年報附註 3 及 2026/27 中期報告附註 2(a)（USD'000）
+ADJ_EPS_FY26_HKD = round(0.1651 * HKD_PER_USD, 3)  # 年報非 HKFRS 基本 EPS 16.51 美仙
+DIV_FY26_HKD = 0.422                                # 2026 全年股息 42.2 港仙（8.5 + 33.7）
+extra = {
+    "tax_rate_on_adj_pretax_h1_pct": round(617611 / 3058826 * 100, 2),
+    "rd_pct_rev_h1": round(h1_inc["rd_expenses"] / h1_inc["revenue"] * 100, 2),
+    "isg_margin_h1_pct": round(1869199 / 19854887 * 100, 2),
+    "idg_margin_h1_pct": round(2436404 / 34473620 * 100, 2),
+    "ssg_margin_h1_pct": round(1497515 / 5960708 * 100, 2),
+    "isg_margin_fy26_pct": 0.38,
+    "idg_margin_fy26_pct": 7.16,
+    "ssg_margin_fy26_pct": 22.35,
+    "core_gross_minus_3exp_usd_k": core_gross_minus_3exp,
+    "core_after_recurring_other_usd_k": core_after_recurring_other,
+    "core_after_finance_usd_k": core_after_finance,
+    "interest_cover_core_h1_x": round((core_after_finance + h1_inc["interest_expenses"]) / h1_inc["interest_expenses"], 2),
+    "adj_op_ttm_usd_m": ADJ_OP_TTM_USD_M,
+    "net_cash_company_usd_m": round(net_cash_company_k / 1000, 1),
+    "net_debt_incl_warrant_usd_m": round((WARRANT_LIAB - net_cash_company_k) / 1000, 1),
+    "net_debt_incl_warrant_lease_usd_m": round((WARRANT_LIAB + LEASE_TOTAL_H1_K - net_cash_company_k) / 1000, 1),
+    "adj_eps_fy26_hkd": ADJ_EPS_FY26_HKD,
+    "payout_ratio_fy26_pct": round(DIV_FY26_HKD / ADJ_EPS_FY26_HKD * 100, 1),
+    "div_yield_fy26_pct": round(DIV_FY26_HKD / PRICE_HKD * 100, 2),
+    "rev_per_employee_usd_k": round(ttm_rev / 75200, 1),
+}
+
 # ---------- 6. Working-capital cash drag in H1 FY2026/27 ----------
 wc_drag = {
     "inventory_change_usd_m": round((20591289 - 11720885) / 1000, 1),
@@ -175,6 +232,7 @@ out = {
     "five_year": five_year,
     "scenarios": scenarios,
     "adjusted_profit_reported": adj_parent,
+    "extra": extra,
 }
 Path("workspace/report_metrics.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps(out, ensure_ascii=False, indent=2))

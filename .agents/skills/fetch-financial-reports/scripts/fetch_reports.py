@@ -178,6 +178,8 @@ def main() -> None:
         company_dir = lab_root / "companies" / f"{code}_{safe_name}"
 
     reports_dir = company_dir / "reports"
+    if not args.dry_run:
+        reports_dir.mkdir(parents=True, exist_ok=True)
     downloaded, skipped, listed = [], [], []
     for ftype, d in sorted(latest.items()):
         date_str = d.get("DATE_TIME", "")

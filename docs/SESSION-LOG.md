@@ -13,9 +13,9 @@
 **教訓與後續追蹤**：
 - macOS 企業網 TLS 根憑證位於 Keychain，系統 Python `urllib` 須透過 `uv run --python 3.12 --with truststore` 注入系統信任庫，不需修改原腳本或關閉 SSL 驗證。
 - 本機代理 `HTTP_PROXY=127.0.0.1:...` 會攔截 LAN IP，連 `futu-proxy` 必設 `NO_PROXY=192.168.1.95`。
-- 兩個原版腳本缺陷已記錄於 `docs/PORTING.md`（本輪依 D2 未改原邏輯，待後續獨立 PR 修復）：① `ocr_mistral.py` 未內嵌 `pg["tables"]` 導致 `[tbl-N.md]` 佔位符；② `fetch_reports.py` 遇已存在但缺 `reports/` 子目錄的舊公司未自動 `mkdir`。
+- 兩項原版腳本缺陷與 `compute_report_metrics.py` 欄位缺口已於基準 `816b112` 推送後以獨立修復 commit 一次補齊並實測通過：`ocr_mistral.py` 自動內嵌 `pg["tables"]`（實測 `tables_inlined=1`、零 `[tbl-` 佔位符）、`fetch_reports.py` 自動建 `reports/`（`--dry-run` 零副作用）、`compute_report_metrics.py` 輸出與 `report_metrics.json` 100% 逐字元一致。
 
-**結束狀態**：全部 Phase 0–5 文件與回歸底稿已完成並於本機提交（`git status` 乾淨、零敏感資訊與大 PDF 入倉），待用戶批准後推送至 `origin/main`。
+**結束狀態**：基準移植 `816b112` 已推送 `origin/main`；三項獨立修復已於本機驗證提交，工作區乾淨。
 
 ---
 

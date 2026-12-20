@@ -24,6 +24,7 @@ import argparse
 import base64
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -75,6 +76,23 @@ def post_ocr(key: str, b64: str, retries: int = 2) -> dict:
     sys.exit("[ERROR] 重試耗盡")  # 不可達，保底
 
 
+def inline_tables(md: str, tables: list) -> tuple:
+    """將 Mistral OCR 回傳之 pg['tables'] 內嵌回 markdown，取代 [tbl-N.md](tbl-N.md) 佔位符。"""
+    inlined = 0
+    for tbl in tables or []:
+        tid = (tbl.get("id") or "").strip()
+        content = (tbl.get("content") or "").strip()
+        if not tid or not content:
+            continue
+        pat = re.compile(rf"\[[^\]]*\]\({re.escape(tid)}\)")
+        if pat.search(md):
+            md = pat.sub(lambda _: content, md)
+        else:
+            md = (md.rstrip() + "\n\n" + content).strip()
+        inlined += 1
+    return md, inlined
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Mistral OCR 財報 PDF → Markdown")
     ap.add_argument("--input", required=True, help="PDF 路徑")
@@ -98,9 +116,13 @@ def main() -> None:
         sys.exit("[ERROR] API 回應無頁面內容")
 
     out = []
+    tables_inlined = 0
     for pg in sorted(pages, key=lambda p: p.get("index", 0)):
         out.append(f"<!-- page {pg.get('index', 0) + 1} -->")
-        out.append((pg.get("markdown") or "").strip())
+        md_page = (pg.get("markdown") or "").strip()
+        md_page, n_tbl = inline_tables(md_page, pg.get("tables") or [])
+        tables_inlined += n_tbl
+        out.append(md_page)
     out_path = Path(args.output).expanduser()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n\n".join(out) + "\n", encoding="utf-8")
@@ -110,7 +132,8 @@ def main() -> None:
         "source": str(pdf),
         "output": str(out_path),
         "pages_processed": usage.get("pages_processed", len(pages)),
-        "chars": sum(len(p.get("markdown") or "") for p in pages),
+        "tables_inlined": tables_inlined,
+        "chars": sum(len(s) for s in out),
         "model": resp.get("model", "mistral-ocr-latest"),
     }
     print(json.dumps(summary, ensure_ascii=False))

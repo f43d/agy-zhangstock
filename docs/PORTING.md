@@ -139,6 +139,7 @@ $ uv run --python 3.12 --with truststore python3 -c '...fetch_reports.py --code 
 3. **Workspace Trust**：依 Antigravity 安全機制，專案級 `.agents/agents/*.md` 需在 Antigravity App 信任本工作區後方可載入。
 4. **macOS CFF OTF 轉 PDF 體積**：macOS Chrome Skia 將 `.otf` 字體子集化為 Type3 向量字形，PDF 體積約 3.67 MB（高於 Linux TrueType 內嵌之 1.7 MB），視覺清晰無豆腐塊。
 5. **macOS 本地代理與企業 TLS**：若本機設 `HTTP_PROXY=http://127.0.0.1:...`，須將 `192.168.1.95` 加入 `NO_PROXY` 方可直連 LAN `futu-proxy`；若系統 Python 遇企業根憑證 `CERTIFICATE_VERIFY_FAILED`，以 `uv run --python 3.12 --with truststore` 注入 macOS Keychain 即可。
-6. **待後續優化（本次依 D2 原樣保留未動）**：
-   - `scripts/ocr_mistral.py` 送出 `"table_format": "markdown"` 時僅寫入 `pg["markdown"]` 未內嵌 `pg["tables"]`（保留 `[tbl-N.md]` 佔位符），建議後續單獨 PR 補入內嵌邏輯。
-   - `fetch_reports.py` 遇既有無 `reports/` 子目錄的舊公司（git 不追蹤空目錄）未預先 `mkdir`，clone 後首跑須先 `mkdir -p companies/<code>_<名>/reports`。
+6. **已於移植後獨立修復項（`fix(scripts)`）**：
+   - `scripts/ocr_mistral.py`：新增 `inline_tables()` 自動將 Mistral API 回傳的 `pg["tables"]` 內嵌取代 `[tbl-N.md](tbl-N.md)` 佔位符，並於 summary 回報 `tables_inlined`（1 頁中報損益表實測 PASS）。
+   - `fetch_reports.py`：非 `--dry-run` 下載前自動執行 `reports_dir.mkdir(parents=True, exist_ok=True)`，修復既有公司 clone 後缺空目錄導致 `curl` 寫入失敗（實測 `--dry-run` 無副作用、實載 PASS）。
+   - `workspace/compute_report_metrics.py`：補齊 8 個審計後欄位（含 `extra` 與 `pe_on_adj_ttm_basic_x` 等），重跑輸出與 `workspace/report_metrics.json` 100% 逐字元一致。
