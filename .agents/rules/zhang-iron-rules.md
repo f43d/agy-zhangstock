@@ -10,7 +10,7 @@ description: 張氏法證財務分析常駐鐵律、一句話觸發規則、樣�
 當用戶說出 **「用張氏框架分析 <股票代碼或公司名>」**（或輸入 `/zhang-financial-analysis`）時：
 - **立即啟動完整 SOP**（讀取並依序執行 `.agents/skills/zhang-financial-analysis/SKILL.md` 的 Phase 0–5）。
 - **禁止**在未自檢前向用戶索取路徑、腳本參數或渲染指令。
-- Phase 0 先一次檢查全部前置條件（Python/`uv`、Chrome、Noto Sans CJK TC 字體、Mistral/MinerU 憑證存在性、行情來源、PDF 是否已存在）；若有缺失，**一次列清全部缺項**再停下，不得邊跑邊問。
+- Phase 0 先一次檢查全部前置條件（Python/`uv`、Chrome、Noto Sans CJK TC 字體、DashScope/Mistral/MinerU 憑證存在性、行情來源、PDF 是否已存在）；若有缺失，**一次列清全部缺項**再停下，不得邊跑邊問。
 
 ## 六條不可違反的法證鐵律
 
@@ -31,6 +31,6 @@ description: 張氏法證財務分析常駐鐵律、一句話觸發規則、樣�
 
 ## 安全護欄
 
-- 絕不在 repo、報告或對話中輸出任何 API key、OAuth token 或帳號密鑰（Mistral、MinerU、Futu）。
+- 絕不在 repo、報告或對話中輸出任何 API key、OAuth token 或帳號密鑰（DashScope、Mistral、MinerU、Futu）。
 - 原始財報 PDF（`companies/*/reports/*.pdf`）、分卷 PDF（`workspace/*.pdf`）與 OCR 圖片不入 git；文字與 JSON 底稿入倉保留法證軌跡。
 - 教育性研究用途，非投資建議。

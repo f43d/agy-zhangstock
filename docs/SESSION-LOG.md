@@ -15,7 +15,9 @@
 - 本機代理 `HTTP_PROXY=127.0.0.1:...` 會攔截 LAN IP，連 `futu-proxy` 必設 `NO_PROXY=192.168.1.95`。
 - 兩項原版腳本缺陷與 `compute_report_metrics.py` 欄位缺口已於基準 `816b112` 推送後以獨立修復 commit 一次補齊並實測通過：`ocr_mistral.py` 自動內嵌 `pg["tables"]`（實測 `tables_inlined=1`、零 `[tbl-` 佔位符）、`fetch_reports.py` 自動建 `reports/`（`--dry-run` 零副作用）、`compute_report_metrics.py` 輸出與 `report_metrics.json` 100% 逐字元一致。
 
-**結束狀態**：基準移植 `816b112` 已推送 `origin/main`；三項獨立修復已於本機驗證提交，工作區乾淨。
+- **D7 OCR 鏈升級（阿里百煉 `qwen3.5-ocr` 取代 Mistral 為首選）**：經用戶拍板新增 `scripts/ocr_qwen.py`（`pypdfium2` 加鎖渲染＋多線程並行打百煉 OpenAI 相容 `chat/completions`、`min_pixels=3072`、`max_pixels=2621440`、支援 `--pages` 抽頁與全本、內建 `truststore` 注入與 `<!-- page N -->` 頁碼標記）。實測 00992 中報第 5–10 頁（三大合併報表 6 頁）：7.23 秒、18,582 tokens、**¥0.0166**（推算全本 353 頁 < ¥1，較 Mistral 便宜 ~90%）、12/12 核心數字零誤差。同步更新 `SKILL.md`、`zhang-extractor.md`、`zhang-iron-rules.md`、`README.md` 與 `PORTING.md`。
+
+**結束狀態**：基準移植 `816b112` 與腳本修復 `7b3bd0c` 已推送 `origin/main`；`ocr_qwen.py` 與 D7 升級已於本機驗證完成，工作區乾淨。
 
 ---
 

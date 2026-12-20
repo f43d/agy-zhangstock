@@ -28,9 +28,13 @@ BASE="https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@main/Sans/OTF/TraditionalCh
 curl -fsSL "$BASE/NotoSansCJKtc-Regular.otf" -o ~/Library/Fonts/NotoSansCJKtc-Regular.otf
 curl -fsSL "$BASE/NotoSansCJKtc-Bold.otf" -o ~/Library/Fonts/NotoSansCJKtc-Bold.otf
 
-# Mistral OCR 金鑰（不入倉、不進對話）
+# 阿里百煉 Qwen3.5-OCR 金鑰（首選，~¥1/份；不入倉、不進對話）
 mkdir -p ~/.secrets && chmod 700 ~/.secrets
-read -s "?貼上 Mistral API key 後按 Enter: " KEY && printf '%s' "$KEY" > ~/.secrets/mistral_api_key && unset KEY && chmod 600 ~/.secrets/mistral_api_key
+read -s "?貼上 DashScope API key 後按 Enter: " KEY && printf '%s' "$KEY" > ~/.secrets/dashscope_api_key && unset KEY && chmod 600 ~/.secrets/dashscope_api_key
+# 若使用百煉業務空間專屬域名，加入 ~/.zshenv：
+# export DASHSCOPE_BASE_URL="https://<WorkspaceId>.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+
+# 選用備援：Mistral OCR 金鑰（~/.secrets/mistral_api_key，chmod 600）
 
 # 選用：連接 LAN futu-proxy（維持單點 OAuth；不可用時自動降級 web search）
 # export FUTU_PROXY_URL="http://192.168.1.95:8100"
@@ -64,7 +68,8 @@ agy-zhangstock/
 │   │   │   ├── references/                        # style-standard / report-blueprint / industry-matrix
 │   │   │   └── scripts/
 │   │   │       ├── verify_financials.py           # 確定性會計恆等式、單季倒推、TTM、紅線
-│   │   │       ├── ocr_mistral.py                 # Mistral OCR PDF → 帶頁碼 Markdown
+│   │   │       ├── ocr_qwen.py                    # 阿里百煉 Qwen3.5-OCR PDF → 帶頁碼 Markdown（首選）
+│   │   │       ├── ocr_mistral.py                 # Mistral OCR PDF → 帶頁碼 Markdown（備援）
 │   │   │       ├── build_report.py                # 統一渲染管線（零參數，跨 macOS/Linux）
 │   │   │       ├── check_numbers.py               # D4 第一層確定性數值核對閘門
 │   │   │       └── migrate_legacy.py              # 舊報告換皮遷移（跨 macOS/Linux）

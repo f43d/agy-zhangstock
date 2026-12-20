@@ -28,7 +28,7 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
 在讀取財報前，先執行一次整合自檢（**嚴禁印出任何密鑰內容**）：
 1. **Python 與 `uv`**：確認 `python3` 與 `uv` 可用（需要第三方套件時走 `uv run --python 3.12 --with pypdf --with pypdfium2 --with pillow`）。
 2. **PDF 渲染器與字體**：確認系統 Chrome／Chromium（`$CHROME_BIN` → Playwright 快取 → `/Applications/Google Chrome.app/...` → Linux 路徑）及 `Noto Sans CJK TC` 字體存在。
-3. **OCR 憑證存在性（只報有／無）**：檢查 `MISTRAL_API_KEY` 或 `~/.secrets/mistral_api_key`，以及 `mineru-open-api` 是否已安裝／登入。
+3. **OCR 憑證存在性（只報有／無）**：優先檢查阿里百煉 `DASHSCOPE_API_KEY` 或 `~/.secrets/dashscope_api_key`（＋ `DASHSCOPE_BASE_URL`，用於首選 `qwen3.5-ocr`）；其次檢查 `MISTRAL_API_KEY` 或 `~/.secrets/mistral_api_key`（備援），以及 `mineru-open-api` 是否已安裝／登入。
 4. **市場數據可用性**：檢查 `$FUTU_PROXY_URL`（優先）或 `~/.futu/bin/futu auth status`；若均不可用，標記「降級 web search」並在 `market_context.md` 註明來源。
 5. **目標財報 PDF**：檢查 `companies/<code>_<名稱>/reports/` 是否已有最新年報／中報 PDF；若缺失，港股可直接由 Phase 1 呼叫 `fetch_reports.py` 自動下載。
 
@@ -44,7 +44,7 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
    ```
 2. **行業與準則識別**：依主營業務強制讀取 `references/industry-matrix.md`，鎖定對應行業模組、HKFRS/CAS 校準規則與第 8 模組補充法證透鏡（含 8K 觸發式選配：科技／高股份支付→稀釋調整；長壽命公用→fade／現行成本；收入或準備異常→預設 checklist；命中與否皆於報告附錄註明）。
 3. **派遣 `zhang-extractor` 子代理**（`invoke_subagent`, `TypeName: "zhang-extractor"`, `Model: "flash"`）：
-   - 依 OCR 三級鏈（Mistral OCR 首選、>50MB 用 `pypdf` 分卷並重編第二卷頁碼 → 恆等式 FAIL 時自動切 `mineru-open-api extract` precision → 小檔 flash 兜底）產出 `workspace/<代碼>_<期間>_ocr.md`。
+   - 依 D7 三級 OCR 鏈（**① 首選 `scripts/ocr_qwen.py`（`qwen3.5-ocr`，無 50MB/頁數限制、直出 Markdown 表格與 `<!-- page N -->`，支援 `--pages` 抽頁或全本）** → ② 備援 `scripts/ocr_mistral.py`（Mistral OCR，>50MB 用 `pypdf` 分卷並重編第二卷頁碼）→ ③ 恆等式 FAIL 自動重抽 `mineru-open-api extract` precision）產出 `workspace/<代碼>_<期間>_ocr.md`。
    - 抽取三表與附註至 `workspace/raw_extracted.json`。
    - 執行 `python3 scripts/verify_financials.py --input workspace/raw_extracted.json --output workspace/verified_metrics.json`，直到全部會計恆等式 `PASS`（退出碼 0）。
    - 如需公司特有衍生指標（如 TTM 營運資金天數、全稀釋 EPS／估值、情景價），以確定性腳本寫入 `workspace/report_metrics.json`。

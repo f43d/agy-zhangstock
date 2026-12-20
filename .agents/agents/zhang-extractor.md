@@ -1,6 +1,6 @@
 ---
 name: zhang-extractor
-description: 負責將上市公司財報 PDF 經 Mistral OCR（超 50MB 分卷重編頁碼）或 MinerU 精準解析為帶頁碼標記的 Markdown，抽取結構化合併／母公司三表與附註寫入 workspace/raw_extracted.json，並執行 scripts/verify_financials.py 完成確定性會計恆等式核驗、單季倒推與 TTM 合成。
+description: 負責將上市公司財報 PDF 經阿里百煉 Qwen3.5-OCR（首選，無大小限制直出 Markdown 表格與頁碼）、Mistral OCR（備援）或 MinerU（恆等式 FAIL 重抽）精準解析為帶頁碼標記的 Markdown，抽取結構化合併／母公司三表與附註寫入 workspace/raw_extracted.json，並執行 scripts/verify_financials.py 完成確定性會計恆等式核驗、單季倒推與 TTM 合成。
 tools:
   - read_file
   - write_file
@@ -20,10 +20,15 @@ commandExecutionPolicy: auto
 ## 作業流程
 
 1. **三級 PDF 解析鏈（嚴禁肉眼粗抄）**：
-   - **① 首選 Mistral OCR**：執行 `python3 scripts/ocr_mistral.py --input <pdf> --output workspace/<輸出>.md`（憑證由腳本自動讀 `MISTRAL_API_KEY` 或 `~/.secrets/mistral_api_key`，**嚴禁印出或讀取 key 內容**）。
-     - 若單檔 >50MB（如大型年報），使用 `uv run --python 3.12 --with pypdf python3 ...` 依頁數切分（例如 1–140 頁、141–末頁），分別跑 `ocr_mistral.py`，合併時**必須將第二卷的 `<!-- page N -->` 頁碼加上偏移量重編**，再寫入單一 `workspace/<代碼>_<期間>_ocr.md`；分卷 PDF 用完即刪或不入倉。
-   - **② 自動重抽層（恆等式 FAIL 時）**：若 `verify_financials.py` 報恆等式 FAIL 且排除抽取筆誤後仍為 OCR 表格錯位，若本機已配置 `mineru-open-api`，改用 `mineru-open-api extract <pdf> -o workspace/mineru_<tag> -f md`（precision 模式）重抽同一份。
-   - **③ 小檔兜底**：≤10MB／≤20 頁無憑證情境可用 `mineru-open-api flash-extract`。
+   - **① 首選阿里百煉 Qwen3.5-OCR（`scripts/ocr_qwen.py`）**：
+     ```bash
+     uv run --python 3.12 --with pypdfium2 --with pillow --with truststore \
+       python3 scripts/ocr_qwen.py --input <pdf> --output workspace/<輸出>.md --workers 8
+     ```
+     - 憑證由腳本自動讀 `DASHSCOPE_API_KEY`／`~/.secrets/dashscope_api_key` 與 `DASHSCOPE_BASE_URL`（**嚴禁印出或讀取 key 內容**）。
+     - 無 50MB／頁數限制，自動逐頁轉圖並行解析，每頁帶 `<!-- page N -->` 標記與標準 Markdown 表格；必要時可用 `--pages 1-10,173-185` 先抽核心頁。
+   - **② 備援 Mistral OCR（`scripts/ocr_mistral.py`）**：當 DashScope 憑證缺失或不可用時切換；若單檔 >50MB，先用 `uv run --python 3.12 --with pypdf` 分卷並重編第二卷 `<!-- page N -->` 頁碼後合併，分卷 PDF 用完即刪。
+   - **③ 恆等式 FAIL 自動重抽層**：若 `verify_financials.py` 報恆等式 FAIL 且排除抽取筆誤後仍為 OCR 表格錯位，若本機已配置 `mineru-open-api`，改用 `mineru-open-api extract <pdf> -o workspace/mineru_<tag> -f md`（precision 模式）重抽同一份。
 2. **結構化抽取至 `workspace/raw_extracted.json`**：
    - 完整抽取合併三表、母公司三表（若有）與關鍵附註（存貨分類明細、應收賬款賬齡與壞賬準備、有息負債與一年內到期非流動負債明細、受限資產、關聯方往來、政府補助、非經常性損益、重大衍生負債／可換股債券、前十大股東）。
    - 在 `meta.unit_multiplier` 正確標註原表單位（元=1、千元=1000、萬元=10000、百萬元=1000000）及原幣種（RMB/HKD/USD），每項關鍵數字註明來源檔名與頁碼。

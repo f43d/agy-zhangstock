@@ -84,7 +84,8 @@ atsutil fonts -list | grep -i "Noto Sans CJK TC"
 
 ### 4.4 OCR 與行情憑證（不入倉、不進對話）
 
-- **Mistral OCR**：設定環境變數 `MISTRAL_API_KEY`，或寫入 `~/.secrets/mistral_api_key`（`chmod 600`）。
+- **阿里百煉 Qwen3.5-OCR（D7 首選，`scripts/ocr_qwen.py`）**：設定 `DASHSCOPE_API_KEY` 或 `~/.secrets/dashscope_api_key`（`chmod 600`）；若用業務空間專屬域名則在 `~/.zshenv` 設定 `DASHSCOPE_BASE_URL`。實測聯想 00992 中報第 5–10 頁（三大合併報表共 6 頁）：耗時 **7.23 秒**、18,582 tokens、估算費用 **¥0.0166**（按頁推算 353 頁全本不到 **¥1**），核心數字 12/12 零誤差且原出標準 Markdown 表格。
+- **Mistral OCR（備援，`scripts/ocr_mistral.py`）**：設定環境變數 `MISTRAL_API_KEY`，或寫入 `~/.secrets/mistral_api_key`（`chmod 600`）。
 - **MinerU 備援（可選）**：安裝 `mineru-open-api` 並執行 `mineru-open-api auth`。
 - **行情數據（D9）**：優先設定 `FUTU_PROXY_URL` 指向 PVE `agent-lxc` 的 `futu_proxy.py:8100`；或於本機安裝 `~/.futu/bin/futu` 並由使用者手動執行 `futu auth login`（腳本與代理絕不嘗試自動登入）。
 
