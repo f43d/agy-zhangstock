@@ -11,6 +11,7 @@ description: 張氏法證財務分析常駐鐵律、一句話觸發規則、樣�
 - **立即啟動完整 SOP**（讀取並依序執行 `.agents/skills/zhang-financial-analysis/SKILL.md` 的 Phase 0–5）。
 - **禁止**在未自檢前向用戶索取路徑、腳本參數或渲染指令。
 - Phase 0 先一次檢查全部前置條件（Python/`uv`、Chrome、Noto Sans CJK TC 字體、DashScope/Mistral/MinerU 憑證存在性、行情來源、PDF 是否已存在）；若有缺失，**一次列清全部缺項**再停下，不得邊跑邊問。
+- **預設交付至 Gemini Notebook**：每份報告通過 Phase 4 審計並執行 `build_report.py` 後，預設將產出的 NotebookLM 專用 Markdown（`output/<code>_<公司>_<period>_<rating>_<score>分.md`）透過 `browser` 子代理上載至用戶指定之 Gemini Notebook（`https://notebook.google.com/notebook/f4d13a51-8951-4a03-8ddc-9dba4059f4b0`），除非用戶明確要求跳過。
 
 ## 六條不可違反的法證鐵律
 

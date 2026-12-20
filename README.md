@@ -47,7 +47,7 @@ read -s "?貼上 DashScope API key 後按 Enter: " KEY && printf '%s' "$KEY" > ~
 
 > **用張氏框架分析 00992**
 
-（或輸入 `/zhang-financial-analysis`）即自動啟動完整 **Phase 0–5** 流水線：環境自檢 → 披露易下載 PDF → Mistral 分卷 OCR → 三表抽取與恆等式驗證 → 法證深挖＋行情對標並行 → 寫內容契約與圖表 → 零參數渲染 HTML/PDF → 確定性數值閘門＋獨立唯讀審計 → 交付報告。**無需再記任何腳本路徑或參數。**
+（或輸入 `/zhang-financial-analysis`）即自動啟動完整 **Phase 0–5** 流水線：環境自檢 → 披露易下載 PDF → Qwen3.5-OCR 解析 → 三表抽取與恆等式驗證 → 法證深挖＋行情對標並行 → 寫內容契約與圖表 → 零參數渲染 HTML／PDF／NotebookLM 專用 `.md` → 確定性數值閘門＋獨立唯讀審計 → 預設自動上載 `.md` 至 Gemini Notebook 並交付報告。**無需再記任何腳本路徑或參數。**
 
 ---
 

@@ -382,6 +382,139 @@ window.__chartsDone = true;
 </body></html>"""
 
 
+def chart_to_markdown(fid, charts):
+    """將 charts_v1.json 的單張圖（含雙子圖）展開為 NotebookLM 可精準檢索的 Markdown 表格與圖說。"""
+    c = charts.get(fid) or {}
+    title = c.get("title", fid)
+    tell = c.get("tell", "")
+    source = c.get("source", "")
+    opt = c.get("option") or {}
+
+    out = [f"### {title}", ""]
+    x_raw = opt.get("xAxis")
+    x_axes = x_raw if isinstance(x_raw, list) else ([x_raw] if isinstance(x_raw, dict) else [])
+    series_list = opt.get("series") or []
+
+    # 按 xAxisIndex 分組（支援單圖與雙子圖）
+    grouped = {}
+    for s in series_list:
+        if not isinstance(s, dict):
+            continue
+        xi = int(s.get("xAxisIndex", 0))
+        grouped.setdefault(xi, []).append(s)
+
+    for xi in sorted(grouped.keys()):
+        x_data = []
+        if xi < len(x_axes) and isinstance(x_axes[xi], dict):
+            x_data = x_axes[xi].get("data") or []
+        ser_group = grouped[xi]
+        if x_data and ser_group:
+            headers = ["期間／項目"] + [s.get("name") or f"序列{k+1}" for k, s in enumerate(ser_group)]
+            out.append("| " + " | ".join(str(h) for h in headers) + " |")
+            out.append("|" + "|".join("---" for _ in headers) + "|")
+            for row_i, x_lbl in enumerate(x_data):
+                vals = [str(x_lbl)]
+                for s in ser_group:
+                    data = s.get("data") or []
+                    cell = data[row_i] if row_i < len(data) else "—"
+                    if isinstance(cell, dict):
+                        cell = cell.get("value", "—")
+                    vals.append("—" if cell is None else str(cell))
+                out.append("| " + " | ".join(vals) + " |")
+            out.append("")
+
+    if tell:
+        out.append(f"> **這張圖告訴你什麼**：{tell}")
+        out.append("")
+    if source:
+        out.append(f"（{source}）")
+        out.append("")
+    return "\n".join(out).rstrip()
+
+
+def export_notebook_md(meta, body_md, charts):
+    """生成給 Google NotebookLM 專用之純淨 UTF-8 Markdown（展開圖表數據表、移除私有渲染標籤）。"""
+    title = meta.get("title", "張氏法證財務分析")
+    code = meta.get("code", "")
+    period = meta.get("period", "")
+    rating = meta.get("rating", "")
+    score = meta.get("score", "")
+    subtitle = meta.get("subtitle", "")
+    valuation = meta.get("valuation", "")
+    score_note = meta.get("score_note", "")
+
+    head_lines = [
+        f"# {title}",
+        "",
+        "## 報告元資料",
+        "",
+        f"- **股票代碼**：{code}" if code else "",
+        f"- **報告期間**：{period}" if period else "",
+        f"- **分析基準**：{subtitle}" if subtitle else "",
+        f"- **五級建議**：{rating}" if rating else "",
+        f"- **財務質地評分**：{score} / 100" if score else "",
+        f"- **估值判斷**：{valuation}" if valuation else "",
+        f"- **評分摘要**：{score_note}" if score_note else "",
+        "",
+        "---",
+        "",
+    ]
+    out_lines = [ln for ln in head_lines if ln != "" or True]
+    # Compact consecutive blanks in header
+    clean_head = []
+    for ln in head_lines:
+        if ln == "" and (not clean_head or clean_head[-1] == ""):
+            continue
+        clean_head.append(ln)
+
+    body_out = []
+    callout_labels = {
+        "TLDR": "本章一句話",
+        "VERDICT": "綜合建議",
+        "NOTE": "備註",
+        "WARN": "風險提示",
+        "NEG": "警示",
+        "POS": "正面亮點",
+    }
+    for ln in body_md.splitlines():
+        s = ln.strip()
+        if s in ("[[kpi]]", "[[cards]]", "[[terms]]"):
+            continue
+        m_fig = re.fullmatch(r"\[\[fig:([\w\-]+)\]\]", s)
+        if m_fig:
+            body_out.append(chart_to_markdown(m_fig.group(1), charts))
+            continue
+        m_co = re.match(r"^>\s*\[!(\w+)\]\s*(.*)$", s)
+        if m_co:
+            kind = m_co.group(1).upper()
+            rest = m_co.group(2).strip()
+            lbl = callout_labels.get(kind, kind)
+            if rest.startswith(lbl):
+                body_out.append(f"> {rest}")
+            else:
+                body_out.append(f"> **{lbl}**：{rest}")
+            continue
+        body_out.append(ln)
+
+    return "\n".join(clean_head).rstrip() + "\n\n" + "\n".join(body_out).strip() + "\n"
+
+
+def notebook_filename(meta, fallback_stem):
+    """產生易於 NotebookLM 來源清單辨識的檔名：<code>_<公司>_<period>_<rating>_<score>分.md"""
+    code = meta.get("code", "").strip()
+    period = meta.get("period", "").strip()
+    rating = meta.get("rating", "").strip()
+    score = meta.get("score", "").strip()
+    title = meta.get("title", "").strip()
+    company = meta.get("company", "").strip()
+    if not company and title:
+        company = re.split(r"[（(\s]", title, maxsplit=1)[0].strip()
+    parts = [p for p in (code, company, period, rating, f"{score}分" if score else "") if p]
+    raw_name = "_".join(parts) if parts else f"{fallback_stem}_notebook"
+    safe = re.sub(r'[\\/:*?"<>|]+', "", raw_name)
+    return f"{safe}.md"
+
+
 def resolve_chromium() -> Path:
     """跨平台解析 Chromium 路徑：$CHROME_BIN → Playwright 快取 → macOS Chrome → Linux 原路徑。"""
     import os
@@ -435,8 +568,9 @@ def main():
     ap.add_argument("--charts", default=None, help="預設 workspace/charts_v1.json（可無）")
     ap.add_argument("--out", default=None, help="不含副檔名；預設 output/<code>_<period>_zhang_report")
     ap.add_argument("--no-pdf", dest="pdf", action="store_false", help="只出 HTML")
+    ap.add_argument("--no-notebook", dest="notebook", action="store_false", help="不產出 NotebookLM 專用 Markdown")
     ap.add_argument("--echarts", default=None, help="echarts.min.js 路徑（預設自動尋找）")
-    ap.set_defaults(pdf=True)
+    ap.set_defaults(pdf=True, notebook=True)
     a = ap.parse_args()
 
     # ---- 自動偵測輸入 ----
@@ -488,6 +622,12 @@ def main():
     out_html.parent.mkdir(parents=True, exist_ok=True)
     out_html.write_text(doc, encoding="utf-8")
     print(f"[OK] HTML {out_html}  ({len(doc)/1024:.0f} KB)")
+
+    if a.notebook:
+        nb_text = export_notebook_md(meta, body_md, charts)
+        nb_path = out_html.parent / notebook_filename(meta, out_html.stem)
+        nb_path.write_text(nb_text, encoding="utf-8")
+        print(f"[OK] NBMD {nb_path}  ({len(nb_text)/1024:.0f} KB)")
 
     if a.pdf:
         binp = resolve_chromium()

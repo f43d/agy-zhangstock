@@ -75,7 +75,7 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
    ```bash
    python3 scripts/build_report.py
    ```
-   自動輸出 `output/<code>_<period>_zhang_report.html` 與 `output/<code>_<period>_zhang_report.pdf`。
+   自動輸出 `output/<code>_<period>_zhang_report.html`、`output/<code>_<period>_zhang_report.pdf`，以及供 Gemini Notebook（NotebookLM）專用的純淨 Markdown `output/<code>_<公司>_<period>_<rating>_<score>分.md`（自動展開全部圖表數據表與圖說、移除私有標籤）。
 5. **密度與視覺驗收**：使用 `uv run --python 3.12 --with pypdfium2 --with pillow` 將 PDF 逐頁轉圖並量測底部空白率，確認平均空白 ≤18%、單頁 ≤35%、無豆腐塊與截斷。
 
 ---
@@ -96,7 +96,11 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
 
 ---
 
-### Phase 5：交付與下期追蹤清單
+### Phase 5：交付、預設自動上載 Gemini Notebook 與下期追蹤清單
 
 1. 同步最新立論至 `companies/<code>_<名稱>/stance.md`（供下期「與上次相比」追蹤）。
-2. 向用戶呈現精煉執行摘要：最終五級建議、財務質地評分、估值判斷、恆等式與審計結果（明示 D4 降級狀態）、交付檔案路徑（HTML／PDF／Markdown／JSON 底稿），以及「下期財報重點追蹤的 3–5 個量化指標」。
+2. **預設交付至 Gemini Notebook（NotebookLM）**：
+   - 目標 Notebook URL（預設）：`https://notebook.google.com/notebook/f4d13a51-8951-4a03-8ddc-9dba4059f4b0`（可由環境變數 `ZHANG_NOTEBOOK_URL` 覆寫；除非用戶明確要求跳過，每份通過 Phase 4 審計的報告預設執行）。
+   - `build_report.py` 會自動產出 NotebookLM 專用 `.md`（`output/<code>_<公司>_<period>_<rating>_<score>分.md`）。
+   - 派遣 `browser` 子代理（`Model: "flash"`）打開上述 Notebook URL 與「Add sources」上載視窗；若瀏覽器沙盒允許 `setInputFiles` 則自動完成上載，若遭 Google 網域檔案上載沙盒保護擋下（`protected authentication pages`），則保持上載視窗開啟並直接提供檔案路徑給用戶 1 秒拖放（嚴禁嘗試繞過沙盒）。
+3. 向用戶呈現精煉執行摘要：最終五級建議、財務質地評分、估值判斷、恆等式與審計結果（明示 D4 降級狀態）、交付檔案路徑（HTML／PDF／NotebookLM `.md`／JSON 底稿）、NotebookLM 上載確認，以及「下期財報重點追蹤的 3–5 個量化指標」。
