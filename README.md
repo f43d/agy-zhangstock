@@ -1,102 +1,125 @@
-# cheungstock — 張氏法證財務分析 OpenCode Skill 套件
+# agy-zhangstock — 張氏法證財務分析 Antigravity 原生套件
 
-把 Gemini Deep Research 報告《張氏財務分析框架深度解構、海康威視跨期法證核驗與 OpenCode 多智能體 Skill 完整工程方案》（全文存檔：`docs/research-report.md`）第五章的可部署套件，忠實落地為一個 OpenCode V2 skill 套件倉。
+本倉庫是張新民教授「張氏法證財務分析框架」（底子／面子／日子、資產負債表重構、母子公司雙表對比、核心利潤獲現率、現金流肖像八型與財務排雷）在 **Google Antigravity** 上的唯一權威版本（由 `cheungstock@271e0ff` 移植並原生化；`cheungstock` 已凍結不再更新）。
 
 > 教育性研究用途，非投資建議。
 
-## 套件內容
+---
 
-```
-.opencode/
-├── skills/zhang-financial-analysis/
-│   ├── SKILL.md                      # 主技能：張氏法證 SOP（Phase 0–5）
-│   ├── references/industry-matrix.md # 六大行業適配 + HKFRS/CAS 校準
-│   ├── references/report-blueprint.md# 8+1 報告模組藍圖（內容契約）
-│   ├── references/style-standard.md  # 報告風格與排版標準 v1.1（令牌／9 元件／圖表硬規範／分頁紀律）
-│   ├── assets/theme.css              # 唯一權威樣式表（含舊報告兼容層）— 改風格只改此檔
-│   ├── assets/echarts.min.js         # 內嵌用圖表庫（離線自包含）
-│   └── scripts/
-│       ├── verify_financials.py      # 確定性核驗：四大會計恆等式、單季倒推、TTM、五道紅線、現金流八型
-│       ├── build_report.py           # 統一渲染管線（零參數）：md 契約＋charts.json → HTML → A4 PDF
-│       └── migrate_legacy.py         # 舊報告換皮遷移（替換樣式、清 inline 色、圖表高度繼承）
-├── skills/fetch-financial-reports/
-│   ├── SKILL.md                      # 披露易財報下載 SOP（與張氏管線銜接）
-│   └── scripts/fetch_reports.py     # 確定性下載器：檢索分類去重下載 + 新公司骨架
-└── agents/
-    ├── zhang-extractor.md   # 財報 PDF → 結構化 JSON + 恆等式核驗
-    ├── zhang-forensic.md    # 張氏法證：資產重構、母子公司對比、附註深挖
-    ├── zhang-market.md      # 行情與同行對標（akshare-one MCP）
-    ├── zhang-visualizer.md  # ECharts 互動報告 + Playwright 高保真 PDF
-    └── zhang-auditor.md     # 跨廠家獨立唯讀審計（品質門禁）
-opencode.jsonc                  # 專案配置：模型、MCP、權限白名單
-install.sh                      # 全域安裝腳本
-tests/                          # verify_financials.py 冒煙測試（PASS + FAIL 路徑）
-docs/                           # 研究報告全文、設計文件、環境適配清單
+## 三步上手（Clone 即可跑）
+
+### 1. Clone 並在 Antigravity App 開啟工作區
+
+```bash
+git clone git@github-agy-zhangstock:f43d/agy-zhangstock.git
 ```
 
-## 報告樣式：一律走統一管線
+在 Google Antigravity App 打開此資料夾並信任工作區，Antigravity 會自動載入：
+- 常駐規則：`.agents/rules/zhang-iron-rules.md` ＋ `AGENTS.md`
+- 主技能與下載器：`.agents/skills/zhang-financial-analysis/`、`.agents/skills/fetch-financial-reports/`
+- 4 個自訂子代理：`.agents/agents/zhang-{extractor,forensic,market,auditor}.md`
 
-所有報告的視覺呈現只由 `assets/theme.css` ＋ `scripts/build_report.py` 決定；**禁止**在報告 HTML 內另寫 `<style>` 或自創元件。規範全文見 `references/style-standard.md`（v1.1，頁數不限、只約束空白率）。
+### 2. 安裝字體與憑證（macOS / Linux 一次完成）
 
-```sh
-# 用戶只需說「用張氏框架分析 XXX」；以下指令由技能自動執行，無需下參數
-python3 .opencode/skills/zhang-financial-analysis/scripts/build_report.py
-# 舊報告遷移
-python3 .opencode/skills/zhang-financial-analysis/scripts/migrate_legacy.py old.html new.html --pdf
+```bash
+# macOS：安裝 Noto Sans CJK TC（Linux 請放 ~/.fonts 並執行 fc-cache -fv）
+mkdir -p ~/Library/Fonts
+BASE="https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@main/Sans/OTF/TraditionalChinese"
+curl -fsSL "$BASE/NotoSansCJKtc-Regular.otf" -o ~/Library/Fonts/NotoSansCJKtc-Regular.otf
+curl -fsSL "$BASE/NotoSansCJKtc-Bold.otf" -o ~/Library/Fonts/NotoSansCJKtc-Bold.otf
+
+# Mistral OCR 金鑰（不入倉、不進對話）
+mkdir -p ~/.secrets && chmod 700 ~/.secrets
+read -s "?貼上 Mistral API key 後按 Enter: " KEY && printf '%s' "$KEY" > ~/.secrets/mistral_api_key && unset KEY && chmod 600 ~/.secrets/mistral_api_key
+
+# 選用：連接 LAN futu-proxy（維持單點 OAuth；不可用時自動降級 web search）
+# export FUTU_PROXY_URL="http://192.168.1.95:8100"
+# export NO_PROXY="${NO_PROXY:+${NO_PROXY},}192.168.1.95,127.0.0.1,localhost"
 ```
 
-## 安裝方式（二選一）
+### 3. 一句話觸發全流程
 
-### A. 專案級安裝（研究工作站 repo，推薦）
+在 Antigravity 對話框輸入：
 
-把本倉的 `.opencode/` 目錄與 `opencode.jsonc` 複製到你的工作站 repo 根目錄（如 stock-lab）。OpenCode 自動發現專案級 skills/agents。這是完整形態：五個 subagent 權限白名單、MCP 配置、subagent 白名單全部生效。
+> **用張氏框架分析 00992**
 
-```sh
-cp -r cheungstock/.opencode/ /path/to/stock-lab/
-cp cheungstock/opencode.jsonc /path/to/stock-lab/
+（或輸入 `/zhang-financial-analysis`）即自動啟動完整 **Phase 0–5** 流水線：環境自檢 → 披露易下載 PDF → Mistral 分卷 OCR → 三表抽取與恆等式驗證 → 法證深挖＋行情對標並行 → 寫內容契約與圖表 → 零參數渲染 HTML/PDF → 確定性數值閘門＋獨立唯讀審計 → 交付報告。**無需再記任何腳本路徑或參數。**
+
+---
+
+## 套件結構
+
+```text
+agy-zhangstock/
+├── AGENTS.md                                      # 專案快速上手與護欄（常駐）
+├── models.yaml                                    # 主編與 4 個子代理模型路由配置
+├── scripts -> .agents/skills/zhang-financial-analysis/scripts  # 單一真相符號連結
+├── .agents/
+│   ├── rules/zhang-iron-rules.md                  # 六條法證鐵律、一句話觸發與 D4 降級規範
+│   ├── skills/
+│   │   ├── zhang-financial-analysis/
+│   │   │   ├── SKILL.md                           # Phase 0–5 SOP（含 /zhang-financial-analysis）
+│   │   │   ├── assets/theme.css                   # 唯一權威樣式表 v1.1（含舊報告兼容層）
+│   │   │   ├── assets/echarts.min.js              # 內嵌離線圖表庫
+│   │   │   ├── references/                        # style-standard / report-blueprint / industry-matrix
+│   │   │   └── scripts/
+│   │   │       ├── verify_financials.py           # 確定性會計恆等式、單季倒推、TTM、紅線
+│   │   │       ├── ocr_mistral.py                 # Mistral OCR PDF → 帶頁碼 Markdown
+│   │   │       ├── build_report.py                # 統一渲染管線（零參數，跨 macOS/Linux）
+│   │   │       ├── check_numbers.py               # D4 第一層確定性數值核對閘門
+│   │   │       └── migrate_legacy.py              # 舊報告換皮遷移（跨 macOS/Linux）
+│   │   └── fetch-financial-reports/
+│   │       ├── SKILL.md                           # 港交所披露易財報下載 SOP
+│   │       └── scripts/fetch_reports.py           # 檢索、分類、去重下載與建骨架
+│   └── agents/
+│       ├── zhang-extractor.md                     # flash：OCR 解析＋三表結構化＋恆等式核驗
+│       ├── zhang-forensic.md                      # inherit：資產重構、母子公司雙表、附註深挖
+│       ├── zhang-market.md                        # flash：futu-proxy／futu CLI／web 行情與同業對標
+│       └── zhang-auditor.md                       # flash（嚴格唯讀）：D4 獨立審計與行文校對
+├── companies/00992_聯想集團/                      # 標的分檔（stance.md；reports/*.pdf 不入倉）
+├── workspace/                                     # 法證底稿與審計紀錄（文字與 JSON 入倉）
+├── output/                                        # 交付報告（Markdown、互動 HTML、A4 PDF）
+├── tests/                                         # verify_financials.py 冒煙測試（PASS + FAIL）
+└── docs/                                          # PORTING.md / PORTING-REGRESSION.md / SESSION-LOG.md
 ```
 
-### B. 全域安裝（本機所有會話可用）
+---
 
-```sh
-cd cheungstock && ./install.sh
+## 模型路由與 D4 審計降級規範（見 `models.yaml`）
+
+| 角色 | Antigravity 檔位 | 對應模型 | 權限與職責 |
+|---|---|---|---|
+| 主編（Main） | `pro`（建議 High） | Gemini Neon | 總控編排、撰寫 `report_v1.md`＋`charts_v1.json`、執行 `build_report.py` |
+| `zhang-forensic` | `inherit` | Gemini Neon | 資產重構、母子公司對比、附註深挖與行業排雷 |
+| `zhang-extractor` | `flash` | Gemini Helium | 分卷 OCR、抽取三表、`verify_financials.py` 恆等式門禁 |
+| `zhang-market` | `flash` | Gemini Helium | 行情估值、同業對標、期後重大公告 |
+| `zhang-auditor` | `flash` | Gemini Helium | **嚴格唯讀**（僅 `read_file`、`send_message`）＋全新隔離 context |
+
+> **D4 審計降級說明**：本環境僅開放 Google Gemini 系列模型，無法進行跨廠家交叉審計。每份報告強制執行三層補償：① `scripts/check_numbers.py` 確定性數值閘門（容差 0.01）；② 同廠異變體（主編 Pro vs 審計 Flash）＋全新 context＋嚴格唯讀 `zhang-auditor`（有 BLOCKER 退回修正，最多 2 輪）；③ 報告附錄明示降級聲明，絕不假裝完成跨廠家核驗。
+
+---
+
+## 常用驗證與渲染指令
+
+```bash
+# 1) 確定性恆等式冒煙測試（預期退出碼 0）
+python3 scripts/verify_financials.py --input tests/sample_raw_extracted.json --output /tmp/verify_pass.json
+
+# 2) 零參數統一渲染（自動讀 workspace/report_v1.md ＋ charts_v1.json → output/）
+python3 scripts/build_report.py
+
+# 3) D4 第一層確定性數值閘門（輸出 workspace/number_check.md）
+python3 scripts/check_numbers.py
+
+# 4) 舊報告換皮遷移至 v1.1 樣式
+python3 scripts/migrate_legacy.py old.html new.html --pdf
 ```
 
-安裝到 `~/.agents/skills/zhang-financial-analysis/`（skill）與 `~/.config/opencode/agents/`（五個 subagent）。全域副本的 SKILL.md 中腳本路徑已自動改寫為 `~/.agents/skills/...`（repo 內保持報告原文）。新會話生效。日後本倉更新後重跑 `./install.sh` 即同步。
+---
 
-## 模型綁定（本機 baidu-qianfan-tokenplan 已核實）
+## 更多文件
 
-| 角色 | 模型 | 報告原文（供日後替換） |
-|---|---|---|
-| 主會話 | `deepseek-v4-pro-0813` | anthropic/claude-opus-5-5 |
-| zhang-extractor | `deepseek-v4.1-flash-1017` | deepseek/deepseek-v4-flash |
-| zhang-forensic | `deepseek-v4-pro-0813` | deepseek/deepseek-v4-pro |
-| zhang-market | `deepseek-v4.1-flash-1017` | anthropic/claude-sonnet-5-5 |
-| zhang-visualizer | `glm-5.3` | anthropic/claude-sonnet-5-5 |
-| zhang-auditor | `glm-5.3` | openai/gpt-6.2-astra |
-
-審計者（GLM）與主編（DeepSeek）**跨廠家異構** — 報告的核心品質門禁要求。替換模型時改 agent 檔的 `model:` 字段即可，原文 ID 已以註釋保留。
-
-## 依賴
-
-- **必需**：python3（標準庫即可，零第三方依賴）、curl（披露易財報下載用）
-- **PDF 解析（三級鏈，Mistral 為首選）**：① Mistral OCR（`scripts/ocr_mistral.py`，需 Mistral API key；≤50MB／≤1000 頁，$4/千頁）② `mineru-open-api extract` precision（恆等式不過時自動重抽；免費 Token：https://mineru.net/apiManage/token）③ `mineru-open-api flash-extract`（免 Token；≤10MB／≤20 頁分批）
-- **A 股行情 MCP**：`uvx akshare-one-mcp`（uv 已裝即用；本機 uvx 0.13.8 實測可用）
-- **可選**：`npx playwright install chromium`（高保真 PDF 匯出；未裝時 zhang-visualizer 自動跳過）
-- **可選**：Tushare Pro token（`opencode.jsonc` 中改 `disabled: false` 並注入 `TUSHARE_TOKEN`）
-
-## 驗證安裝
-
-```sh
-python3 .opencode/skills/zhang-financial-analysis/scripts/verify_financials.py \
-  --input tests/sample_raw_extracted.json --output /tmp/verify.json
-echo $?   # 0 = PASS
-```
-
-詳見 `tests/README.md`（含恆等式破壞的 FAIL 路徑，退出碼 2）。
-
-## 更多文檔
-
-- `docs/research-report.md` — 研究報告全文（約 1516 行，套件的依據）
-- `docs/ADAPTATIONS.md` — 全部環境適配的逐項記錄（含原文對照與可逆性）
-- `docs/DESIGN.md` — 設計文件
+- `docs/PORTING.md` — OpenCode → Antigravity 移植架構、macOS 適配實測紀錄與已知限制
+- `docs/PORTING-REGRESSION.md` — 聯想 00992 完整回歸差異表（10/10 錨點吻合＋4 項審計 BLOCKER 修正）
+- `docs/SESSION-LOG.md` — 演進與實測工作日誌
+- `docs/research-report.md` — 張氏法證框架方法論研究全文

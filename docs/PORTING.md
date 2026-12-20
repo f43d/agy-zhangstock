@@ -121,6 +121,13 @@ $ python3 scripts/build_report.py --out /tmp/agy_p3_00992_test
 # 5) fetch_reports.py 透過 truststore 連通 HKEXnews（--dry-run）
 $ uv run --python 3.12 --with truststore python3 -c '...fetch_reports.py --code 00992 --dry-run'
 -> 命中 00992_2025年報_20260626.pdf 與 00992_2026中期報告_20261207.pdf
+
+# 6) Phase 4 聯想 00992 實戰回歸（2026-12-20）
+# - 下載：mkdir -p companies/00992_聯想集團/reports 後 fetch_reports.py 6 秒下載兩份原 PDF（55.5MB / 8.6MB）
+# - 分卷 OCR：pypdf 切 1–140（48.67MB）／141–271（5.83MB）→ ocr_mistral.py 25 秒跑完 353 頁並重編 1–271 頁碼，輸出與 271e0ff 逐字元一致
+# - 行情實測：~/.zshenv 設定 FUTU_PROXY_URL=http://192.168.1.95:8100 與 NO_PROXY 後，zhang-market 直連實測取回 HK.00992 收市價 HK$18.92（{"ok": true, "version": 2}）
+# - 渲染與審計：零參數 build_report.py 產出 18 頁 v1.1 PDF（3.67 MB，平均空白 12.6%，前 17 頁單頁最高 33.4%）；
+#   check_numbers.py（444 筆）+ 唯讀 zhang-auditor 首輪檢出原報告遺留 4 項 BLOCKER，修正後第 2 輪 AUDIT_VERDICT: PASS（38/38 PASS）
 ```
 
 ---
@@ -130,5 +137,8 @@ $ uv run --python 3.12 --with truststore python3 -c '...fetch_reports.py --code 
 1. **D4 跨廠家審計降級（已知）**：當前 Antigravity 帳號僅開放 Google Gemini 模型，無法做跨廠家審計；本套件強制以「`scripts/check_numbers.py` 確定性比對 ＋ 同廠異模型（主編 Pro vs 審計 Flash）＋ 全新隔離 context ＋ 嚴格唯讀」三層補償，並於 `references/style-standard.md` 與每份報告附錄明示降級。
 2. **Antigravity 子代理模型粒度**：`.agents/agents/*.md` 僅支援檔位（`inherit` / `pro` / `flash` / `flash_lite`），不支援指定精確模型 ID（如 `gemini-4-carbon`）。
 3. **Workspace Trust**：依 Antigravity 安全機制，專案級 `.agents/agents/*.md` 需在 Antigravity App 信任本工作區後方可載入。
-4. **macOS CFF OTF 轉 PDF 體積**：macOS Chrome Skia 將 `.otf` 字體子集化為 Type3 向量字形，PDF 體積約 3.6 MB（高於 Linux TrueType 內嵌之 1.7 MB），視覺清晰無豆腐塊。
-5. **本機待補前置（進 Phase 4 回歸前）**：本機尚未放入 `~/.secrets/mistral_api_key`（D7），且未安裝 `mineru-open-api` 與本機 `futu` CLI（D9 建議以 `$FUTU_PROXY_URL` 連接 `agent-lxc` 或降級 web search）。
+4. **macOS CFF OTF 轉 PDF 體積**：macOS Chrome Skia 將 `.otf` 字體子集化為 Type3 向量字形，PDF 體積約 3.67 MB（高於 Linux TrueType 內嵌之 1.7 MB），視覺清晰無豆腐塊。
+5. **macOS 本地代理與企業 TLS**：若本機設 `HTTP_PROXY=http://127.0.0.1:...`，須將 `192.168.1.95` 加入 `NO_PROXY` 方可直連 LAN `futu-proxy`；若系統 Python 遇企業根憑證 `CERTIFICATE_VERIFY_FAILED`，以 `uv run --python 3.12 --with truststore` 注入 macOS Keychain 即可。
+6. **待後續優化（本次依 D2 原樣保留未動）**：
+   - `scripts/ocr_mistral.py` 送出 `"table_format": "markdown"` 時僅寫入 `pg["markdown"]` 未內嵌 `pg["tables"]`（保留 `[tbl-N.md]` 佔位符），建議後續單獨 PR 補入內嵌邏輯。
+   - `fetch_reports.py` 遇既有無 `reports/` 子目錄的舊公司（git 不追蹤空目錄）未預先 `mkdir`，clone 後首跑須先 `mkdir -p companies/<code>_<名>/reports`。

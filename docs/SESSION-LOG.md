@@ -1,5 +1,24 @@
 ---
 
+## 2026-12-20（晚間場）— Antigravity 原生移植（agy-zhangstock）與 00992 全鏈回歸
+
+**背景**：將凍結於 `271e0ff` 的 OpenCode 套件 `cheungstock` 移植為 Google Antigravity（macOS Apple Silicon）原生唯一權威倉庫 `f43d/agy-zhangstock`，保留完整 git 歷史與確定性資產，並以聯想 00992 完成端對端回歸驗收。
+
+**決策與落地**：
+- **原生結構重塑**：捨棄已棄用的 `.agents/workflows/`，改以 `.agents/rules/zhang-iron-rules.md`（`trigger: always_on`）＋ `AGENTS.md` 鎖定「用張氏框架分析 XXX」一句話觸發與六條鐵律；SOP 置於 `.agents/skills/zhang-financial-analysis/SKILL.md`（同時支援 `/zhang-financial-analysis`）；5 個子代理收斂為 4 個（`.agents/agents/zhang-{extractor,forensic,market,auditor}.md`，廢除 `visualizer`），路由寫入 `models.yaml`；根目錄建 `scripts` 相對符號連結維持單一真相。
+- **D4 審計降級三層補償**：新增純 Python 確定性數值閘門 `scripts/check_numbers.py`（容差 0.01，輸出 `workspace/number_check.md`）＋ 同廠異變體唯讀子代理 `zhang-auditor`（Flash 檔位、全新 context、僅 `read_file`/`send_message`）＋ 於 `style-standard.md` 與報告附錄 H 明示降級。
+- **macOS 平台適配**：`build_report.py` 與 `migrate_legacy.py` 改跨平台 `resolve_chromium()`（`$CHROME_BIN` → Playwright → macOS Chrome → Linux），`LD_LIBRARY_PATH` 僅限 Linux；安裝 `NotoSansCJKtc-{Regular,Bold}.otf` 至 `~/Library/Fonts/`；行情透過 `~/.zshenv` 接上 LAN `futu-proxy`（`http://192.168.1.95:8100`＋`NO_PROXY`），維持 `agent-lxc` 單點 OAuth。
+- **00992 全鏈回歸（D10）**：從披露易重新下載兩份原 PDF → `pypdf` 切 1–140／141–271 分卷跑 Mistral OCR（353 頁、輸出與 `271e0ff` 逐字元一致）→ 4 個 Antigravity 自訂子代理全數實戰派遣 → `verify_financials.py` 7 期 13/13 PASS（10/10 錨點零誤差）→ 零參數 `build_report.py` 產出 18 頁 v1.1 PDF（平均空白 12.6%，前 17 頁最高 33.4%）→ D4 審計首輪檢出並修正原基線報告遺留之 **4 項 BLOCKER**（`2026-03-31` 淨負債、獲現率分母混用、`12.826 億股` 10 倍筆誤、2029 CB 轉股價值漏乘匯率 7.8）與 7 項 WARNING，第 2 輪 `AUDIT_VERDICT: PASS`（38/38 PASS）。
+
+**教訓與後續追蹤**：
+- macOS 企業網 TLS 根憑證位於 Keychain，系統 Python `urllib` 須透過 `uv run --python 3.12 --with truststore` 注入系統信任庫，不需修改原腳本或關閉 SSL 驗證。
+- 本機代理 `HTTP_PROXY=127.0.0.1:...` 會攔截 LAN IP，連 `futu-proxy` 必設 `NO_PROXY=192.168.1.95`。
+- 兩個原版腳本缺陷已記錄於 `docs/PORTING.md`（本輪依 D2 未改原邏輯，待後續獨立 PR 修復）：① `ocr_mistral.py` 未內嵌 `pg["tables"]` 導致 `[tbl-N.md]` 佔位符；② `fetch_reports.py` 遇已存在但缺 `reports/` 子目錄的舊公司未自動 `mkdir`。
+
+**結束狀態**：全部 Phase 0–5 文件與回歸底稿已完成並於本機提交（`git status` 乾淨、零敏感資訊與大 PDF 入倉），待用戶批准後推送至 `origin/main`。
+
+---
+
 ## 2026-12-20 — 聯想 00992 首跑 + 報告樣式標準化 v1.1（含舊報告遷移）
 
 **背景**：用戶以同一 skill 產出的三份報告（00992、00005 plain、00005 年報+H1+Q3）排版、字階、色塊、分頁全部不同。根因不是色票（三份其實同源 `#1A73E8` 家族），而是**每次由模型直接寫 HTML＋CSS**，設計變成生成時的產物，而非渲染時的規則。
