@@ -6,23 +6,27 @@
 
 ---
 
-## 三步上手（Clone 即可跑）
+## 三步上手（本地或 Antigravity 雲端皆可跑，零券商帳號依賴）
 
-### 1. Clone 並在 Antigravity App 開啟工作區
+### 方式 A：Antigravity 雲端（Remote Agents，推薦 — 電腦關機照跑）
+
+1. 在 Antigravity App（或手機／瀏覽器打開 `antigravity.google.com`）點 **New Project → Remote**，透過 GitHub OAuth 掛載本倉庫。
+2. 雲端容器會自動執行倉庫內的 `.agents/environment.json`（`scripts/setup_cloud_env.sh`），自動裝好 `uv`、`Noto Sans CJK TC` 中文字體與 Chromium。
+3. 在 **Project Settings → Environment → Environment variables** 填入你自己的 OCR API 金鑰即可開跑（完全不依賴任何私人券商帳戶）：
+   - `DASHSCOPE_API_KEY`（阿里百煉 `qwen3.5-ocr`，首選，~¥1/份；選填 `DASHSCOPE_BASE_URL`）
+   - 或 `MISTRAL_API_KEY`（Mistral OCR，備援）
+   - （選填）`ZHANG_NOTEBOOK_URL`：若想自動開啟個人 Gemini Notebook 協助上載 `.md`，填入你的 Notebook URL。
+
+### 方式 B：本地 macOS / Linux
 
 ```bash
-git clone git@github-agy-zhangstock:f43d/agy-zhangstock.git
+git clone https://github.com/<your-org>/agy-zhangstock.git
 ```
 
-在 Google Antigravity App 打開此資料夾並信任工作區，Antigravity 會自動載入：
-- 常駐規則：`.agents/rules/zhang-iron-rules.md` ＋ `AGENTS.md`
-- 主技能與下載器：`.agents/skills/zhang-financial-analysis/`、`.agents/skills/fetch-financial-reports/`
-- 4 個自訂子代理：`.agents/agents/zhang-{extractor,forensic,market,auditor}.md`
-
-### 2. 安裝字體與憑證（macOS / Linux 一次完成）
+在 Google Antigravity App 打開此資料夾並信任工作區，一次完成字體與 OCR 金鑰設定：
 
 ```bash
-# macOS：安裝 Noto Sans CJK TC（Linux 請放 ~/.fonts 並執行 fc-cache -fv）
+# macOS：安裝 Noto Sans CJK TC（Linux 可直接執行 bash scripts/setup_cloud_env.sh）
 mkdir -p ~/Library/Fonts
 BASE="https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@main/Sans/OTF/TraditionalChinese"
 curl -fsSL "$BASE/NotoSansCJKtc-Regular.otf" -o ~/Library/Fonts/NotoSansCJKtc-Regular.otf
@@ -31,23 +35,18 @@ curl -fsSL "$BASE/NotoSansCJKtc-Bold.otf" -o ~/Library/Fonts/NotoSansCJKtc-Bold.
 # 阿里百煉 Qwen3.5-OCR 金鑰（首選，~¥1/份；不入倉、不進對話）
 mkdir -p ~/.secrets && chmod 700 ~/.secrets
 read -s "?貼上 DashScope API key 後按 Enter: " KEY && printf '%s' "$KEY" > ~/.secrets/dashscope_api_key && unset KEY && chmod 600 ~/.secrets/dashscope_api_key
-# 若使用百煉業務空間專屬域名，加入 ~/.zshenv：
-# export DASHSCOPE_BASE_URL="https://<WorkspaceId>.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
 
 # 選用備援：Mistral OCR 金鑰（~/.secrets/mistral_api_key，chmod 600）
-
-# 選用：連接 LAN futu-proxy（維持單點 OAuth；不可用時自動降級 web search）
-# export FUTU_PROXY_URL="http://192.168.1.95:8100"
-# export NO_PROXY="${NO_PROXY:+${NO_PROXY},}192.168.1.95,127.0.0.1,localhost"
+# 選用：個人 NotebookLM 目標連結（export ZHANG_NOTEBOOK_URL="https://notebook.google.com/notebook/<id>"）
 ```
 
-### 3. 一句話觸發全流程
+### 一句話觸發全流程
 
-在 Antigravity 對話框輸入：
+在 Antigravity 新對話輸入：
 
 > **用張氏框架分析 00992**
 
-（或輸入 `/zhang-financial-analysis`）即自動啟動完整 **Phase 0–5** 流水線：環境自檢 → 披露易下載 PDF → Qwen3.5-OCR 解析 → 三表抽取與恆等式驗證 → 法證深挖＋行情對標並行 → 寫內容契約與圖表 → 零參數渲染 HTML／PDF／NotebookLM 專用 `.md` → 確定性數值閘門＋獨立唯讀審計 → 預設自動上載 `.md` 至 Gemini Notebook 並交付報告。**無需再記任何腳本路徑或參數。**
+（或輸入 `/zhang-financial-analysis`）即自動啟動完整 **Phase 0–5** 流水線：環境自檢 → 披露易下載 PDF → Qwen3.5-OCR 解析 → 三表抽取與恆等式驗證 → 法證深挖＋免帳號公開行情對標並行 → 寫內容契約與圖表 → 零參數渲染 HTML／PDF／NotebookLM 專用 `.md` → 確定性數值閘門＋獨立唯讀審計 → 交付報告（若已設 `ZHANG_NOTEBOOK_URL` 則自動開啟協助上載）。**無需再記任何腳本路徑或參數。**
 
 ---
 
@@ -59,7 +58,8 @@ agy-zhangstock/
 ├── models.yaml                                    # 主編與 4 個子代理模型路由配置
 ├── scripts -> .agents/skills/zhang-financial-analysis/scripts  # 單一真相符號連結
 ├── .agents/
-│   ├── rules/zhang-iron-rules.md                  # 六條法證鐵律、一句話觸發與 D4 降級規範
+│   ├── environment.json                           # Antigravity 雲端（Remote Agents）自動初始化配置
+│   ├── rules/zhang-iron-rules.md                  # 六條法證鐵律、一句話觸發與防卡死護欄
 │   ├── skills/
 │   │   ├── zhang-financial-analysis/
 │   │   │   ├── SKILL.md                           # Phase 0–5 SOP（含 /zhang-financial-analysis）
@@ -70,6 +70,9 @@ agy-zhangstock/
 │   │   │       ├── verify_financials.py           # 確定性會計恆等式、單季倒推、TTM、紅線
 │   │   │       ├── ocr_qwen.py                    # 阿里百煉 Qwen3.5-OCR PDF → 帶頁碼 Markdown（首選）
 │   │   │       ├── ocr_mistral.py                 # Mistral OCR PDF → 帶頁碼 Markdown（備援）
+│   │   │       ├── slice_ocr.py                   # 零膨脹 OCR 索引與精準抽頁工具
+│   │   │       ├── fetch_market.py                # 免帳號公開行情與跨市場同業估值（yfinance）
+│   │   │       ├── setup_cloud_env.sh             # 雲端 Linux 字體／Chromium／uv 一鍵初始化
 │   │   │       ├── build_report.py                # 統一渲染管線（零參數，跨 macOS/Linux）
 │   │   │       ├── check_numbers.py               # D4 第一層確定性數值核對閘門
 │   │   │       └── migrate_legacy.py              # 舊報告換皮遷移（跨 macOS/Linux）
@@ -79,7 +82,7 @@ agy-zhangstock/
 │   └── agents/
 │       ├── zhang-extractor.md                     # flash：OCR 解析＋三表結構化＋恆等式核驗
 │       ├── zhang-forensic.md                      # inherit：資產重構、母子公司雙表、附註深挖
-│       ├── zhang-market.md                        # flash：futu-proxy／futu CLI／web 行情與同業對標
+│       ├── zhang-market.md                        # flash：公開行情（yfinance／web）與跨市場同業對標
 │       └── zhang-auditor.md                       # flash（嚴格唯讀）：D4 獨立審計與行文校對
 ├── companies/00992_聯想集團/                      # 標的分檔（stance.md；reports/*.pdf 不入倉）
 ├── workspace/                                     # 法證底稿與審計紀錄（文字與 JSON 入倉）

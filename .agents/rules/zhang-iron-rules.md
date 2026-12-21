@@ -10,8 +10,8 @@ description: 張氏法證財務分析常駐鐵律、一句話觸發規則、樣�
 當用戶說出 **「用張氏框架分析 <股票代碼或公司名>」**（或輸入 `/zhang-financial-analysis`）時：
 - **立即啟動完整 SOP**（讀取並依序執行 `.agents/skills/zhang-financial-analysis/SKILL.md` 的 Phase 0–5）。
 - **禁止**在未自檢前向用戶索取路徑、腳本參數或渲染指令。
-- Phase 0 先一次檢查全部前置條件（Python/`uv`、Chrome、Noto Sans CJK TC 字體、DashScope/Mistral/MinerU 憑證存在性、行情來源、PDF 是否已存在）；若有缺失，**一次列清全部缺項**再停下，不得邊跑邊問。
-- **預設交付至 Gemini Notebook**：每份報告通過 Phase 4 審計並執行 `build_report.py` 後，預設將產出的 NotebookLM 專用 Markdown（`output/<code>_<公司>_<period>_<rating>_<score>分.md`）透過 `browser` 子代理上載至用戶指定之 Gemini Notebook（`https://notebook.google.com/notebook/f4d13a51-8951-4a03-8ddc-9dba4059f4b0`），除非用戶明確要求跳過。
+- Phase 0 先一次檢查全部前置條件（Python/`uv`、Chrome/Chromium、Noto Sans CJK TC 字體、DashScope/Mistral/MinerU 憑證存在性、公開行情腳本、PDF 是否已存在）；若有缺失，**一次列清全部缺項**再停下，不得邊跑邊問。
+- **選配交付至 Gemini Notebook（NotebookLM）**：每次執行 `build_report.py` 都會自動產出 NotebookLM 專用純淨 Markdown（`output/<code>_<公司>_<period>_<rating>_<score>分.md`）；若用戶有設定環境變數 `ZHANG_NOTEBOOK_URL`（或於對話中指定 Notebook URL），Phase 5 才自動開啟該 Notebook 協助上載，未設定時僅保存本地檔案。
 
 ## 六條不可違反的法證鐵律
 
@@ -36,6 +36,6 @@ description: 張氏法證財務分析常駐鐵律、一句話觸發規則、樣�
   - 分析**新股票**前，若當前對話已累積大量歷史（非新對話），應先建議用戶開新對話或執行 `/compact`；各標的底稿一律隔離存於 `workspace/<代碼>/`（避免覆蓋既有公司回歸基準）。
   - 查閱財報 OCR 檔（`*_ocr.md`）一律先用 `python3 scripts/slice_ocr.py index/search/pages` 精準抽頁，嚴禁把整本數百 KB 財報直接讀進 LLM 上下文。
   - 撰寫長檔（如 `report_v1.md`）採分段寫入（每次 ≤2,500 tokens，配合 `Append: true`），避免單次長串流逾時斷線。
-- 絕不在 repo、報告或對話中輸出任何 API key、OAuth token 或帳號密鑰（DashScope、Mistral、MinerU、Futu）。
+- 絕不在 repo、報告或對話中輸出任何 API key、OAuth token 或帳號密鑰（DashScope、Mistral、MinerU 等）。
 - 原始財報 PDF（`companies/*/reports/*.pdf`）、分卷 PDF（`workspace/*.pdf`、`workspace/**/*.pdf`）、OCR 斷點快取（`*.cache.jsonl`）與 OCR 圖片不入 git；文字與 JSON 底稿入倉保留法證軌跡。
 - 教育性研究用途，非投資建議。

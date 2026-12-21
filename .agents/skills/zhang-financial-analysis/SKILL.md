@@ -29,7 +29,7 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
 1. **Python 與 `uv`**：確認 `python3` 與 `uv` 可用（需要第三方套件時走 `uv run --python 3.12 --with pypdf --with pypdfium2 --with pillow`）。
 2. **PDF 渲染器與字體**：確認系統 Chrome／Chromium（`$CHROME_BIN` → Playwright 快取 → `/Applications/Google Chrome.app/...` → Linux 路徑）及 `Noto Sans CJK TC` 字體存在。
 3. **OCR 憑證存在性（只報有／無）**：優先檢查阿里百煉 `DASHSCOPE_API_KEY` 或 `~/.secrets/dashscope_api_key`（＋ `DASHSCOPE_BASE_URL`，用於首選 `qwen3.5-ocr`）；其次檢查 `MISTRAL_API_KEY` 或 `~/.secrets/mistral_api_key`（備援），以及 `mineru-open-api` 是否已安裝／登入。
-4. **市場數據可用性**：檢查 `$FUTU_PROXY_URL`（優先）或 `~/.futu/bin/futu auth status`；若均不可用，標記「降級 web search」並在 `market_context.md` 註明來源。
+4. **市場數據可用性**：確認 `scripts/fetch_market.py`（免帳號公開 Yahoo Finance / `yfinance`）可用；若無網或受限則標記「降級 web search」並在 `market_context.md` 註明來源。
 5. **目標財報 PDF**：檢查 `companies/<code>_<名稱>/reports/` 是否已有最新年報／中報 PDF；若缺失，港股可直接由 Phase 1 呼叫 `fetch_reports.py` 自動下載。
 
 > **停頓點規則**：若缺少會阻斷當前任務的必要前置（例如無目標 PDF 且非港股、或無已 OCR 底稿且缺 Mistral key），**一次列出全部缺項與確切補齊指令**再停下等用戶處理，絕不邊跑邊問。
@@ -55,7 +55,7 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
 
 確認 `workspace/verified_metrics.json` 全部恆等式 `PASS` 後，**同一回合並行派遣**：
 1. **`zhang-forensic`**（`invoke_subagent`, `TypeName: "zhang-forensic"`, `Model: "inherit"`）：讀取 `verified_metrics.json`、`references/industry-matrix.md` 與 OCR 附註，完成資產重構、母子公司雙表對比、附註穿透、行業排雷與治理核查，輸出 `workspace/forensic_findings.md`。
-2. **`zhang-market`**（`invoke_subagent`, `TypeName: "zhang-market"`, `Model: "flash"`）：依 `$FUTU_PROXY_URL` → `~/.futu/bin/futu` → `search_web` 順序補齊最新股價、市值、估值分位、3–5 年歷史基準、2–3 家同行對標與期後重大公告，輸出 `workspace/market_context.md`。
+2. **`zhang-market`**（`invoke_subagent`, `TypeName: "zhang-market"`, `Model: "flash"`）：依 `scripts/fetch_market.py`（免帳號公開行情）→ `search_web` 順序補齊最新收市價、市值、估值分位、3–5 年歷史基準、2–4 家跨市場同行對標與期後重大公告，輸出 `workspace/<code>/market_context.md`。
 
 ---
 
@@ -99,8 +99,7 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
 ### Phase 5：交付、預設自動上載 Gemini Notebook 與下期追蹤清單
 
 1. 同步最新立論至 `companies/<code>_<名稱>/stance.md`（供下期「與上次相比」追蹤）。
-2. **預設交付至 Gemini Notebook（NotebookLM）**：
-   - 目標 Notebook URL（預設）：`https://notebook.google.com/notebook/f4d13a51-8951-4a03-8ddc-9dba4059f4b0`（可由環境變數 `ZHANG_NOTEBOOK_URL` 覆寫；除非用戶明確要求跳過，每份通過 Phase 4 審計的報告預設執行）。
-   - `build_report.py` 會自動產出 NotebookLM 專用 `.md`（`output/<code>_<公司>_<period>_<rating>_<score>分.md`）。
-   - 派遣 `browser` 子代理（`Model: "flash"`）打開上述 Notebook URL 與「Add sources」上載視窗；若瀏覽器沙盒允許 `setInputFiles` 則自動完成上載，若遭 Google 網域檔案上載沙盒保護擋下（`protected authentication pages`），則保持上載視窗開啟並直接提供檔案路徑給用戶 1 秒拖放（嚴禁嘗試繞過沙盒）。
+2. **選配交付至 Gemini Notebook（NotebookLM）**：
+   - `build_report.py` 會自動產出 NotebookLM 專用純淨 `.md`（`output/<code>_<公司>_<period>_<rating>_<score>分.md`，已展開全部圖表數據表並移除私有標籤）。
+   - 若環境變數 `ZHANG_NOTEBOOK_URL` 已設定（或用戶於對話中指定目標 Notebook URL），則派遣 `browser` 子代理（`Model: "flash"`）打開該 Notebook URL 與「Add sources」上載視窗協助上載（若遇 Google 登入頁沙盒限制則保持視窗開啟並提供檔案路徑供用戶 1 秒拖放，嚴禁嘗試繞過沙盒）；若未設定 `ZHANG_NOTEBOOK_URL`，則僅保存本地檔案並附上匯入指引。
 3. 向用戶呈現精煉執行摘要：最終五級建議、財務質地評分、估值判斷、恆等式與審計結果（明示 D4 降級狀態）、交付檔案路徑（HTML／PDF／NotebookLM `.md`／JSON 底稿）、NotebookLM 上載確認，以及「下期財報重點追蹤的 3–5 個量化指標」。

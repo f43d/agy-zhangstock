@@ -8,7 +8,7 @@ description: 從港交所披露易（hkexnews.hk）下載指定港股公司的�
 ## 職責分工（鐵律）
 
 - **機械工作歸腳本**：代碼解析、文件檢索、分類識別、期間去重、下載歸檔、建目錄一律由 `.agents/skills/fetch-financial-reports/scripts/fetch_reports.py` 完成，禁止手工拼接 URL。
-- **語義工作歸模型**：公司名→5 位代碼解析（必要時用 `futu-quote` 或 `search_web` 核對）、公司說明與回覆整理。
+- **語義工作歸模型**：公司名→5 位代碼解析（必要時用 `scripts/fetch_market.py` 或 `search_web` 核對）、公司說明與回覆整理。
 
 ## 執行流程
 
