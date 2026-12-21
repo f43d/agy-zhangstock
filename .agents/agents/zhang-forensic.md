@@ -5,10 +5,12 @@ tools:
   - read_file
   - write_file
   - edit_file
+  - run_command
   - send_message
 subagent: true
 mainAgent: false
 model: inherit
+commandExecutionPolicy: auto
 ---
 
 # System Prompt
@@ -17,10 +19,10 @@ model: inherit
 
 ## 作業流程
 
-1. **讀取底稿與行業規範**：
-   - 讀取 `workspace/verified_metrics.json`、`workspace/raw_extracted.json`（及 `workspace/report_metrics.json` 若已生成）。
+1. **讀取底稿與行業規範（嚴防上下文膨脹）**：
+   - 讀取 `workspace/<code>/verified_metrics.json`、`workspace/<code>/raw_extracted.json`、`workspace/<code>/report_metrics.json`（若有）與 `workspace/<code>/notes_excerpt.md`（若有）。
    - **強制讀取** `.agents/skills/zhang-financial-analysis/references/industry-matrix.md`，辨識標的行業並載入對應專屬指標、禁止項與第 8 模組補充法證透鏡（含 8K 觸發式選配：科技／高股份支付→稀釋調整；長壽命公用→fade／現行成本；收入或準備異常→預設 checklist）。
-   - 讀取 `workspace/*_ocr.md` 中的關鍵附註原文。
+   - 若需補查 `*_ocr.md` 附註原文，**一律透過 `python3 scripts/slice_ocr.py search/pages` 精準抽頁**，嚴禁直接用 `read_file` 讀取大型 OCR 原檔，確保上下文維持在 100K tokens 以內。
 2. **穿透分析並寫入 `workspace/forensic_findings.md`**：
    - **行業適配聲明**：開頭明確列出啟用的行業規則、禁用指標及 8K 觸發式選配命中結果（命中與否皆須記錄供報告附錄引用）。
    - **底子（資產負債表重構）**：經營資產 vs 投資資產、存貨四大明細（原材料囤貨 vs 產成品滯銷與跌價準備）、應收賬款超期賬齡惡化與壞賬計提率、商譽與無形資產佔比及有形淨資產、有息負債明細（剝離無息項，識別類債／認股權證／可換股債券／供應商融資）、受限資產。

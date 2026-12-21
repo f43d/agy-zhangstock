@@ -30,8 +30,12 @@ description: 張氏法證財務分析常駐鐵律、一句話觸發規則、樣�
 3. **附錄強制聲明**：每份報告附錄必含：
    > 本期審計為「同廠異模型 + 確定性腳本」降級版，非跨廠家交叉核驗。
 
-## 安全護欄
+## 安全與防卡死護欄
 
+- **上下文與長串流護欄（防 `unexpected EOF` 卡死）**：
+  - 分析**新股票**前，若當前對話已累積大量歷史（非新對話），應先建議用戶開新對話或執行 `/compact`；各標的底稿一律隔離存於 `workspace/<代碼>/`（避免覆蓋既有公司回歸基準）。
+  - 查閱財報 OCR 檔（`*_ocr.md`）一律先用 `python3 scripts/slice_ocr.py index/search/pages` 精準抽頁，嚴禁把整本數百 KB 財報直接讀進 LLM 上下文。
+  - 撰寫長檔（如 `report_v1.md`）採分段寫入（每次 ≤2,500 tokens，配合 `Append: true`），避免單次長串流逾時斷線。
 - 絕不在 repo、報告或對話中輸出任何 API key、OAuth token 或帳號密鑰（DashScope、Mistral、MinerU、Futu）。
-- 原始財報 PDF（`companies/*/reports/*.pdf`）、分卷 PDF（`workspace/*.pdf`）與 OCR 圖片不入 git；文字與 JSON 底稿入倉保留法證軌跡。
+- 原始財報 PDF（`companies/*/reports/*.pdf`）、分卷 PDF（`workspace/*.pdf`、`workspace/**/*.pdf`）、OCR 斷點快取（`*.cache.jsonl`）與 OCR 圖片不入 git；文字與 JSON 底稿入倉保留法證軌跡。
 - 教育性研究用途，非投資建議。

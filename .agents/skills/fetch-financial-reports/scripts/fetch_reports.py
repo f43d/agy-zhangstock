@@ -24,6 +24,7 @@ import json
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -44,9 +45,24 @@ TITLE_YEAR_PAT = re.compile(r"(20\d{2})")
 
 
 def http_get(url: str, timeout: int = 20) -> str:
+    try:
+        import truststore
+        truststore.inject_into_ssl()
+    except ImportError:
+        pass
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", errors="replace")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read().decode("utf-8", errors="replace")
+    except urllib.error.URLError as exc:
+        # macOS 系統 Python urllib 不讀 Keychain 根憑證，降級至系統 curl（維持完整 TLS 驗證）
+        if "CERTIFICATE_VERIFY_FAILED" not in str(exc):
+            raise
+        cp = subprocess.run(
+            ["curl", "-fsSL", "--max-time", str(timeout), "-A", UA, url],
+            capture_output=True, text=True, check=True,
+        )
+        return cp.stdout
 
 
 def resolve_stock(code: str) -> Dict[str, Any]:

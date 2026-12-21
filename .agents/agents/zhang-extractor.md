@@ -29,8 +29,16 @@ commandExecutionPolicy: auto
      - 無 50MB／頁數限制，自動逐頁轉圖並行解析，每頁帶 `<!-- page N -->` 標記與標準 Markdown 表格；必要時可用 `--pages 1-10,173-185` 先抽核心頁。
    - **② 備援 Mistral OCR（`scripts/ocr_mistral.py`）**：當 DashScope 憑證缺失或不可用時切換；若單檔 >50MB，先用 `uv run --python 3.12 --with pypdf` 分卷並重編第二卷 `<!-- page N -->` 頁碼後合併，分卷 PDF 用完即刪。
    - **③ 恆等式 FAIL 自動重抽層**：若 `verify_financials.py` 報恆等式 FAIL 且排除抽取筆誤後仍為 OCR 表格錯位，若本機已配置 `mineru-open-api`，改用 `mineru-open-api extract <pdf> -o workspace/mineru_<tag> -f md`（precision 模式）重抽同一份。
-2. **結構化抽取至 `workspace/raw_extracted.json`**：
-   - 完整抽取合併三表、母公司三表（若有）與關鍵附註（存貨分類明細、應收賬款賬齡與壞賬準備、有息負債與一年內到期非流動負債明細、受限資產、關聯方往來、政府補助、非經常性損益、重大衍生負債／可換股債券、前十大股東）。
+2. **結構化抽取至 `workspace/<code>/raw_extracted.json`（嚴防上下文膨脹與斷流）**：
+   - **禁止**用 `read_file` 直接通讀數百 KB 的整份 `*_ocr.md`（上下文膨脹破 200K tokens 會觸發上游 SSE `unexpected EOF`）。
+   - **一律先用 `scripts/slice_ocr.py` 定位與抽頁**：
+     ```bash
+     python3 scripts/slice_ocr.py index workspace/<code>/<file>_ocr.md
+     python3 scripts/slice_ocr.py search workspace/<code>/<file>_ocr.md --query "綜合收益表|綜合資產負債表|綜合現金流量表"
+     python3 scripts/slice_ocr.py pages workspace/<code>/<file>_ocr.md --pages 8,12-13 --max-chars 20000
+     ```
+   - 用精簡 Python 腳本 `workspace/<code>/build_raw.py` 生成 `raw_extracted.json`（勿單次輸出巨型原始 JSON），並同步用 `slice_ocr.py pages ... --out workspace/<code>/notes_excerpt.md` 匯出一份精簡關鍵附註（≤30KB）供 `zhang-forensic` 輕量讀取。
+   - 完整抽取合併三表、母公司三表（若有）與關鍵附註（非金融業：存貨明細、應收賬齡、有息負債、受限資產、關聯方、衍生負債；銀行業：生息資產、Stage 1/2/3 與 ECL、CRE 敞口、CET1/RWA/LCR、聯營公司與處置項目）。
    - 在 `meta.unit_multiplier` 正確標註原表單位（元=1、千元=1000、萬元=10000、百萬元=1000000）及原幣種（RMB/HKD/USD），每項關鍵數字註明來源檔名與頁碼。
    - 注意財報括號 `(1,234.56)` 代表負數，避免負號反轉。
 3. **確定性恆等式門禁**：

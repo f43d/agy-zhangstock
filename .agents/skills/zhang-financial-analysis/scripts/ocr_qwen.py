@@ -123,14 +123,16 @@ def parse_pages(spec: Optional[str], total_pages: int) -> List[int]:
     return sorted(pages)
 
 
-PDF_LOCK = threading.Lock()
-
-
 def render_page_b64(doc: "pdfium.PdfDocument", page_num: int, dpi: int) -> str:
-    """將單頁 PDF（1-indexed）轉為 JPEG base64 字串（PDFium 非線程安全，須加鎖）。"""
-    with PDF_LOCK:
-        page = doc[page_num - 1]
-        pil_img = page.render(scale=dpi / 72.0).to_pil()
+    """在主執行緒將單頁 PDF（1-indexed）轉為 JPEG base64 字串。
+    PDFium C++ 在 macOS/Apple Silicon 具 thread-local 狀態，跨執行緒存取會觸發 SIGSEGV (139)，
+    因此必須嚴格只在主執行緒呼叫本函式，切勿丟進 ThreadPoolExecutor。
+    """
+    page = doc[page_num - 1]
+    bitmap = page.render(scale=dpi / 72.0)
+    pil_img = bitmap.to_pil()
+    bitmap.close()
+    page.close()
     if pil_img.mode != "RGB":
         pil_img = pil_img.convert("RGB")
     buf = io.BytesIO()
@@ -144,7 +146,7 @@ def call_qwen_ocr(
     model: str,
     b64_jpeg: str,
     max_pixels: int,
-    retries: int = 3,
+    retries: int = 5,
 ) -> Tuple[str, int, int]:
     """呼叫 OpenAI 相容 chat/completions 介面，回傳 (markdown_text, prompt_tokens, completion_tokens)。"""
     payload = {
@@ -177,11 +179,11 @@ def call_qwen_ocr(
             headers={
                 "Authorization": f"Bearer {key}",
                 "Content-Type": "application/json",
-                "User-Agent": "agy-zhangstock-ocr/1.0",
+                "User-Agent": "agy-zhangstock-ocr/1.1",
             },
         )
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 resp = json.loads(r.read().decode("utf-8"))
             choices = resp.get("choices") or []
             if not choices:
@@ -196,29 +198,47 @@ def call_qwen_ocr(
         except urllib.error.HTTPError as e:
             err_body = e.read()[:300].decode("utf-8", "replace")
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
-                time.sleep(2.0 * (2 ** attempt))
+                time.sleep(min(20.0, 1.5 * (2 ** attempt)))
                 continue
             raise RuntimeError(f"HTTP {e.code}：{err_body}") from e
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             if attempt < retries:
-                time.sleep(2.0 * (2 ** attempt))
+                time.sleep(min(20.0, 1.5 * (2 ** attempt)))
                 continue
             raise RuntimeError(f"網絡錯誤：{e}") from e
     raise RuntimeError("重試耗盡")
 
 
-def process_one_page(
-    doc: "pdfium.PdfDocument",
+def ocr_rendered_page(
     page_num: int,
-    dpi: int,
+    b64_jpeg: str,
     endpoint: str,
     key: str,
     model: str,
     max_pixels: int,
 ) -> Tuple[int, str, int, int]:
-    b64 = render_page_b64(doc, page_num, dpi)
-    md, ptok, ctok = call_qwen_ocr(endpoint, key, model, b64, max_pixels)
+    md, ptok, ctok = call_qwen_ocr(endpoint, key, model, b64_jpeg, max_pixels)
     return page_num, md, ptok, ctok
+
+
+def load_cache(cache_path: Path) -> Tuple[dict, int, int]:
+    """載入斷點續傳快取（<output>.cache.jsonl）。"""
+    results = {}
+    ptok = 0
+    ctok = 0
+    if not cache_path.is_file():
+        return results, ptok, ctok
+    for ln in cache_path.read_text(encoding="utf-8").splitlines():
+        if not ln.strip():
+            continue
+        try:
+            row = json.loads(ln)
+            results[int(row["page"])] = row["md"]
+            ptok += int(row.get("ptok", 0))
+            ctok += int(row.get("ctok", 0))
+        except Exception:
+            continue
+    return results, ptok, ctok
 
 
 def main() -> None:
@@ -228,9 +248,11 @@ def main() -> None:
     ap.add_argument("--model", default=DEFAULT_MODEL, help=f"模型 ID（預設 {DEFAULT_MODEL}）")
     ap.add_argument("--pages", default=None, help="選填 1-indexed 頁碼（如 5-10,28-35）；省略則全本")
     ap.add_argument("--dpi", type=int, default=150, help="渲染解析度 DPI（預設 150）")
-    ap.add_argument("--workers", type=int, default=8, help="並行線程數（預設 8）")
+    ap.add_argument("--workers", type=int, default=8, help="並行 HTTP 線程數（預設 8）")
+    ap.add_argument("--batch-size", type=int, default=16, help="主執行緒每批預渲染頁數（預設 16，控制記憶體）")
     ap.add_argument("--max-pixels", type=int, default=DEFAULT_MAX_PIXELS, help="單圖最大像素上限")
     ap.add_argument("--base-url", default=None, help="覆寫百煉 OpenAI 相容 Base URL")
+    ap.add_argument("--no-resume", action="store_true", help="忽略舊斷點快取重新解析")
     args = ap.parse_args()
 
     pdf_path = Path(args.input).expanduser()
@@ -240,57 +262,68 @@ def main() -> None:
     key = load_key()
     endpoint = load_base_url(args.base_url)
 
+    out_path = Path(args.output).expanduser()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path = out_path.with_suffix(out_path.suffix + ".cache.jsonl")
+    if args.no_resume and cache_path.is_file():
+        cache_path.unlink()
+
     doc = pdfium.PdfDocument(str(pdf_path))
     total_pages = len(doc)
     page_list = parse_pages(args.pages, total_pages)
 
     t0 = time.time()
-    results = {}
-    total_ptok = 0
-    total_ctok = 0
+    results, total_ptok, total_ctok = load_cache(cache_path)
+    pending = [pg for pg in page_list if pg not in results]
     errors = []
+    batch_sz = max(1, args.batch_size)
 
     try:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-            futs = {
-                pool.submit(
-                    process_one_page,
-                    doc,
-                    pg,
-                    args.dpi,
-                    endpoint,
-                    key,
-                    args.model,
-                    args.max_pixels,
-                ): pg
-                for pg in page_list
-            }
-            for fut in concurrent.futures.as_completed(futs):
-                pg = futs[fut]
-                try:
-                    pnum, md, ptok, ctok = fut.result()
-                    results[pnum] = md
-                    total_ptok += ptok
-                    total_ctok += ctok
-                except Exception as exc:
-                    errors.append((pg, str(exc)))
+        for start in range(0, len(pending), batch_sz):
+            batch = pending[start : start + batch_sz]
+            # 嚴格在主執行緒渲染本批影像，徹底杜絕 PDFium 跨執行緒 SIGSEGV
+            rendered = [(pg, render_page_b64(doc, pg, args.dpi)) for pg in batch]
+            with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+                futs = {
+                    pool.submit(
+                        ocr_rendered_page,
+                        pg,
+                        b64,
+                        endpoint,
+                        key,
+                        args.model,
+                        args.max_pixels,
+                    ): pg
+                    for pg, b64 in rendered
+                }
+                with cache_path.open("a", encoding="utf-8") as cf:
+                    for fut in concurrent.futures.as_completed(futs):
+                        pg = futs[fut]
+                        try:
+                            pnum, md, ptok, ctok = fut.result()
+                            results[pnum] = md
+                            total_ptok += ptok
+                            total_ctok += ctok
+                            cf.write(json.dumps({"page": pnum, "md": md, "ptok": ptok, "ctok": ctok}, ensure_ascii=False) + "\n")
+                        except Exception as exc:
+                            errors.append((pg, str(exc)))
     finally:
         doc.close()
 
     if errors:
         errors.sort()
         msg = "; ".join(f"p.{pg}: {e}" for pg, e in errors[:5])
-        sys.exit(f"[ERROR] {len(errors)} 頁解析失敗：{msg}")
+        sys.exit(f"[ERROR] {len(errors)} 頁解析失敗（已完成 {len(results)} 頁已寫入快取，重跑即可續傳）：{msg}")
 
     out_chunks: List[str] = []
     for pg in page_list:
         out_chunks.append(f"<!-- page {pg} -->")
         out_chunks.append(results[pg])
 
-    out_path = Path(args.output).expanduser()
-    out_path.parent.mkdir(parents=True, exist_ok=True)
     final_text = "\n\n".join(out_chunks) + "\n"
     out_path.write_text(final_text, encoding="utf-8")
+    if cache_path.is_file():
+        cache_path.unlink()
 
     # 北京地域 qwen3.5-ocr 參考牌價：輸入 ¥0.5/1M、輸出 ¥2.0/1M
     est_rmb = (total_ptok * 0.5 + total_ctok * 2.0) / 1_000_000
