@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
-ocr_mistral.py — Mistral OCR 財報 PDF → Markdown（確定性，零心算）
-歸屬：cheungstock 套件 zhang-financial-analysis 技能（三級解析鏈第 3 級）。
+ocr_mistral.py — Mistral OCR 財報 PDF → Markdown（D7 備援層，零心算、全頁碼溯源）
 
 用法:
-  python3 ocr_mistral.py --input report.pdf --output workspace/report_ocr.md
+  python3 ocr_mistral.py --input report.pdf --output workspace/<code>/report_ocr.md
 
 憑證（二選一，均不寫入倉庫、不進 git、不出現在對話日誌）:
   - 環境變數 MISTRAL_API_KEY
@@ -18,7 +17,7 @@ API: POST https://api.mistral.ai/v1/ocr
   上限: 單檔 ~50MB / ~1000 頁。輸出: pages[{index, markdown}]，合併為單一 markdown，
   每頁插入 <!-- page N --> 標記（頁碼引用是張氏鐵律的硬要求）。
 
-退出碼: 0 成功；1 配置/網絡錯誤；2 API 拒絕（401/413 等）；429 自動重試 2 次。
+退出碼: 0 成功；1 配置/網絡錯誤；2 API 拒絕（401/413 等）；429/5xx 自動退避重試。
 """
 import argparse
 import base64
@@ -30,6 +29,12 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
 
 API_URL = "https://api.mistral.ai/v1/ocr"
 MAX_BYTES = 50 * 1024 * 1024  # 服務端 ~50MB 上限，本地預檢
@@ -47,7 +52,7 @@ def load_key() -> str:
              "或執行  mkdir -p ~/.secrets && echo '你的KEY' > ~/.secrets/mistral_api_key && chmod 600 ~/.secrets/mistral_api_key")
 
 
-def post_ocr(key: str, b64: str, retries: int = 2) -> dict:
+def post_ocr(key: str, b64: str, retries: int = 3) -> dict:
     body = json.dumps({
         "model": "mistral-ocr-latest",
         "document": {"type": "document_url",
@@ -59,20 +64,21 @@ def post_ocr(key: str, b64: str, retries: int = 2) -> dict:
             API_URL, data=body, method="POST",
             headers={"Authorization": f"Bearer {key}",
                      "Content-Type": "application/json",
-                     "User-Agent": "stock-lab-ocr/1.0"})
+                     "User-Agent": "agy-zhangstock-ocr/1.1"})
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            if e.code == 429 and attempt < retries:
-                time.sleep(10 * (attempt + 1))
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries:
+                time.sleep(min(30.0, 5.0 * (2 ** attempt)))
                 continue
-            sys.exit(f"[ERROR] Mistral API 拒絕（HTTP {e.code}）：{e.read()[:300].decode('utf-8', 'replace')}")
-        except urllib.error.URLError as e:
+            print(f"[ERROR] Mistral API 拒絕（HTTP {e.code}）：{e.read()[:300].decode('utf-8', 'replace')}", file=sys.stderr)
+            sys.exit(2)
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
             if attempt < retries:
-                time.sleep(5)
+                time.sleep(min(20.0, 3.0 * (2 ** attempt)))
                 continue
-            sys.exit(f"[ERROR] 網絡錯誤：{e.reason}")
+            sys.exit(f"[ERROR] 網絡錯誤：{e}")
     sys.exit("[ERROR] 重試耗盡")  # 不可達，保底
 
 

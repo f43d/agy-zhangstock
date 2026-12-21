@@ -32,7 +32,7 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
 4. **市場數據可用性**：確認 `scripts/fetch_market.py`（免帳號公開 Yahoo Finance / `yfinance`）可用；若無網或受限則標記「降級 web search」並在 `market_context.md` 註明來源。
 5. **目標財報 PDF**：檢查 `companies/<code>_<名稱>/reports/` 是否已有最新年報／中報 PDF；若缺失，港股可直接由 Phase 1 呼叫 `fetch_reports.py` 自動下載。
 
-> **停頓點規則**：若缺少會阻斷當前任務的必要前置（例如無目標 PDF 且非港股、或無已 OCR 底稿且缺 Mistral key），**一次列出全部缺項與確切補齊指令**再停下等用戶處理，絕不邊跑邊問。
+> **停頓點規則**：若缺少會阻斷當前任務的必要前置（例如無目標 PDF 且非港股、或無已 OCR 底稿且缺 DashScope／Mistral OCR 憑證），**一次列出全部缺項與確切補齊指令**再停下等用戶處理，絕不邊跑邊問。
 
 ---
 
@@ -44,36 +44,36 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
    ```
 2. **行業與準則識別**：依主營業務強制讀取 `references/industry-matrix.md`，鎖定對應行業模組、HKFRS/CAS 校準規則與第 8 模組補充法證透鏡（含 8K 觸發式選配：科技／高股份支付→稀釋調整；長壽命公用→fade／現行成本；收入或準備異常→預設 checklist；命中與否皆於報告附錄註明）。
 3. **派遣 `zhang-extractor` 子代理**（`invoke_subagent`, `TypeName: "zhang-extractor"`, `Model: "flash"`）：
-   - 依 D7 三級 OCR 鏈（**① 首選 `scripts/ocr_qwen.py`（`qwen3.5-ocr`，無 50MB/頁數限制、直出 Markdown 表格與 `<!-- page N -->`，支援 `--pages` 抽頁或全本）** → ② 備援 `scripts/ocr_mistral.py`（Mistral OCR，>50MB 用 `pypdf` 分卷並重編第二卷頁碼）→ ③ 恆等式 FAIL 自動重抽 `mineru-open-api extract` precision）產出 `workspace/<代碼>_<期間>_ocr.md`。
-   - 抽取三表與附註至 `workspace/raw_extracted.json`。
-   - 執行 `python3 scripts/verify_financials.py --input workspace/raw_extracted.json --output workspace/verified_metrics.json`，直到全部會計恆等式 `PASS`（退出碼 0）。
-   - 如需公司特有衍生指標（如 TTM 營運資金天數、全稀釋 EPS／估值、情景價），以確定性腳本寫入 `workspace/report_metrics.json`。
+   - 依 D7 三級 OCR 鏈（**① 首選 `scripts/ocr_qwen.py`（`qwen3.5-ocr`，無 50MB/頁數限制、直出 Markdown 表格與 `<!-- page N -->`，支援 `--pages` 抽頁或全本）** → ② 備援 `scripts/ocr_mistral.py`（Mistral OCR，>50MB 用 `pypdf` 分卷並重編第二卷頁碼）→ ③ 恆等式 FAIL 自動重抽 `mineru-open-api extract` precision）產出 `workspace/<code>/<代碼>_<期間>_ocr.md`。
+   - 抽取三表與附註至 `workspace/<code>/raw_extracted.json`。
+   - 執行 `python3 scripts/verify_financials.py --input workspace/<code>/raw_extracted.json --output workspace/<code>/verified_metrics.json`，直到全部會計恆等式 `PASS`（退出碼 0）。
+   - 如需公司特有衍生指標（如 TTM 營運資金天數、全稀釋 EPS／估值、情景價），以確定性腳本寫入 `workspace/<code>/report_metrics.json`。
 
 ---
 
 ### Phase 2：法證深挖與外部市場（雙子代理並行）
 
-確認 `workspace/verified_metrics.json` 全部恆等式 `PASS` 後，**同一回合並行派遣**：
-1. **`zhang-forensic`**（`invoke_subagent`, `TypeName: "zhang-forensic"`, `Model: "inherit"`）：讀取 `verified_metrics.json`、`references/industry-matrix.md` 與 OCR 附註，完成資產重構、母子公司雙表對比、附註穿透、行業排雷與治理核查，輸出 `workspace/forensic_findings.md`。
+確認 `workspace/<code>/verified_metrics.json` 全部恆等式 `PASS` 後，**同一回合並行派遣**：
+1. **`zhang-forensic`**（`invoke_subagent`, `TypeName: "zhang-forensic"`, `Model: "inherit"`）：讀取 `workspace/<code>/verified_metrics.json`、`references/industry-matrix.md` 與 OCR 附註（透過 `scripts/slice_ocr.py` 抽頁），完成資產重構、母子公司雙表對比、附註穿透、行業排雷與治理核查，輸出 `workspace/<code>/forensic_findings.md`。
 2. **`zhang-market`**（`invoke_subagent`, `TypeName: "zhang-market"`, `Model: "flash"`）：依 `scripts/fetch_market.py`（免帳號公開行情）→ `search_web` 順序補齊最新收市價、市值、估值分位、3–5 年歷史基準、2–4 家跨市場同行對標與期後重大公告，輸出 `workspace/<code>/market_context.md`。
 
 ---
 
 ### Phase 3：主編撰寫內容契約、圖表配置與統一渲染（吸收原 visualizer）
 
-1. **讀取規範**：讀取 `references/report-blueprint.md`、`references/style-standard.md`、`workspace/verified_metrics.json`、`workspace/report_metrics.json`（若有）、`workspace/forensic_findings.md`、`workspace/market_context.md` 與 `companies/<code>_<名稱>/stance.md`（若有）。
-2. **撰寫 v1 內容契約 `workspace/report_v1.md`**：
+1. **讀取規範**：讀取 `references/report-blueprint.md`、`references/style-standard.md`、`workspace/<code>/verified_metrics.json`、`workspace/<code>/report_metrics.json`（若有）、`workspace/<code>/forensic_findings.md`、`workspace/<code>/market_context.md` 與 `companies/<code>_<名稱>/stance.md`（若有）。
+2. **撰寫 v1 內容契約 `workspace/<code>/report_v1.md`**：
    - Front matter 必含：`code`、`period`、`title`、`subtitle`、`rating`、`rating_level`、`score`、`score_note`、`valuation`、`chips`。
-   - 正文嚴格遵循 9 章骨架與元件契約：`> [!VERDICT]`（五級建議三要素）、`[[kpi]]`（6 格 3×2）、每章 `> [!TLDR]`、`[[fig:ID]]`、`[[cards]]`、`[[terms]]`，文末 `---` 自動收為可折疊技術附錄。
+   - 正文嚴格遵循 9 章骨架與元件契約：`> [!VERDICT]`（五級建議三要素）、`[[kpi]]`（6 格 3×2）、每章 `> [!TLDR]`、`[[fig:ID]]`、`[[cards]]`、`[[terms]]`，附錄前用 `[[appendix]]`（或緊鄰 `## 附錄` 的 `---`）自動收為可折疊技術附錄。
    - **技術附錄強制加入 D4 降級聲明**：
      > 本期審計為「同廠異模型 + 確定性腳本」降級版，非跨廠家交叉核驗。
    - 表格欄頭與圖軸標籤一律使用中文年月（禁用 `FY`/`H1`/`Q3` 欄頭）；首次出現術語先給白話解釋。
-3. **撰寫圖表配置 `workspace/charts_v1.json`**：
+3. **撰寫圖表配置 `workspace/<code>/charts_v1.json`**：
    - 僅寫 ECharts `option`（`title`、`grid`、`xAxis`、`yAxis`、`series`、`tooltip`、`legend`）及 `height`、`title`、`tell`（「這張圖告訴你什麼」）、`source`。
    - 字體、色序、關動畫與 SVG renderer 由 `build_report.py` 自動注入；圖高只准 `200 / 240 / 300`，每個 `grid` 單一 Y 軸，禁止雙軸、雷達、柱線混搭。
-4. **執行統一渲染（零參數）**：
+4. **執行統一渲染**：
    ```bash
-   python3 scripts/build_report.py
+   python3 scripts/build_report.py --code <code>
    ```
    自動輸出 `output/<code>_<period>_zhang_report.html`、`output/<code>_<period>_zhang_report.pdf`，以及供 Gemini Notebook（NotebookLM）專用的純淨 Markdown `output/<code>_<公司>_<period>_<rating>_<score>分.md`（自動展開全部圖表數據表與圖說、移除私有標籤）。
 5. **密度與視覺驗收**：使用 `uv run --python 3.12 --with pypdfium2 --with pillow` 將 PDF 逐頁轉圖並量測底部空白率，確認平均空白 ≤18%、單頁 ≤35%、無豆腐塊與截斷。
@@ -84,15 +84,15 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
 
 1. **第一層（確定性腳本閘門，不依賴模型）**：
    ```bash
-   python3 scripts/check_numbers.py
+   python3 scripts/check_numbers.py --code <code>
    ```
-   自動從 `workspace/report_v1.md` 抽出所有金額、百分比與倍數，逐一對照 `workspace/verified_metrics.json` 與 `workspace/report_metrics.json`（容差 `0.01`），輸出 `workspace/number_check.md`。
+   自動從 `workspace/<code>/report_v1.md` 與 `workspace/<code>/charts_v1.json` 抽出所有金額、百分比、倍數與圖表數據點，逐一對照 `verified_metrics.json` 與 `report_metrics.json`（容差 `0.01`），輸出 `workspace/<code>/number_check.md`。
 2. **第二、三層（同廠異模型＋全新 context＋嚴格唯讀）**：
    - 派遣 **`zhang-auditor`**（`invoke_subagent`, `TypeName: "zhang-auditor"`, `Model: "flash"`）。
-   - 子代理讀取 `report_v1.md`、`charts_v1.json`、`number_check.md` 及底稿 JSON，以結構化格式回傳完整審計報告（`結論 PASS/FAIL` → `BLOCKER 清單` → `WARNING` → `NOTE` → `數值核對表 ≥30 行`）。
-   - 主代理將子代理回傳內容原樣寫入 `workspace/audit_report.md`。
+   - 子代理讀取 `workspace/<code>/` 下的 `report_v1.md`、`charts_v1.json`、`number_check.md` 及底稿 JSON，以結構化格式回傳完整審計報告（`結論 PASS/FAIL` → `BLOCKER 清單` → `WARNING` → `NOTE` → `數值核對表 ≥30 行`）。
+   - 主代理將子代理回傳內容原樣寫入 `workspace/<code>/audit_report.md`。
 3. **退回修正閉環（最多 2 輪）**：
-   - 若出現任何 `BLOCKER`（含 `check_numbers.py` 發現的實質數值錯誤），主代理必須修正 `workspace/report_v1.md`／`workspace/charts_v1.json`，重跑 `python3 scripts/build_report.py` 與 `python3 scripts/check_numbers.py`，再派遣全新 `zhang-auditor` 複審直至 `AUDIT_VERDICT: PASS`。
+   - 若出現任何 `BLOCKER`（含 `check_numbers.py` 發現的實質數值錯誤），主代理必須修正 `workspace/<code>/report_v1.md`／`charts_v1.json`，重跑 `python3 scripts/build_report.py --code <code>` 與 `python3 scripts/check_numbers.py --code <code>`，再派遣全新 `zhang-auditor` 複審直至 `AUDIT_VERDICT: PASS`。
 
 ---
 

@@ -220,18 +220,12 @@ def extract_tokens(md_text: str) -> List[ExtractedToken]:
     tokens: List[ExtractedToken] = []
     lines = md_text.splitlines()
     in_code = False
-    in_frontmatter = False
     table_yi_cols: List[int] = []
 
     for idx, line in enumerate(lines, start=1):
         s = line.strip()
         if idx == 1 and s == "---":
-            in_frontmatter = True
             continue
-        if in_frontmatter:
-            if s == "---":
-                in_frontmatter = False
-            # Also scan frontmatter score_note / subtitle values
         if s.startswith("```"):
             in_code = not in_code
             continue
@@ -294,7 +288,6 @@ def extract_tokens(md_text: str) -> List[ExtractedToken]:
             if overlaps(m.span()):
                 continue
             # Skip grid layouts like 3x2 or 3×2
-            before = line[max(0, m.start() - 2):m.start()]
             after = line[m.end():min(len(line), m.end() + 2)]
             if re.search(r"\d", after):
                 continue
@@ -406,7 +399,7 @@ def render_report(md_path: Path, sources: List[str], tol: float,
             ctx = tok.context.replace("|", "\\|")
             lines.append(
                 f"| L{tok.line_no} | `{tok.raw_text}` | {tok.category} | {tok.value:g} | "
-                f"{entry.value:.4g} | {diff:.4f} | `{entry.source}::{entry.path}` | {ctx[:60]} |"
+                f"{entry.value:.4f} | {diff:.4f} | `{entry.source}::{entry.path}` | {ctx[:60]} |"
             )
     lines.append("")
 
@@ -438,37 +431,88 @@ def render_report(md_path: Path, sources: List[str], tol: float,
     return "\n".join(lines)
 
 
+def extract_chart_tokens(charts_obj: Dict[str, Any]) -> List[ExtractedToken]:
+    """從 charts_v1.json 抽取圖表序列數值，納入確定性核對。"""
+    tokens: List[ExtractedToken] = []
+    for fid, c in (charts_obj or {}).items():
+        if not isinstance(c, dict):
+            continue
+        title = str(c.get("title") or fid)
+        opt = c.get("option") or {}
+        # 依標題或軸名稱推斷單位類別
+        y_raw = opt.get("yAxis")
+        y_axes = y_raw if isinstance(y_raw, list) else ([y_raw] if isinstance(y_raw, dict) else [])
+        for s_idx, s in enumerate(opt.get("series") or []):
+            if not isinstance(s, dict):
+                continue
+            sname = str(s.get("name") or f"series{s_idx}")
+            yi = int(s.get("yAxisIndex", 0))
+            y_name = str(y_axes[yi].get("name") or "") if yi < len(y_axes) and isinstance(y_axes[yi], dict) else ""
+            hint = f"{title} {sname} {y_name}"
+            if "%" in hint or "率" in hint or "增速" in hint or "佔比" in hint:
+                cat = "pct"
+            elif "倍" in hint or "獲現" in hint:
+                cat = "multiple"
+            elif "天" in hint:
+                cat = "days"
+            elif "億" in hint:
+                cat = "amount_yi"
+            else:
+                continue
+            for pt_i, pt in enumerate(s.get("data") or []):
+                val = pt.get("value") if isinstance(pt, dict) else pt
+                if isinstance(val, (int, float)) and not isinstance(val, bool):
+                    sval = str(val)
+                    dec = len(sval.split(".", 1)[1]) if "." in sval else 0
+                    tokens.append(ExtractedToken(
+                        line_no=0,
+                        raw_text=f"{fid}:{sname}[{pt_i}]={val}",
+                        category=cat,
+                        value=float(val),
+                        decimals=dec,
+                        context=f"charts_v1.json {fid} ({sname})",
+                        allow_abs=False,
+                    ))
+    return tokens
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="確定性數值核對閘門：比對 report_v1.md 與 metrics JSON")
-    ap.add_argument("--md", default="workspace/report_v1.md", help="報告 Markdown 路徑")
-    ap.add_argument("--verified", default="workspace/verified_metrics.json", help="verified_metrics.json 路徑")
-    ap.add_argument("--metrics", default="workspace/report_metrics.json", help="report_metrics.json 路徑（可選）")
-    ap.add_argument("--raw", default="workspace/raw_extracted.json", help="raw_extracted.json 路徑（可選）")
-    ap.add_argument("--out", default="workspace/number_check.md", help="輸出 Markdown 路徑")
+    ap = argparse.ArgumentParser(description="確定性數值核對閘門：比對 report_v1.md（與 charts_v1.json）對照 metrics JSON")
+    ap.add_argument("--code", default=None, help="股票代碼（預設讀寫 workspace/<code>/）")
+    ap.add_argument("--md", default=None, help="報告 Markdown 路徑")
+    ap.add_argument("--charts", default=None, help="charts_v1.json 路徑（可選，存在時自動核對圖表數據）")
+    ap.add_argument("--verified", default=None, help="verified_metrics.json 路徑")
+    ap.add_argument("--metrics", default=None, help="report_metrics.json 路徑（可選）")
+    ap.add_argument("--raw", default=None, help="raw_extracted.json 路徑（可選）")
+    ap.add_argument("--out", default=None, help="輸出 Markdown 路徑")
     ap.add_argument("--tol", type=float, default=0.01, help="嚴格容差（預設 0.01）")
     ap.add_argument("--strict", action="store_true", help="若有 NEAR_MISMATCH 則以退出碼 2 終止")
     args = ap.parse_args()
 
-    md_path = Path(args.md)
+    ws_base = Path("workspace") / args.code if args.code else Path("workspace")
+    md_path = Path(args.md) if args.md else ws_base / "report_v1.md"
+    charts_path = Path(args.charts) if args.charts else ws_base / "charts_v1.json"
+    v_path = Path(args.verified) if args.verified else ws_base / "verified_metrics.json"
+    m_path = Path(args.metrics) if args.metrics else ws_base / "report_metrics.json"
+    r_path = Path(args.raw) if args.raw else ws_base / "raw_extracted.json"
+    out_path = Path(args.out) if args.out else ws_base / "number_check.md"
+
     if not md_path.is_file():
         sys.exit(f"[ERROR] 找不到報告檔：{md_path}")
 
     entries: List[MetricEntry] = []
     sources: List[str] = []
 
-    v_path = Path(args.verified)
     if v_path.is_file():
         entries.extend(index_verified_metrics(json.loads(v_path.read_text(encoding="utf-8"))))
         sources.append(str(v_path))
     else:
         sys.exit(f"[ERROR] 找不到底稿檔：{v_path}")
 
-    m_path = Path(args.metrics)
     if m_path.is_file():
         entries.extend(index_report_metrics(json.loads(m_path.read_text(encoding="utf-8"))))
         sources.append(str(m_path))
 
-    r_path = Path(args.raw)
     if r_path.is_file():
         entries.extend(index_raw_extracted(json.loads(r_path.read_text(encoding="utf-8"))))
         sources.append(str(r_path))
@@ -478,9 +522,10 @@ def main() -> None:
         by_cat.setdefault(e.category, []).append(e)
 
     tokens = extract_tokens(md_path.read_text(encoding="utf-8"))
+    if charts_path.is_file():
+        tokens.extend(extract_chart_tokens(json.loads(charts_path.read_text(encoding="utf-8"))))
     results = [(tok, *match_token(tok, by_cat, args.tol)) for tok in tokens]
 
-    out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     report_md = render_report(md_path, sources, args.tol, results)
     out_path.write_text(report_md, encoding="utf-8")

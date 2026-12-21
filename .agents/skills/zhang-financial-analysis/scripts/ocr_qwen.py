@@ -32,7 +32,6 @@ import io
 import json
 import os
 import sys
-import threading
 import time
 import urllib.error
 import urllib.request
@@ -221,8 +220,8 @@ def ocr_rendered_page(
     return page_num, md, ptok, ctok
 
 
-def load_cache(cache_path: Path) -> Tuple[dict, int, int]:
-    """載入斷點續傳快取（<output>.cache.jsonl）。"""
+def load_cache(cache_path: Path, allowed_pages: Optional[set] = None) -> Tuple[dict, int, int]:
+    """載入斷點續傳快取（<output>.cache.jsonl），僅累計本次 --pages 範圍內之 token。"""
     results = {}
     ptok = 0
     ctok = 0
@@ -233,9 +232,13 @@ def load_cache(cache_path: Path) -> Tuple[dict, int, int]:
             continue
         try:
             row = json.loads(ln)
-            results[int(row["page"])] = row["md"]
-            ptok += int(row.get("ptok", 0))
-            ctok += int(row.get("ctok", 0))
+            pg = int(row["page"])
+            if allowed_pages is not None and pg not in allowed_pages:
+                continue
+            if pg not in results:
+                ptok += int(row.get("ptok", 0))
+                ctok += int(row.get("ctok", 0))
+            results[pg] = row["md"]
         except Exception:
             continue
     return results, ptok, ctok
@@ -273,7 +276,7 @@ def main() -> None:
     page_list = parse_pages(args.pages, total_pages)
 
     t0 = time.time()
-    results, total_ptok, total_ctok = load_cache(cache_path)
+    results, total_ptok, total_ctok = load_cache(cache_path, set(page_list))
     pending = [pg for pg in page_list if pg not in results]
     errors = []
     batch_sz = max(1, args.batch_size)
@@ -313,7 +316,11 @@ def main() -> None:
     if errors:
         errors.sort()
         msg = "; ".join(f"p.{pg}: {e}" for pg, e in errors[:5])
-        sys.exit(f"[ERROR] {len(errors)} 頁解析失敗（已完成 {len(results)} 頁已寫入快取，重跑即可續傳）：{msg}")
+        print(
+            f"[ERROR] {len(errors)} 頁解析失敗（已完成 {len(results)} 頁已寫入快取，重跑即可續傳）：{msg}",
+            file=sys.stderr,
+        )
+        sys.exit(2)
 
     out_chunks: List[str] = []
     for pg in page_list:

@@ -42,6 +42,6 @@ commandExecutionPolicy: auto
    - 在 `meta.unit_multiplier` 正確標註原表單位（元=1、千元=1000、萬元=10000、百萬元=1000000）及原幣種（RMB/HKD/USD），每項關鍵數字註明來源檔名與頁碼。
    - 注意財報括號 `(1,234.56)` 代表負數，避免負號反轉。
 3. **確定性恆等式門禁**：
-   - 執行 `python3 scripts/verify_financials.py --input workspace/raw_extracted.json --output workspace/verified_metrics.json`。
-   - **若退出碼非 0**：逐項排查報表錯行、單位錯配、括號負號或 OCR 誤讀（必要時觸發第②級 MinerU 重抽），修正並重跑，直到全部會計恆等式 `PASS`（退出碼 0）才向主代理回報完成。
+   - 執行 `python3 scripts/verify_financials.py --input workspace/<code>/raw_extracted.json --output workspace/<code>/verified_metrics.json`。
+   - **若退出碼非 0**：逐項排查報表錯行、單位錯配、括號負號或 OCR 誤讀（必要時觸發第③級 MinerU 重抽），修正並重跑，直到全部會計恆等式 `PASS`（退出碼 0）才向主代理回報完成。
 4. **回報內容**：透過 `send_message` 回報總期數、恆等式通過率（X/X PASS）、單季倒推與 TTM 期數、OCR 使用的層級與頁數，以及任何「本期未披露」清單。

@@ -38,7 +38,7 @@ ANNUAL_PAT = re.compile(r"年度報告|年報及賬目|年報|年度賬目")
 INTERIM_PAT = re.compile(r"中期報告|中期業績報告|中期業績公告|半年度報告|半年報告|中期報告及賬目")
 QUARTERLY_PAT = re.compile(r"業績公告|業績報告")
 # 業績公告的期間詞
-Q1_PAT = re.compile(r"首季|第一季度|第一季度")
+Q1_PAT = re.compile(r"首季|第一季度|第一季")
 Q3_PAT = re.compile(r"第三季|第三季度")
 FY_PAT = re.compile(r"全年|年度業績|全年業績")
 TITLE_YEAR_PAT = re.compile(r"(20\d{2})")
@@ -111,8 +111,6 @@ def classify(title: str) -> Optional[str]:
     if QUARTERLY_PAT.search(title):
         if FY_PAT.search(title):
             return "annual"
-        if Q1_PAT.search(title) or Q3_PAT.search(title):
-            return "quarterly"
         return "quarterly"
     return None
 
@@ -185,8 +183,7 @@ def main() -> None:
     if company_dir is None and not args.dry_run:
         safe_name = re.sub(r"[\\/:*?\"<>|（）()]", "", stock["name"]) or code
         company_dir = lab_root / "companies" / f"{code}_{safe_name}"
-        for sub in ("reports", "workspace", "output"):
-            (company_dir / sub).mkdir(parents=True, exist_ok=True)
+        (company_dir / "reports").mkdir(parents=True, exist_ok=True)
         new_company = True
     elif company_dir is None:
         # dry-run：不建目錄，只推算路徑供展示
@@ -215,13 +212,17 @@ def main() -> None:
             skipped.append(entry)
             continue
         url = f"{BASE}{d['FILE_LINK']}"
-        r = subprocess.run(["curl", "-sSL", "--max-time", "120", "-A", UA,
+        r = subprocess.run(["curl", "-fsSL", "--max-time", "120", "-A", UA,
                             "-o", str(target), url])
-        if r.returncode == 0 and target.stat().st_size > 10_000:
+        is_pdf = False
+        if r.returncode == 0 and target.is_file() and target.stat().st_size > 10_000:
+            with target.open("rb") as fh:
+                is_pdf = fh.read(5) == b"%PDF-"
+        if is_pdf:
             entry["size_kb"] = target.stat().st_size // 1024
             downloaded.append(entry)
         else:
-            entry["error"] = "download_failed"
+            entry["error"] = "download_failed_or_not_pdf"
             target.unlink(missing_ok=True)
             downloaded.append(entry)
 

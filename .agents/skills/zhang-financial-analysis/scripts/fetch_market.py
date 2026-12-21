@@ -36,10 +36,12 @@ except ImportError:
 
 
 def normalize_symbol(raw: str) -> str:
-    """將常見 5 位港股（00005 / 09988）或 6 位 A 股（600519 / 000858）正規化為 Yahoo 代碼。"""
+    """將常見 5 位港股（00005 / 09988）或 6 位 A 股（600519 / 600519.SH / 000858）正規化為 Yahoo 代碼。"""
     s = raw.strip().upper()
     if s.startswith("HK."):
         s = s[3:]
+    if s.endswith(".SH"):
+        return s[:-3] + ".SS"
     if re.fullmatch(r"\d{4,5}", s):
         n = int(s)
         return f"{n:04d}.HK" if n < 10000 else f"{n}.HK"
@@ -116,9 +118,14 @@ def fetch_one(raw_sym: str, fx_rates: Dict[str, Optional[float]]) -> Dict[str, A
         if scale is not None:
             div_yield_pct = safe_round((div_rate * scale / price) * 100.0, 2)
     if div_yield_pct is None:
+        # 新版 yfinance 的 dividendYield 已為百分數（如 0.4 表示 0.4%，不可乘 100）；
+        # trailingAnnualDividendYield 則固定為小數（如 0.049 表示 4.9%）。
+        trailing_y = info.get("trailingAnnualDividendYield")
         raw_y = info.get("dividendYield")
-        if raw_y is not None:
-            div_yield_pct = safe_round(raw_y * 100.0 if raw_y < 0.5 else raw_y, 2)
+        if trailing_y is not None and quote_ccy == fin_ccy:
+            div_yield_pct = safe_round(trailing_y * 100.0, 2)
+        elif raw_y is not None:
+            div_yield_pct = safe_round(raw_y, 2)
 
     return {
         "input": raw_sym,

@@ -32,7 +32,6 @@ from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
 THEME = SKILL / "assets/theme.css"
-CHART_THEME = SKILL / "assets/chart-theme.js"
 
 PALETTE = ["#1A73E8", "#12B5CB", "#FA903E", "#1E8E3E", "#D93025", "#9AA0A6"]
 FONT = "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
@@ -55,11 +54,18 @@ def split_front_matter(text):
 
 
 # ---------------------------------------------------------------- inline markup
+def _safe_link(m):
+    label, href = m.group(1), m.group(2).strip()
+    if not re.match(r"^(https?://|#|mailto:)", href, re.IGNORECASE):
+        return label
+    return f'<a href="{html.escape(href, quote=True)}">{label}</a>'
+
+
 def inline(t):
     t = html.escape(t, quote=False)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
-    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _safe_link, t)
     return t
 
 
@@ -200,14 +206,16 @@ def terms_html(rows):
 
 
 def fig_html(fid, charts):
-    c = charts.get(fid) or {}
+    if fid not in charts:
+        raise SystemExit(f"[ERROR] 正文引用 [[fig:{fid}]]，但 charts JSON 找不到對應定義")
+    c = charts[fid] or {}
     h = c.get("height", 240)
     if h not in ALLOWED_H:
         raise SystemExit(f"[ERROR] 圖 {fid} 高度 {h} 不在標準值 {ALLOWED_H} 內")
     src = f'<div class="source">{inline(c.get("source",""))}</div>' if c.get("source") else ""
-    return (f'<figure class="fig" id="{fid}">' +
+    return (f'<figure class="fig" id="{html.escape(fid, quote=True)}">' +
             f'<div class="figtitle">{inline(c.get("title", fid))}</div>' +
-            f'<div class="chart" id="{fid}_c" style="height:{h}px"></div>' +
+            f'<div class="chart" id="{html.escape(fid, quote=True)}_c" style="height:{h}px"></div>' +
             f'<div class="whathis"><b>這張圖告訴你什麼：</b>{inline(c.get("tell",""))}</div>' +
             src + "</figure>")
 
@@ -302,8 +310,22 @@ def convert(md, charts):
         if m:
             out.append(fig_html(m.group(1), charts)); i += 1; continue
 
-        if s.startswith("---"):
+        if s == "[[appendix]]":
             out.append("<!--APPENDIX-->"); i += 1; continue
+
+        if s.startswith("---"):
+            # 只有緊鄰「## 附錄 / ## 技術附錄」的分隔線才開啟折疊附錄；章節間 --- 轉為 <hr/>
+            nxt = ""
+            j = i + 1
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            if j < len(lines):
+                nxt = lines[j].strip()
+            if re.match(r"^#{1,3}\s*(技術)?附錄", nxt):
+                out.append("<!--APPENDIX-->")
+            else:
+                out.append("<hr/>")
+            i += 1; continue
 
         m = re.match(r"^(#{1,4})\s+(.*)$", s)
         if m:
@@ -340,7 +362,7 @@ def convert(md, charts):
 
 # ---------------------------------------------------------------- charts payload
 def chart_js(charts):
-    """套用統一圖表主題：字體、色序、關動畫、禁用項檢查"""
+    """套用統一圖表主題：字體、色序、關動畫、禁用項檢查（含單 grid 雙 Y 軸與柱線混搭阻斷）"""
     payload = {}
     for fid, c in charts.items():
         opt = dict(c.get("option", {}))
@@ -351,8 +373,33 @@ def chart_js(charts):
         for banned in ("radar", "graph", "sankey"):
             if f'"{banned}"' in blob:
                 raise SystemExit(f"[ERROR] 圖 {fid} 使用禁用圖表類型：{banned}")
+        # 檢查每個 grid 是否超過 1 條 Y 軸
+        y_raw = opt.get("yAxis")
+        if isinstance(y_raw, list):
+            grid_y_counts = {}
+            for ya in y_raw:
+                if isinstance(ya, dict):
+                    gi = int(ya.get("gridIndex", 0))
+                    grid_y_counts[gi] = grid_y_counts.get(gi, 0) + 1
+                    if grid_y_counts[gi] > 1:
+                        raise SystemExit(f"[ERROR] 圖 {fid} grid {gi} 違反單一 Y 軸規範（禁止雙 Y 軸）")
+        # 檢查同一 grid（依 xAxisIndex/yAxisIndex 對應之 gridIndex）是否柱線混搭
+        x_raw = opt.get("xAxis")
+        x_axes = x_raw if isinstance(x_raw, list) else ([x_raw] if isinstance(x_raw, dict) else [])
+        grid_types = {}
+        for s in (opt.get("series") or []):
+            if not isinstance(s, dict):
+                continue
+            stype = s.get("type")
+            if stype not in ("bar", "line"):
+                continue
+            xi = int(s.get("xAxisIndex", 0))
+            gi = int(x_axes[xi].get("gridIndex", 0)) if xi < len(x_axes) and isinstance(x_axes[xi], dict) else 0
+            grid_types.setdefault(gi, set()).add(stype)
+            if {"bar", "line"}.issubset(grid_types[gi]):
+                raise SystemExit(f"[ERROR] 圖 {fid} grid {gi} 違反規範（禁止柱線同圖混搭）")
         payload[fid + "_c"] = opt
-    return json.dumps(payload, ensure_ascii=False)
+    return json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
 
 
 # ---------------------------------------------------------------- assemble
@@ -392,28 +439,33 @@ def chart_to_markdown(fid, charts):
 
     out = [f"### {title}", ""]
     x_raw = opt.get("xAxis")
+    y_raw = opt.get("yAxis")
     x_axes = x_raw if isinstance(x_raw, list) else ([x_raw] if isinstance(x_raw, dict) else [])
+    y_axes = y_raw if isinstance(y_raw, list) else ([y_raw] if isinstance(y_raw, dict) else [])
     series_list = opt.get("series") or []
 
-    # 按 xAxisIndex 分組（支援單圖與雙子圖）
+    # 按 (xAxisIndex, yAxisIndex) 分組（支援單圖、雙子圖與橫向條形圖 yAxis.data）
     grouped = {}
     for s in series_list:
         if not isinstance(s, dict):
             continue
         xi = int(s.get("xAxisIndex", 0))
-        grouped.setdefault(xi, []).append(s)
+        yi = int(s.get("yAxisIndex", 0))
+        grouped.setdefault((xi, yi), []).append(s)
 
-    for xi in sorted(grouped.keys()):
-        x_data = []
+    for (xi, yi) in sorted(grouped.keys()):
+        cat_data = []
         if xi < len(x_axes) and isinstance(x_axes[xi], dict):
-            x_data = x_axes[xi].get("data") or []
-        ser_group = grouped[xi]
-        if x_data and ser_group:
+            cat_data = x_axes[xi].get("data") or []
+        if not cat_data and yi < len(y_axes) and isinstance(y_axes[yi], dict):
+            cat_data = y_axes[yi].get("data") or []
+        ser_group = grouped[(xi, yi)]
+        if cat_data and ser_group:
             headers = ["期間／項目"] + [s.get("name") or f"序列{k+1}" for k, s in enumerate(ser_group)]
             out.append("| " + " | ".join(str(h) for h in headers) + " |")
             out.append("|" + "|".join("---" for _ in headers) + "|")
-            for row_i, x_lbl in enumerate(x_data):
-                vals = [str(x_lbl)]
+            for row_i, cat_lbl in enumerate(cat_data):
+                vals = [str(cat_lbl)]
                 for s in ser_group:
                     data = s.get("data") or []
                     cell = data[row_i] if row_i < len(data) else "—"
@@ -459,7 +511,6 @@ def export_notebook_md(meta, body_md, charts):
         "---",
         "",
     ]
-    out_lines = [ln for ln in head_lines if ln != "" or True]
     # Compact consecutive blanks in header
     clean_head = []
     for ln in head_lines:
@@ -563,9 +614,10 @@ def resolve_chromium() -> Path:
 
 def main():
     ap = argparse.ArgumentParser(
-        description="零參數即可執行：自動偵測 workspace/report_v1.md 與 charts_v1.json")
-    ap.add_argument("--md", default=None, help="預設 workspace/report_v1.md（其次 report_draft.md）")
-    ap.add_argument("--charts", default=None, help="預設 workspace/charts_v1.json（可無）")
+        description="零參數即可執行：支援 --code <code>（讀 workspace/<code>/）或預設 workspace/")
+    ap.add_argument("--code", default=None, help="股票代碼（自動讀 workspace/<code>/report_v1.md 與 charts_v1.json）")
+    ap.add_argument("--md", default=None, help="預設 workspace/[<code>/]report_v1.md（其次 report_draft.md）")
+    ap.add_argument("--charts", default=None, help="預設 workspace/[<code>/]charts_v1.json（可無）")
     ap.add_argument("--out", default=None, help="不含副檔名；預設 output/<code>_<period>_zhang_report")
     ap.add_argument("--no-pdf", dest="pdf", action="store_false", help="只出 HTML")
     ap.add_argument("--no-notebook", dest="notebook", action="store_false", help="不產出 NotebookLM 專用 Markdown")
@@ -573,15 +625,17 @@ def main():
     ap.set_defaults(pdf=True, notebook=True)
     a = ap.parse_args()
 
+    ws_base = Path("workspace") / a.code if a.code else Path("workspace")
+
     # ---- 自動偵測輸入 ----
     if not a.md:
-        for cand in ("workspace/report_v1.md", "workspace/report_draft.md"):
-            if Path(cand).is_file():
-                a.md = cand; break
+        for cand in (ws_base / "report_v1.md", ws_base / "report_draft.md"):
+            if cand.is_file():
+                a.md = str(cand); break
         if not a.md:
-            raise SystemExit("[ERROR] 找不到內容契約：請先寫 workspace/report_v1.md")
-    if not a.charts and Path("workspace/charts_v1.json").is_file():
-        a.charts = "workspace/charts_v1.json"
+            raise SystemExit(f"[ERROR] 找不到內容契約：請先寫 {ws_base / 'report_v1.md'}")
+    if not a.charts and (ws_base / "charts_v1.json").is_file():
+        a.charts = str(ws_base / "charts_v1.json")
 
     meta, body_md = split_front_matter(Path(a.md).read_text(encoding="utf-8"))
     charts = json.loads(Path(a.charts).read_text(encoding="utf-8")) if a.charts else {}
@@ -590,6 +644,7 @@ def main():
 
     if "<!--APPENDIX-->" in body:
         main_part, app = body.split("<!--APPENDIX-->", 1)
+        app = app.replace("<!--APPENDIX-->", "<hr/>")
         body = (main_part + '<details class="appendix" open>'
                 '<summary>技術附錄：原始指標、恆等式日誌、情景價與名詞表</summary>'
                 + app + "</details>")
@@ -608,7 +663,7 @@ def main():
         echarts = cand.read_text(encoding="utf-8")
 
     doc = HTML_SHELL.format(
-        title=meta.get("title", "張氏法證財務分析"),
+        title=html.escape(meta.get("title", "張氏法證財務分析")),
         css=css, hero=hero_html(meta), body=body,
         echarts=echarts, opts=chart_js(charts))
 
@@ -643,8 +698,10 @@ def main():
         cmd.extend(["--no-sandbox", "--disable-gpu", "--hide-scrollbars",
                     "--no-pdf-header-footer", f"--print-to-pdf={pdf}",
                     "--virtual-time-budget=25000", out_html.resolve().as_uri()])
-        subprocess.run(cmd, env=env, check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        cp = subprocess.run(cmd, env=env, capture_output=True, text=True)
+        if cp.returncode != 0:
+            err = (cp.stderr or cp.stdout or "").strip()[-800:]
+            raise SystemExit(f"[ERROR] Chromium 列印 PDF 失敗（exit {cp.returncode}）：\n{err}")
         print(f"[OK] PDF  {pdf}  ({Path(pdf).stat().st_size/1024/1024:.2f} MB)")
 
 

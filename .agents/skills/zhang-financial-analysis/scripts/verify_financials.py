@@ -54,15 +54,28 @@ def scale_dict_values(obj: Any, multiplier: float) -> Any:
         return float(obj) * multiplier
     return obj
 
+MONETARY_NOTE_KEYS = {
+    "inventory_breakdown",
+    "nc_liab_due_1y_non_interest",
+    "non_current_contract_assets",
+    "parent_ltei_subsidiaries",
+}
+
+
 def normalize_period_units(period: Dict[str, Any], default_multiplier: float) -> Dict[str, Any]:
     p = copy.deepcopy(period)
     mult = float(p.get("unit_multiplier", default_multiplier))
+    p["_effective_multiplier"] = mult
     if mult != 1.0:
         for sec in ("balance_sheet", "income_statement", "cash_flow", "parent_balance_sheet", "parent_income_statement"):
             if sec in p:
                 p[sec] = scale_dict_values(p[sec], mult)
-        if "notes" in p:
-            p["notes"] = scale_dict_values(p["notes"], mult)
+        if "notes" in p and isinstance(p["notes"], dict):
+            scaled_notes = dict(p["notes"])
+            for k in MONETARY_NOTE_KEYS:
+                if k in scaled_notes:
+                    scaled_notes[k] = scale_dict_values(scaled_notes[k], mult)
+            p["notes"] = scaled_notes
     return p
 
 def classify_cash_flow_portrait(ocf: Optional[float], icf: Optional[float], fcf: Optional[float]) -> Dict[str, str]:
@@ -82,8 +95,11 @@ def classify_cash_flow_portrait(ocf: Optional[float], icf: Optional[float], fcf:
     p8, z4 = mapping.get(s, ("未知", "未知"))
     return {"code": s, "portrait_8": p8, "zhang_4": z4}
 
-def check_identities(p: Dict[str, Any], tolerance: float = 10000.0) -> List[Dict[str, Any]]:
-    """執行四大確定性會計恆等式核驗（默認容差 1 萬元以兼容千元／萬元報表四捨五入）"""
+def check_identities(p: Dict[str, Any], tolerance: Optional[float] = None) -> List[Dict[str, Any]]:
+    """執行四大確定性會計恆等式核驗（容差按報表單位縮放：至少 1 萬元，百萬計價報表兼容 2 個報告單位四捨五入）"""
+    if tolerance is None:
+        mult = float(p.get("_effective_multiplier", 1.0))
+        tolerance = max(10000.0, mult * 2.0)
     checks = []
     bs = p.get("balance_sheet", {})
     cf = p.get("cash_flow", {})
@@ -370,7 +386,7 @@ def derive_standalone_and_ttm(periods: List[Dict[str, Any]]) -> Dict[str, List[D
 
     # 2. 滾動 TTM 合成
     for pid, p in by_id.items():
-        if len(pid) >= 6 and pid[4:] in ("Q1", "H1", "Q3"):
+        if len(pid) >= 6 and pid[:4].isdigit() and pid[4:] in ("Q1", "H1", "Q3"):
             yr = int(pid[:4])
             suffix = pid[4:]
             prev_fy_id = f"{yr - 1}FY"
