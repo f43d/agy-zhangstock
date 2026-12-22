@@ -54,7 +54,7 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
 ### Phase 2：法證深挖與外部市場（雙子代理並行）
 
 確認 `workspace/<code>/verified_metrics.json` 全部恆等式 `PASS` 後，**同一回合並行派遣**：
-1. **`zhang-forensic`**（`invoke_subagent`, `TypeName: "zhang-forensic"`, `Model: "inherit"`）：讀取 `workspace/<code>/verified_metrics.json`、`references/industry-matrix.md` 與 OCR 附註（透過 `scripts/slice_ocr.py` 抽頁），完成資產重構、母子公司雙表對比、附註穿透、行業排雷與治理核查，輸出 `workspace/<code>/forensic_findings.md`。
+1. **`zhang-forensic`**（`invoke_subagent`, `TypeName: "zhang-forensic"`, `Model: "pro"`）：讀取 `workspace/<code>/verified_metrics.json`、`references/industry-matrix.md` 與 OCR 附註（透過 `scripts/slice_ocr.py` 抽頁），完成資產重構、母子公司雙表對比、附註穿透、行業排雷與治理核查，輸出 `workspace/<code>/forensic_findings.md`。
 2. **`zhang-market`**（`invoke_subagent`, `TypeName: "zhang-market"`, `Model: "flash"`）：依 `scripts/fetch_market.py`（免帳號公開行情）→ `google_search` 順序補齊最新收市價、市值、估值分位、3–5 年歷史基準、2–4 家跨市場同行對標與期後重大公告，輸出 `workspace/<code>/market_context.md`。
 
 ---

@@ -13,7 +13,7 @@
 - `.agents/skills/fetch-financial-reports/` — 港交所披露易財報自動下載技能
 - `.agents/agents/` — 4 個專用子代理：
   - `zhang-extractor`（`flash`）：OCR 解析＋三表結構化＋`verify_financials.py` 恆等式門禁
-  - `zhang-forensic`（`inherit`／旗艦）：資產重構、母子公司對比、附註深挖與行業排雷
+  - `zhang-forensic`（`pro`／旗艦 Neon）：資產重構、母子公司對比、附註深挖與行業排雷
   - `zhang-market`（`flash`）：行情、估值與跨市場同業對標（免帳號公開 `scripts/fetch_market.py` → Web 備援，無須私人券商帳戶）
   - `zhang-auditor`（`flash`，嚴格唯讀）：獨立審計與行文校對（搭配 `scripts/check_numbers.py` 落實 D4 三層補償）
 - `scripts/` → `.agents/skills/zhang-financial-analysis/scripts/`（相對符號連結，單一真相）

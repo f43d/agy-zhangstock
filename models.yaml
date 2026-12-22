@@ -1,19 +1,24 @@
 # agy-zhangstock 模型路由配置（Antigravity）
 # 說明：
-# - Antigravity App 主會話模型由使用者於底部模型選擇器指定（建議旗艦 Gemini Neon High）。
+# - Antigravity App／Web 主會話模型由使用者於底部模型選擇器指定：
+#   首選「Orchestrator（Gemini Neon Medium 規劃 ＋ Gemini Helium 執行）」以兼顧最高報告品質與 Google AI Pro 配額效率；
+#   或單模型模式選用「Gemini Neon (Medium)」（取代過耗配額的 Neon High）。
 # - Antigravity 自訂子代理（.agents/agents/*.md）與 invoke_subagent 僅接受檔位枚舉：
 #   inherit / pro / flash / flash_lite（不可直接傳精確模型 ID）。
 # - 本帳號僅有 Google Gemini 系列模型，故 D4 採「確定性腳本 + 同廠異模型 + 全新 context + 唯讀」三層降級方案。
 
-version: "1.0"
+version: "1.1"
 platform: antigravity
 cross_vendor_audit_available: false
 
 main:
   role: 主編排、綜合撰寫、內容契約與圖表配置（吸收原 visualizer）
-  recommended_ui_model: "Gemini Neon (High)"
+  recommended_ui_model: "Orchestrator (Gemini Neon Medium + Gemini Helium)"
+  fallback_ui_model: "Gemini Neon (Medium)"
   id: gemini-4-neon
   tier: pro
+  thinking_level: medium
+  executor_id: gemini-helium
   context: 512k
 
 subagents:
@@ -21,9 +26,10 @@ subagents:
     file: .agents/agents/zhang-forensic.md
     role: 張氏法證偵探（資產重構、母子公司雙表、附註深挖、行業排雷）
     id: gemini-4-neon
-    tier: inherit
+    tier: pro
     context: 512k
     readonly: false
+    note: "固定鎖定 pro（Gemini Neon）檔位，確保即使主會話切換至 Orchestrator 或 Helium，最關鍵的跨附註法證深挖仍維持旗艦推理品質。"
 
   zhang-extractor:
     file: .agents/agents/zhang-extractor.md
