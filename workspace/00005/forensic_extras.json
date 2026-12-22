@@ -1,0 +1,240 @@
+{
+  "fi_breakdown": {
+    "2025FY": {
+      "fvoci_share_pct": 67.9,
+      "ac_share_pct": 32.1,
+      "fi_to_assets_pct": 17.54
+    },
+    "2026H1": {
+      "fvoci_share_pct": 63.9,
+      "ac_share_pct": 36.1,
+      "fi_to_assets_pct": 17.59,
+      "ac_growth_h1_pct": 19.9,
+      "fvoci_growth_h1_pct": 0.34
+    },
+    "2026Q3": {
+      "fi_to_assets_pct": 17.86,
+      "trading_plus_fv_assets_m": 529621,
+      "trading_plus_fv_to_assets_pct": 15.37
+    }
+  },
+  "seg_analysis": {
+    "2025FY": {
+      "rev_ex_cc_m": 70973,
+      "pbt_ex_cc_m": 32034,
+      "segments": {
+        "HK": {
+          "rev_share_ex_cc_pct": 22.37,
+          "pbt_share_ex_cc_pct": 29.89,
+          "ldr_pct": 42.23,
+          "cir_pct": 30.39,
+          "ecl_to_rev_pct": 9.3
+        },
+        "UK": {
+          "rev_share_ex_cc_pct": 18.23,
+          "pbt_share_ex_cc_pct": 20.93,
+          "ldr_pct": 83.36,
+          "cir_pct": 42.8,
+          "ecl_to_rev_pct": 5.38
+        },
+        "CIB": {
+          "rev_share_ex_cc_pct": 38.94,
+          "pbt_share_ex_cc_pct": 35.54,
+          "ldr_pct": 51.03,
+          "cir_pct": 56.29,
+          "ecl_to_rev_pct": 2.52
+        },
+        "IWPB": {
+          "rev_share_ex_cc_pct": 20.46,
+          "pbt_share_ex_cc_pct": 13.63,
+          "ldr_pct": 53.39,
+          "cir_pct": 63.95,
+          "ecl_to_rev_pct": 6.14
+        }
+      }
+    },
+    "2026_9M": {
+      "rev_ex_cc_m": 56845,
+      "pbt_ex_cc_m": 27473,
+      "segments": {
+        "HK": {
+          "rev_share_ex_cc_pct": 21.51,
+          "pbt_share_ex_cc_pct": 28.04,
+          "ldr_pct": 42.57,
+          "cir_pct": 30.56,
+          "ecl_to_rev_pct": 6.44
+        },
+        "UK": {
+          "rev_share_ex_cc_pct": 17.5,
+          "pbt_share_ex_cc_pct": 18.83,
+          "ldr_pct": 90.02,
+          "cir_pct": 41.09,
+          "ecl_to_rev_pct": 6.91
+        },
+        "CIB": {
+          "rev_share_ex_cc_pct": 40.77,
+          "pbt_share_ex_cc_pct": 39.51,
+          "ldr_pct": 51.98,
+          "cir_pct": 48.38,
+          "ecl_to_rev_pct": 4.79
+        },
+        "IWPB": {
+          "rev_share_ex_cc_pct": 20.21,
+          "pbt_share_ex_cc_pct": 13.62,
+          "ldr_pct": 50.2,
+          "cir_pct": 62.49,
+          "ecl_to_rev_pct": 5.22
+        }
+      }
+    }
+  },
+  "cre_extras": {
+    "global_cre_to_gross_loans_2026H1_pct": 6.55,
+    "hk_cre_ex_ml_to_gross_loans_2026Q3_pct": 2.78,
+    "hk_cre_ex_ml_drop_24_to_26q3_pct": -12.88,
+    "hk_cre_maturity_lt1y_2026H1_pct": 48.59,
+    "hk_cre_maturity_lt2y_2026H1_pct": 74.33,
+    "ml_cre_drop_24_to_26h1_pct": -29.87,
+    "ml_cre_hk_booked_share_2026H1_pct": 35.69,
+    "ml_cre_impaired_share_2026H1_pct": 27.17,
+    "ml_cre_ecl_to_impaired_2026H1_pct": 68.4,
+    "hang_seng_share_of_hk_cre_2025FY_pct": 48.86,
+    "hang_seng_share_of_hk_cre_s3_2025FY_pct": 54.98,
+    "hang_seng_hk_cre_s3_rate_2025FY_pct": 23.17,
+    "uk_cib_500m_share_of_9m26_ecl_pct": 15.7,
+    "hk_cre_300m_share_of_9m26_ecl_pct": 9.42,
+    "stage2_past_due_30d_plus_2025FY_m": 1427,
+    "stage2_past_due_30d_plus_share_2025FY_pct": 1.76,
+    "stage2_past_due_backstop_2026H1_pct": 0.34
+  },
+  "cap_extras": {
+    "rwa_growth_2024_to_2026Q3_pct": 10.04,
+    "rwa_growth_2025_to_2026Q3_pct": 3.8,
+    "rwa_density_2025FY_pct": 27.49,
+    "rwa_density_2026Q3_pct": 26.78,
+    "goodwill_intang_to_cet1_pre_2025FY_pct": 7.58,
+    "goodwill_intang_to_cet1_pre_2026H1_pct": 7.58,
+    "dta_to_cet1_2025FY_pct": 5.46,
+    "dta_to_cet1_2026H1_pct": 6.02,
+    "at1_share_of_tier1_2025FY_pct": 13.56,
+    "at1_share_of_tier1_2026H1_pct": 15.63,
+    "at1_share_of_tier1_2026Q3_pct": 14.88,
+    "at1_implied_coupon_rate_ttm_pct": 5.89,
+    "at1_coupon_share_of_net_profit_ttm_pct": 4.7,
+    "cet1_shortfall_to_14pct_2026Q3_m": 1035.2,
+    "basel_3_1_cet1_equiv_low_m": 3689.6,
+    "basel_3_1_cet1_equiv_high_m": 4612.0,
+    "hang_seng_price_to_nci_x": 1.95,
+    "hang_seng_synergy_to_opex_2025_pct": 0.82,
+    "funding_cost_trading_9m26_m": 7150,
+    "funding_cost_share_of_reported_nii_9m26_pct": 25.96,
+    "funding_cost_share_of_banking_nii_9m26_pct": 20.69,
+    "funding_cost_share_of_trading_fv_9m26_pct": 46.25
+  },
+  "roe_dual": {
+    "2025FY": {
+      "roa_total_np_pct": 0.72,
+      "roa_ord_np_pct": 0.66,
+      "lev_assets_to_ord_eq_x": 18.64,
+      "lev_assets_to_tangible_eq_x": 20.04,
+      "roe_ord_check_pct": 12.3,
+      "rote_check_pct": 13.22,
+      "notable_drag_on_rote_pp": 3.9
+    },
+    "9M2026_ann": {
+      "avg_assets_3pt_m": 3372005.3,
+      "ann_np_total_m": 30522.7,
+      "ann_np_ord_m": 28954.7,
+      "roa_total_ann_pct": 0.91,
+      "roa_ord_ann_pct": 0.86,
+      "lev_assets_to_total_eq_x": 16.89,
+      "lev_assets_to_ord_eq_x": 19.31,
+      "lev_assets_to_tangible_eq_x": 20.78,
+      "roe_ord_check_pct": 16.58,
+      "rote_check_pct": 17.84,
+      "notable_drag_on_rote_pp": 0.8
+    },
+    "wealth_and_wtb_9M26": {
+      "wealth_fee_other_m": 8150,
+      "wealth_fee_other_yoy_pct": 12.52,
+      "wealth_share_of_rev_ex_notable_pct": 14.34,
+      "wtb_fee_other_m": 8916,
+      "wtb_fee_other_yoy_pct": 7.8,
+      "wtb_share_of_rev_ex_notable_pct": 15.68,
+      "combined_fee_engines_share_pct": 30.02,
+      "simplify_progress_pct": 95.0
+    }
+  },
+  "bocom_extras": {
+    "gap_2026H1_bps_of_rwa_if_full_hit": 132.0,
+    "bocom_profit_share_of_hsbc_pbt_2025_pct": 7.13,
+    "bocom_profit_share_of_hsbc_pbt_2026H1_pct": 6.08,
+    "bocom_viu_low_vs_carrying_gap_m": -9341,
+    "bocom_implied_pb_at_carrying_x": 0.86,
+    "bocom_implied_pb_at_fv_x": 0.45,
+    "bocom_div_yield_on_carrying_2025_pct": 3.31,
+    "bocom_div_yield_on_fv_2025_pct": 6.35
+  },
+  "notable_8e": {
+    "pbt_notable_net_drag_2024FY_m": -1813,
+    "pbt_notable_net_drag_2025FY_m": -6710,
+    "pbt_notable_net_drag_9M25_m": -4926,
+    "pbt_notable_net_drag_9M26_m": -1262,
+    "pbt_notable_net_drag_TTM_m": -3046,
+    "notable_drag_pct_of_ex_notable_pbt_2025FY": 18.32,
+    "notable_drag_pct_of_ex_notable_pbt_9M26": 4.15,
+    "notable_drag_pct_of_ex_notable_pbt_TTM": 7.81,
+    "provisions_3way_2025FY": {
+      "bs_ex_commitments_open_m": 1036,
+      "bs_ex_commitments_add_m": 2784,
+      "bs_ex_commitments_release_m": -257,
+      "bs_ex_commitments_net_pnl_m": 2527,
+      "bs_ex_commitments_used_m": -808,
+      "bs_ex_commitments_close_m": 2806,
+      "cf_provisions_incl_pension_m": 2103,
+      "legal_provision_share_of_close_2025_pct": 59.23,
+      "restructuring_share_of_close_2025_pct": 20.6
+    },
+    "provisions_3way_2026H1": {
+      "bs_ex_commitments_open_m": 2806,
+      "bs_ex_commitments_add_m": 371,
+      "bs_ex_commitments_release_m": -107,
+      "bs_ex_commitments_net_pnl_m": 264,
+      "bs_ex_commitments_used_m": -803,
+      "bs_ex_commitments_close_m": 2276,
+      "cf_provisions_incl_pension_m": 175,
+      "legal_provision_share_of_close_2026H1_pct": 56.11
+    }
+  },
+  "parent_and_8f": {
+    "liab_8f_2025FY": {
+      "total_liab_m": 3027368,
+      "lease_liab_m": 3320,
+      "employee_benefit_liab_m": 1071,
+      "employee_benefit_asset_m": 8246,
+      "net_pension_surplus_m": 7175,
+      "provisions_total_m": 3441,
+      "dtl_m": 2100,
+      "dta_m": 7235,
+      "net_dta_m": 5135,
+      "subordinated_liab_amortized_m": 28406,
+      "subordinated_liab_fv_m": 9175,
+      "subordinated_liab_total_m": 37581
+    },
+    "parent_2025FY": {
+      "debt_to_assets_pct": 52.51,
+      "mrel_debt_and_sub_to_assets_pct": 50.52,
+      "sub_inv_to_parent_equity_x": 1.13,
+      "distributable_reserves_vs_2025_payout_x": 2.22,
+      "distributable_reserves_vs_ord_div_x": 3.99,
+      "buyback_2024_m": 11348,
+      "buyback_2025_m": 9091,
+      "buyback_2026_announced_m": 2000,
+      "buyback_drop_2026_vs_2025_pct": -78.0,
+      "total_shareholder_cash_2025_m": 20672,
+      "total_div_plus_buyback_2025_cf_m": 22573,
+      "shares_reduction_2023_to_2026Q3_pct": -9.97,
+      "shares_reduction_2025_to_2026Q3_pct": -0.17
+    }
+  }
+}

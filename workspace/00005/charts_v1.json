@@ -1,0 +1,266 @@
+{
+  "fig1": {
+    "height": 300,
+    "title": "圖 1｜四大業務誰最會賺錢？（2026 年首九個月）",
+    "tell": "企業及機構理財（CIB）收入與利潤規模居首（除稅前利潤 108.6 億美元）；但香港業務最賺錢，以兩成收入貢獻近三成核心利潤，年化有形股本回報率高達 43.3%。",
+    "source": "資料來源：2026 年第三季盈利公布第 16–30 頁（固定匯率基準）；workspace/00005/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["收入（億美元）", "除稅前利潤（億美元）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["年化有形股本回報率（%）"], "top": "52%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 56, "right": 18, "top": 28, "height": "34%" },
+        { "left": 56, "right": 18, "top": "62%", "height": "28%" }
+      ],
+      "xAxis": [
+        { "type": "category", "gridIndex": 0, "data": ["香港業務", "英國業務", "企業及機構理財", "國際財富及卓越理財"], "axisLabel": { "fontSize": 10 } },
+        { "type": "category", "gridIndex": 1, "data": ["香港業務", "英國業務", "企業及機構理財", "國際財富及卓越理財"], "axisLabel": { "fontSize": 10 } }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "億美元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 } },
+        { "type": "value", "gridIndex": 1, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 50 }
+      ],
+      "series": [
+        {
+          "name": "收入（億美元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [122.3, 99.5, 231.8, 114.9],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "除稅前利潤（億美元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [77.0, 51.7, 108.6, 37.4],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "年化有形股本回報率（%）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 36,
+          "itemStyle": { "color": "#1E8E3E" },
+          "data": [43.3, 21.3, 18.0, 23.4],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "fig2": {
+    "height": 300,
+    "title": "圖 2｜盈利有多真實？除稅前利潤雙口徑與淨息差走勢",
+    "tell": "上半圖：2025 年受交行減值與法律準備拖累，列賬與核心利潤相差 67.1 億美元，2026 首九個月差額大幅收斂至 12.6 億美元；下半圖：靠結構性對沖托底，淨息差穩居 1.60% 附近未見坍塌。",
+    "source": "資料來源：2025 年報第 70、96 頁；2026 年中期業績報告第 20 頁；2026 年第三季盈利公布第 5–10 頁。",
+    "option": {
+      "tooltip": { "trigger": "axis" },
+      "legend": [
+        { "data": ["列賬除稅前利潤（億美元）", "不計須予注意項目（億美元）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["淨息差（%）"], "top": "53%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 56, "right": 20, "top": 28, "height": "34%" },
+        { "left": 56, "right": 20, "top": "63%", "height": "26%" }
+      ],
+      "xAxis": [
+        { "type": "category", "gridIndex": 0, "data": ["2024 全年", "2025 全年", "2026 首九個月", "近 12 個月"], "axisLabel": { "fontSize": 10 } },
+        { "type": "category", "gridIndex": 1, "data": ["2024 全年", "2025 全年", "2026 上半年", "2026 首九個月"], "axisLabel": { "fontSize": 10 } }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "億美元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 440 },
+        { "type": "value", "gridIndex": 1, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": 1.4, "max": 1.75 }
+      ],
+      "series": [
+        {
+          "name": "列賬除稅前利潤（億美元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [323.1, 299.1, 291.5, 359.6],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "不計須予注意項目（億美元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [341.2, 366.2, 304.2, 390.0],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "淨息差（%）",
+          "type": "line",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "smooth": false,
+          "symbolSize": 7,
+          "itemStyle": { "color": "#FA903E" },
+          "data": [1.56, 1.59, 1.61, 1.6],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "fig3": {
+    "height": 300,
+    "title": "圖 3｜全行撥備連升走厚，但香港商廈成唯一壓力點（%）",
+    "tell": "上半圖：全行不良貸款撥備連續四季走厚（專屬覆蓋率由 26.7% 升至 34.3%），無釋放撥備粉飾利潤；下半圖：香港商業地產減值貸款的按揭成數由 58% 急升至 83%，抵押品緩衝愈來愈薄。",
+    "source": "資料來源：2025 年報第 112、143 頁；2026 中期報告第 48、66 頁；2026 第三季盈利公布第 45、51 頁。",
+    "option": {
+      "tooltip": { "trigger": "axis" },
+      "legend": [
+        { "data": ["第三階段專屬覆蓋率（%）", "全行總撥備／不良貸款（%）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["香港商廈減值平均按揭成數（%）", "香港商廈第三階段不良佔比（%）"], "top": "53%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 56, "right": 20, "top": 28, "height": "34%" },
+        { "left": 56, "right": 20, "top": "63%", "height": "26%" }
+      ],
+      "xAxis": [
+        { "type": "category", "gridIndex": 0, "data": ["2024 年底", "2025 年底", "2026 年 6 月底", "2026 年 9 月底"], "axisLabel": { "fontSize": 10 } },
+        { "type": "category", "gridIndex": 1, "data": ["2024 年底", "2025 年底", "2026 年 6 月底", "2026 年 9 月底"], "axisLabel": { "fontSize": 10 } }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 60 },
+        { "type": "value", "gridIndex": 1, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 100 }
+      ],
+      "series": [
+        {
+          "name": "第三階段專屬覆蓋率（%）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [26.7, 29.1, 33.3, 34.3],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 }
+        },
+        {
+          "name": "全行總撥備／不良貸款（%）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [42.96, 43.84, 48.91, 50.81],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 }
+        },
+        {
+          "name": "香港商廈減值平均按揭成數（%）",
+          "type": "line",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "symbolSize": 7,
+          "itemStyle": { "color": "#D93025" },
+          "data": [58.0, 71.0, 82.0, 83.0],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 }
+        },
+        {
+          "name": "香港商廈第三階段不良佔比（%）",
+          "type": "line",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "symbolSize": 7,
+          "itemStyle": { "color": "#FA903E" },
+          "data": [13.72, 20.59, 20.44, 19.34],
+          "label": { "show": true, "position": "bottom", "formatter": "{c}%", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "fig4": {
+    "height": 240,
+    "title": "圖 4｜銀行的應急本錢夠厚嗎？（普通股權一級資本比率，%）",
+    "tell": "年初私有化恒生銀行耗去 110 個基點，加上債息上升與風險資產擴張，令 2026 年 9 月底應急本錢降至 13.9%，微幅跌破管理層 14.0% 自訂下限；幸好 2027 年元旦新規預計將回補 40 至 50 個基點。",
+    "source": "資料來源：2025 年報、2026 中期報告第 70–71 頁、2026 第三季盈利公布第 2、52 頁。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "grid": { "left": 50, "right": 28, "top": 28, "bottom": 30 },
+      "xAxis": { "type": "category", "data": ["2024 年底", "2025 年底", "2026 年 6 月底", "2026 年 9 月底"], "axisLabel": { "fontSize": 10 } },
+      "yAxis": { "type": "value", "name": "%", "min": 12.5, "max": 15.8, "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 } },
+      "series": [
+        {
+          "name": "普通股權一級資本比率（%）",
+          "type": "bar",
+          "barMaxWidth": 46,
+          "data": [
+            { "value": 14.9, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 14.9, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 14.1, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 13.9, "itemStyle": { "color": "#FA903E" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 10, "fontWeight": "bold" },
+          "markLine": {
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#D93025", "width": 1.5 },
+            "label": { "formatter": "目標下限 14.0%", "position": "insideEndTop", "fontSize": 9, "color": "#D93025" },
+            "data": [{ "yAxis": 14.0 }]
+          }
+        }
+      ]
+    }
+  },
+  "fig5": {
+    "height": 200,
+    "title": "圖 5｜股份回購驟減近八成，資本優先轉向私有化恒生（億美元）",
+    "tell": "過去兩年滙豐每年豪擲近百億美元回購股份；2026 年因動用 136.4 億美元現金買斷恒生銀行少數股權，全年已公布回購縮至 20 億美元（降幅 78%），這也是股價自高位回調的主因之一。",
+    "source": "資料來源：2025 年報綜合現金流量表第 268 頁；2026 第三季盈利公布第 1 頁；workspace/00005/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "grid": { "left": 56, "right": 24, "top": 24, "bottom": 28 },
+      "xAxis": { "type": "category", "data": ["2024 全年實際回購", "2025 全年實際回購", "2026 全年已公布回購"], "axisLabel": { "fontSize": 10 } },
+      "yAxis": { "type": "value", "name": "億美元", "max": 135, "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 } },
+      "series": [
+        {
+          "name": "股份回購規模（億美元）",
+          "type": "bar",
+          "barMaxWidth": 52,
+          "data": [
+            { "value": 113.5, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 90.9, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 20.0, "itemStyle": { "color": "#FA903E" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c} 億", "fontSize": 10, "fontWeight": "bold" }
+        }
+      ]
+    }
+  },
+  "fig6": {
+    "height": 240,
+    "title": "圖 6｜現價在三個情景與券商目標價的哪裡？（港元）",
+    "tell": "2026 年 12 月 21 日收市價 119.6 港元距基準情景（136.1 港元）有 +13.8% 上行空間（即現價較基準情景折讓 12.1%），亦遠低於券商一致目標價 169.94 港元；但熊市情景（90.7 港元）仍有 24.2% 下行空間，盈虧比尚未極端傾斜。",
+    "source": "資料來源：情景假設見附錄 E（錨定交行改制後備考每股有形淨資產 69.77 港元）；股價與券商均值取自 Yahoo Finance（2026-12-21）。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "grid": { "left": 148, "right": 44, "top": 18, "bottom": 26 },
+      "xAxis": { "type": "value", "name": "港元", "min": 0, "max": 195, "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 } },
+      "yAxis": {
+        "type": "category",
+        "data": ["熊市情景（1.30倍）", "現價（12月21日）", "基準情景（1.95倍）", "牛市情景（2.25倍）", "券商一致目標價"],
+        "axisLabel": { "fontSize": 10 }
+      },
+      "series": [
+        {
+          "name": "每股價值（港元）",
+          "type": "bar",
+          "barMaxWidth": 22,
+          "data": [
+            { "value": 90.7, "itemStyle": { "color": "#D93025" } },
+            { "value": 119.6, "itemStyle": { "color": "#FA903E" } },
+            { "value": 136.1, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 157.0, "itemStyle": { "color": "#1E8E3E" } },
+            { "value": 169.94, "itemStyle": { "color": "#9AA0A6" } }
+          ],
+          "label": { "show": true, "position": "right", "formatter": "HK${c}", "fontSize": 10 },
+          "markLine": {
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#FA903E", "width": 1.2 },
+            "label": { "show": false },
+            "data": [{ "xAxis": 119.6 }]
+          }
+        }
+      ]
+    }
+  }
+}
