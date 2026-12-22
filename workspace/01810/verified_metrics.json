@@ -1,0 +1,730 @@
+{
+  "meta": {
+    "stock_code": "01810.HK",
+    "company_name": "小米集團－Ｗ",
+    "market": "HKEX",
+    "accounting_standard": "IFRS",
+    "industry": "消費電子與智能電動汽車",
+    "currency": "RMB",
+    "unit_multiplier": 1000,
+    "sources": {
+      "FY2025": "companies/01810_小米集團－Ｗ/reports/01810_2025年報_20260428.pdf",
+      "2026H1": "companies/01810_小米集團－Ｗ/reports/01810_2026中期報告_20260923.pdf",
+      "2026Q3": "companies/01810_小米集團－Ｗ/reports/01810_2026Q3業績公告_20261124.pdf"
+    }
+  },
+  "verification_summary": {
+    "total_periods": 6,
+    "derived_standalone_quarters": 3,
+    "derived_ttm_periods": 2,
+    "identity_gate_passed": true,
+    "failed_checks": []
+  },
+  "periods_verified": [
+    {
+      "period_id": "2024FY",
+      "period_type": "FY",
+      "identity_checks": [
+        {
+          "check": "資產負債表平衡 (Total Assets == Liabilities + Equity)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "貨幣資金鉤稽 (Monetary Funds - Restricted Cash == CF Ending Cash)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "現金流閉環 (OCF + ICF + FCF + FX == Ending - Beginning Cash)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "存貨附註明細合計鉤稽 (BS Inventory == Sum of Note Breakdown)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "scale_yi": {
+        "total_assets": 4031.5529,
+        "operating_assets_broad": 2046.0037,
+        "investment_assets": 1968.5828,
+        "monetary_funds": 391.3786,
+        "unrestricted_cash": 336.6144,
+        "broad_receivables": 158.4435,
+        "inventory": 625.0968,
+        "total_liabilities": 2139.5017,
+        "true_ibd_incl_lease": 360.1137,
+        "true_st_ibd": 155.6614,
+        "revenue": 3659.0635,
+        "core_profit_int_only": 201.8669,
+        "core_profit_full_fin": 251.4259,
+        "operating_profit": 245.029,
+        "net_profit_parent": 236.5813,
+        "ocf": 392.955,
+        "free_cash_flow": 319.9819
+      },
+      "ratios": {
+        "debt_to_asset_pct": 53.07,
+        "true_ibd_ratio_pct": 8.93,
+        "unrestricted_cash_to_st_debt_x": 2.16,
+        "interest_coverage_ebit_x": 22.11,
+        "gross_margin_pct": 20.92,
+        "core_profit_margin_int_only_pct": 5.52,
+        "net_margin_parent_pct": 6.47,
+        "core_profit_share_of_op_pct": 102.61,
+        "other_income_share_of_op_pct": 6.8,
+        "investment_income_share_of_op_pct": 5.38,
+        "core_profit_cash_realization_x": 1.47,
+        "sales_cash_ratio_x": null,
+        "net_profit_cash_content_x": 1.66
+      },
+      "cash_flow_portrait": {
+        "code": "+--",
+        "portrait_8": "奶牛型（造血＋適度擴張＋回報股東／還債）",
+        "zhang_4": "健康型／成熟型"
+      },
+      "parent_vs_consolidated": {
+        "cons_to_parent_assets_x": 5.97,
+        "parent_cash_share_pct": 3.89,
+        "parent_inventory_share_pct": null,
+        "parent_fa_share_pct": 0.0,
+        "control_investment_pure_leverage_x": 8.83,
+        "parent_gross_margin_pct": null
+      },
+      "red_amber_flags": [
+        "AMBER: 其他應收款佔總資產達 7.22%（>1% 警戒線），須核查關聯佔款"
+      ]
+    },
+    {
+      "period_id": "2025H1",
+      "period_type": "H1",
+      "identity_checks": [
+        {
+          "check": "現金流閉環 (OCF + ICF + FCF + FX == Ending - Beginning Cash)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "scale_yi": {
+        "total_assets": null,
+        "operating_assets_broad": null,
+        "investment_assets": 0.0,
+        "monetary_funds": null,
+        "unrestricted_cash": null,
+        "broad_receivables": 0.0,
+        "inventory": null,
+        "total_liabilities": null,
+        "true_ibd_incl_lease": 0.0,
+        "true_st_ibd": 0.0,
+        "revenue": 2272.4943,
+        "core_profit_int_only": 182.126,
+        "core_profit_full_fin": 199.0538,
+        "operating_profit": 265.6213,
+        "net_profit_parent": 228.2873,
+        "ocf": 280.5474,
+        "free_cash_flow": 229.688
+      },
+      "ratios": {
+        "debt_to_asset_pct": null,
+        "true_ibd_ratio_pct": null,
+        "unrestricted_cash_to_st_debt_x": null,
+        "interest_coverage_ebit_x": 41.3,
+        "gross_margin_pct": 22.67,
+        "core_profit_margin_int_only_pct": 8.01,
+        "net_margin_parent_pct": 10.05,
+        "core_profit_share_of_op_pct": 74.94,
+        "other_income_share_of_op_pct": 1.74,
+        "investment_income_share_of_op_pct": 27.12,
+        "core_profit_cash_realization_x": 1.38,
+        "sales_cash_ratio_x": null,
+        "net_profit_cash_content_x": 1.23
+      },
+      "cash_flow_portrait": {
+        "code": "+-+",
+        "portrait_8": "蠻牛型（造血＋擴張＋外部融資加槓桿）",
+        "zhang_4": "擴張成長型"
+      },
+      "parent_vs_consolidated": {},
+      "red_amber_flags": []
+    },
+    {
+      "period_id": "2025Q3",
+      "period_type": "Q3",
+      "identity_checks": [
+        {
+          "check": "現金流閉環 (OCF + ICF + FCF + FX == Ending - Beginning Cash)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "scale_yi": {
+        "total_assets": null,
+        "operating_assets_broad": null,
+        "investment_assets": 0.0,
+        "monetary_funds": null,
+        "unrestricted_cash": null,
+        "broad_receivables": 0.0,
+        "inventory": null,
+        "total_liabilities": null,
+        "true_ibd_incl_lease": 0.0,
+        "true_st_ibd": 0.0,
+        "revenue": 3403.7016,
+        "core_profit_int_only": null,
+        "core_profit_full_fin": 264.6984,
+        "operating_profit": 416.7226,
+        "net_profit_parent": 350.996,
+        "ocf": 335.2836,
+        "free_cash_flow": null
+      },
+      "ratios": {
+        "debt_to_asset_pct": null,
+        "true_ibd_ratio_pct": null,
+        "unrestricted_cash_to_st_debt_x": null,
+        "interest_coverage_ebit_x": null,
+        "gross_margin_pct": 22.75,
+        "core_profit_margin_int_only_pct": null,
+        "net_margin_parent_pct": 10.31,
+        "core_profit_share_of_op_pct": 63.52,
+        "other_income_share_of_op_pct": 5.15,
+        "investment_income_share_of_op_pct": 33.38,
+        "core_profit_cash_realization_x": 1.17,
+        "sales_cash_ratio_x": null,
+        "net_profit_cash_content_x": 0.96
+      },
+      "cash_flow_portrait": {
+        "code": "+-+",
+        "portrait_8": "蠻牛型（造血＋擴張＋外部融資加槓桿）",
+        "zhang_4": "擴張成長型"
+      },
+      "parent_vs_consolidated": {},
+      "red_amber_flags": []
+    },
+    {
+      "period_id": "2025FY",
+      "period_type": "FY",
+      "identity_checks": [
+        {
+          "check": "資產負債表平衡 (Total Assets == Liabilities + Equity)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "貨幣資金鉤稽 (Monetary Funds - Restricted Cash == CF Ending Cash)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "現金流閉環 (OCF + ICF + FCF + FX == Ending - Beginning Cash)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "存貨附註明細合計鉤稽 (BS Inventory == Sum of Note Breakdown)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "scale_yi": {
+        "total_assets": 5080.9597,
+        "operating_assets_broad": 2330.1634,
+        "investment_assets": 2733.8299,
+        "monetary_funds": 314.9301,
+        "unrestricted_cash": 269.1438,
+        "broad_receivables": 152.3988,
+        "inventory": 809.8945,
+        "total_liabilities": 2417.727,
+        "true_ibd_incl_lease": 418.379,
+        "true_st_ibd": 152.8159,
+        "revenue": 4572.8669,
+        "core_profit_int_only": 275.4053,
+        "core_profit_full_fin": 305.5223,
+        "operating_profit": 479.0092,
+        "net_profit_parent": 416.4339,
+        "ocf": 341.4238,
+        "free_cash_flow": 213.7322
+      },
+      "ratios": {
+        "debt_to_asset_pct": 47.58,
+        "true_ibd_ratio_pct": 8.23,
+        "unrestricted_cash_to_st_debt_x": 1.76,
+        "interest_coverage_ebit_x": 40.22,
+        "gross_margin_pct": 22.26,
+        "core_profit_margin_int_only_pct": 6.02,
+        "net_margin_parent_pct": 9.11,
+        "core_profit_share_of_op_pct": 63.78,
+        "other_income_share_of_op_pct": 5.71,
+        "investment_income_share_of_op_pct": 34.15,
+        "core_profit_cash_realization_x": 1.03,
+        "sales_cash_ratio_x": null,
+        "net_profit_cash_content_x": 0.82
+      },
+      "cash_flow_portrait": {
+        "code": "+-+",
+        "portrait_8": "蠻牛型（造血＋擴張＋外部融資加槓桿）",
+        "zhang_4": "擴張成長型"
+      },
+      "parent_vs_consolidated": {
+        "cons_to_parent_assets_x": 4.79,
+        "parent_cash_share_pct": 4.92,
+        "parent_inventory_share_pct": null,
+        "parent_fa_share_pct": 0.0,
+        "control_investment_pure_leverage_x": 9.33,
+        "parent_gross_margin_pct": null
+      },
+      "red_amber_flags": [
+        "AMBER: 其他應收款佔總資產達 6.64%（>1% 警戒線），須核查關聯佔款"
+      ]
+    },
+    {
+      "period_id": "2026H1",
+      "period_type": "H1",
+      "identity_checks": [
+        {
+          "check": "資產負債表平衡 (Total Assets == Liabilities + Equity)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "貨幣資金鉤稽 (Monetary Funds - Restricted Cash == CF Ending Cash)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "現金流閉環 (OCF + ICF + FCF + FX == Ending - Beginning Cash)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "存貨附註明細合計鉤稽 (BS Inventory == Sum of Note Breakdown)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "scale_yi": {
+        "total_assets": 5160.4079,
+        "operating_assets_broad": 2561.9567,
+        "investment_assets": 2581.4849,
+        "monetary_funds": 413.9043,
+        "unrestricted_cash": 372.5237,
+        "broad_receivables": 197.7306,
+        "inventory": 848.8211,
+        "total_liabilities": 2462.2139,
+        "true_ibd_incl_lease": 443.1752,
+        "true_st_ibd": 113.0732,
+        "revenue": 2080.6323,
+        "core_profit_int_only": 45.5765,
+        "core_profit_full_fin": 63.0755,
+        "operating_profit": 161.8281,
+        "net_profit_parent": 141.8553,
+        "ocf": 20.5023,
+        "free_cash_flow": -17.233
+      },
+      "ratios": {
+        "debt_to_asset_pct": 47.71,
+        "true_ibd_ratio_pct": 8.59,
+        "unrestricted_cash_to_st_debt_x": 3.29,
+        "interest_coverage_ebit_x": 28.08,
+        "gross_margin_pct": 20.87,
+        "core_profit_margin_int_only_pct": 2.19,
+        "net_margin_parent_pct": 6.82,
+        "core_profit_share_of_op_pct": 38.98,
+        "other_income_share_of_op_pct": 20.05,
+        "investment_income_share_of_op_pct": 47.84,
+        "core_profit_cash_realization_x": 0.21,
+        "sales_cash_ratio_x": null,
+        "net_profit_cash_content_x": 0.14
+      },
+      "cash_flow_portrait": {
+        "code": "++-",
+        "portrait_8": "老母雞型（造血＋收縮／收息＋還債分紅）",
+        "zhang_4": "成熟收穫型"
+      },
+      "parent_vs_consolidated": {},
+      "red_amber_flags": [
+        "AMBER: 其他應收款佔總資產達 6.62%（>1% 警戒線），須核查關聯佔款"
+      ]
+    },
+    {
+      "period_id": "2026Q3",
+      "period_type": "Q3",
+      "identity_checks": [
+        {
+          "check": "資產負債表平衡 (Total Assets == Liabilities + Equity)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "貨幣資金鉤稽 (Monetary Funds - Restricted Cash == CF Ending Cash)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "現金流閉環 (OCF + ICF + FCF + FX == Ending - Beginning Cash)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        },
+        {
+          "check": "存貨附註明細合計鉤稽 (BS Inventory == Sum of Note Breakdown)",
+          "diff_yuan": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "scale_yi": {
+        "total_assets": 5340.1129,
+        "operating_assets_broad": 2923.5733,
+        "investment_assets": 2399.5732,
+        "monetary_funds": 426.7711,
+        "unrestricted_cash": 384.4297,
+        "broad_receivables": 190.8882,
+        "inventory": 1083.0406,
+        "total_liabilities": 2616.1681,
+        "true_ibd_incl_lease": 454.5371,
+        "true_st_ibd": 175.471,
+        "revenue": 3153.0275,
+        "core_profit_int_only": null,
+        "core_profit_full_fin": 64.713,
+        "operating_profit": 227.5476,
+        "net_profit_parent": 180.6111,
+        "ocf": -209.8427,
+        "free_cash_flow": null
+      },
+      "ratios": {
+        "debt_to_asset_pct": 48.99,
+        "true_ibd_ratio_pct": 8.51,
+        "unrestricted_cash_to_st_debt_x": 2.19,
+        "interest_coverage_ebit_x": null,
+        "gross_margin_pct": 20.63,
+        "core_profit_margin_int_only_pct": null,
+        "net_margin_parent_pct": 5.73,
+        "core_profit_share_of_op_pct": 28.44,
+        "other_income_share_of_op_pct": 16.85,
+        "investment_income_share_of_op_pct": 50.92,
+        "core_profit_cash_realization_x": -2.04,
+        "sales_cash_ratio_x": null,
+        "net_profit_cash_content_x": -1.16
+      },
+      "cash_flow_portrait": {
+        "code": "-+-",
+        "portrait_8": "混吃等死／坐吃山空型（經營失血＋賣資產還債）",
+        "zhang_4": "瀕死型"
+      },
+      "parent_vs_consolidated": {},
+      "red_amber_flags": [
+        "AMBER: 其他應收款佔總資產達 8.74%（>1% 警戒線），須核查關聯佔款"
+      ]
+    }
+  ],
+  "standalone_quarters_verified": [
+    {
+      "period_id": "2025Q3_standalone",
+      "period_type": "Q3_standalone",
+      "identity_checks": [],
+      "scale_yi": {
+        "total_assets": null,
+        "operating_assets_broad": null,
+        "investment_assets": 0.0,
+        "monetary_funds": null,
+        "unrestricted_cash": null,
+        "broad_receivables": 0.0,
+        "inventory": null,
+        "total_liabilities": null,
+        "true_ibd_incl_lease": 0.0,
+        "true_st_ibd": 0.0,
+        "revenue": 1131.2073,
+        "core_profit_int_only": null,
+        "core_profit_full_fin": 65.6446,
+        "operating_profit": 151.1013,
+        "net_profit_parent": 122.7087,
+        "ocf": 54.7362,
+        "free_cash_flow": null
+      },
+      "ratios": {
+        "debt_to_asset_pct": null,
+        "true_ibd_ratio_pct": null,
+        "unrestricted_cash_to_st_debt_x": null,
+        "interest_coverage_ebit_x": null,
+        "gross_margin_pct": 22.93,
+        "core_profit_margin_int_only_pct": null,
+        "net_margin_parent_pct": 10.85,
+        "core_profit_share_of_op_pct": 43.44,
+        "other_income_share_of_op_pct": 11.16,
+        "investment_income_share_of_op_pct": 44.37,
+        "core_profit_cash_realization_x": 0.66,
+        "sales_cash_ratio_x": null,
+        "net_profit_cash_content_x": 0.45
+      },
+      "cash_flow_portrait": {
+        "code": "+--",
+        "portrait_8": "奶牛型（造血＋適度擴張＋回報股東／還債）",
+        "zhang_4": "健康型／成熟型"
+      },
+      "parent_vs_consolidated": {},
+      "red_amber_flags": []
+    },
+    {
+      "period_id": "2025Q4_standalone",
+      "period_type": "Q4_standalone",
+      "identity_checks": [],
+      "scale_yi": {
+        "total_assets": 5080.9597,
+        "operating_assets_broad": 2330.1634,
+        "investment_assets": 2733.8299,
+        "monetary_funds": 314.9301,
+        "unrestricted_cash": 269.1438,
+        "broad_receivables": 152.3988,
+        "inventory": 809.8945,
+        "total_liabilities": 2417.727,
+        "true_ibd_incl_lease": 418.379,
+        "true_st_ibd": 152.8159,
+        "revenue": 1169.1653,
+        "core_profit_int_only": null,
+        "core_profit_full_fin": 40.8239,
+        "operating_profit": 62.2867,
+        "net_profit_parent": 65.4379,
+        "ocf": 6.1402,
+        "free_cash_flow": null
+      },
+      "ratios": {
+        "debt_to_asset_pct": 47.58,
+        "true_ibd_ratio_pct": 8.23,
+        "unrestricted_cash_to_st_debt_x": 1.76,
+        "interest_coverage_ebit_x": null,
+        "gross_margin_pct": 20.84,
+        "core_profit_margin_int_only_pct": null,
+        "net_margin_parent_pct": 5.6,
+        "core_profit_share_of_op_pct": 65.54,
+        "other_income_share_of_op_pct": 9.46,
+        "investment_income_share_of_op_pct": 39.32,
+        "core_profit_cash_realization_x": 0.13,
+        "sales_cash_ratio_x": null,
+        "net_profit_cash_content_x": 0.09
+      },
+      "cash_flow_portrait": {
+        "code": "+-+",
+        "portrait_8": "蠻牛型（造血＋擴張＋外部融資加槓桿）",
+        "zhang_4": "擴張成長型"
+      },
+      "parent_vs_consolidated": {},
+      "red_amber_flags": [
+        "AMBER: 其他應收款佔總資產達 6.64%（>1% 警戒線），須核查關聯佔款"
+      ]
+    },
+    {
+      "period_id": "2026Q3_standalone",
+      "period_type": "Q3_standalone",
+      "identity_checks": [],
+      "scale_yi": {
+        "total_assets": 5340.1129,
+        "operating_assets_broad": 2923.5733,
+        "investment_assets": 2399.5732,
+        "monetary_funds": 426.7711,
+        "unrestricted_cash": 384.4297,
+        "broad_receivables": 190.8882,
+        "inventory": 1083.0406,
+        "total_liabilities": 2616.1681,
+        "true_ibd_incl_lease": 454.5371,
+        "true_st_ibd": 175.471,
+        "revenue": 1072.3953,
+        "core_profit_int_only": null,
+        "core_profit_full_fin": 1.6375,
+        "operating_profit": 65.7195,
+        "net_profit_parent": 38.7558,
+        "ocf": -230.3451,
+        "free_cash_flow": null
+      },
+      "ratios": {
+        "debt_to_asset_pct": 48.99,
+        "true_ibd_ratio_pct": 8.51,
+        "unrestricted_cash_to_st_debt_x": 2.19,
+        "interest_coverage_ebit_x": null,
+        "gross_margin_pct": 20.16,
+        "core_profit_margin_int_only_pct": null,
+        "net_margin_parent_pct": 3.61,
+        "core_profit_share_of_op_pct": 2.49,
+        "other_income_share_of_op_pct": 8.97,
+        "investment_income_share_of_op_pct": 58.52,
+        "core_profit_cash_realization_x": -30.58,
+        "sales_cash_ratio_x": null,
+        "net_profit_cash_content_x": -5.94
+      },
+      "cash_flow_portrait": {
+        "code": "-++",
+        "portrait_8": "騙吃騙喝型（經營失血＋賣資產／收息＋外部融資）",
+        "zhang_4": "失血輸血型"
+      },
+      "parent_vs_consolidated": {},
+      "red_amber_flags": [
+        "AMBER: 其他應收款佔總資產達 8.74%（>1% 警戒線），須核查關聯佔款"
+      ]
+    }
+  ],
+  "ttm_verified": [
+    {
+      "period_id": "2026H1_TTM",
+      "period_type": "TTM",
+      "identity_checks": [],
+      "scale_yi": {
+        "total_assets": 5160.4079,
+        "operating_assets_broad": 2561.9567,
+        "investment_assets": 2581.4849,
+        "monetary_funds": 413.9043,
+        "unrestricted_cash": 372.5237,
+        "broad_receivables": 197.7306,
+        "inventory": 848.8211,
+        "total_liabilities": 2462.2139,
+        "true_ibd_incl_lease": 443.1752,
+        "true_st_ibd": 113.0732,
+        "revenue": 4381.0049,
+        "core_profit_int_only": 138.8558,
+        "core_profit_full_fin": 169.5439,
+        "operating_profit": 375.2161,
+        "net_profit_parent": 330.0019,
+        "ocf": 81.3787,
+        "free_cash_flow": -33.1888
+      },
+      "ratios": {
+        "debt_to_asset_pct": 47.71,
+        "true_ibd_ratio_pct": 8.59,
+        "unrestricted_cash_to_st_debt_x": 3.29,
+        "interest_coverage_ebit_x": 33.26,
+        "gross_margin_pct": 21.39,
+        "core_profit_margin_int_only_pct": 3.17,
+        "net_margin_parent_pct": 7.53,
+        "core_profit_share_of_op_pct": 45.19,
+        "other_income_share_of_op_pct": 14.71,
+        "investment_income_share_of_op_pct": 45.03,
+        "core_profit_cash_realization_x": 0.36,
+        "sales_cash_ratio_x": null,
+        "net_profit_cash_content_x": 0.25
+      },
+      "cash_flow_portrait": {
+        "code": "++-",
+        "portrait_8": "老母雞型（造血＋收縮／收息＋還債分紅）",
+        "zhang_4": "成熟收穫型"
+      },
+      "parent_vs_consolidated": {},
+      "red_amber_flags": [
+        "AMBER: 其他應收款佔總資產達 6.62%（>1% 警戒線），須核查關聯佔款"
+      ]
+    },
+    {
+      "period_id": "2026Q3_TTM",
+      "period_type": "TTM",
+      "identity_checks": [],
+      "scale_yi": {
+        "total_assets": 5340.1129,
+        "operating_assets_broad": 2923.5733,
+        "investment_assets": 2399.5732,
+        "monetary_funds": 426.7711,
+        "unrestricted_cash": 384.4297,
+        "broad_receivables": 190.8882,
+        "inventory": 1083.0406,
+        "total_liabilities": 2616.1681,
+        "true_ibd_incl_lease": 454.5371,
+        "true_st_ibd": 175.471,
+        "revenue": 4322.1928,
+        "core_profit_int_only": null,
+        "core_profit_full_fin": 105.5369,
+        "operating_profit": 289.8343,
+        "net_profit_parent": 246.0489,
+        "ocf": -203.7026,
+        "free_cash_flow": null
+      },
+      "ratios": {
+        "debt_to_asset_pct": 48.99,
+        "true_ibd_ratio_pct": 8.51,
+        "unrestricted_cash_to_st_debt_x": 2.19,
+        "interest_coverage_ebit_x": null,
+        "gross_margin_pct": 20.68,
+        "core_profit_margin_int_only_pct": null,
+        "net_margin_parent_pct": 5.69,
+        "core_profit_share_of_op_pct": 36.41,
+        "other_income_share_of_op_pct": 15.26,
+        "investment_income_share_of_op_pct": 48.43,
+        "core_profit_cash_realization_x": -1.36,
+        "sales_cash_ratio_x": null,
+        "net_profit_cash_content_x": -0.83
+      },
+      "cash_flow_portrait": {
+        "code": "-+-",
+        "portrait_8": "混吃等死／坐吃山空型（經營失血＋賣資產還債）",
+        "zhang_4": "瀕死型"
+      },
+      "parent_vs_consolidated": {},
+      "red_amber_flags": [
+        "AMBER: 其他應收款佔總資產達 8.74%（>1% 警戒線），須核查關聯佔款"
+      ]
+    }
+  ],
+  "cross_period_deltas": {
+    "yoy_flow_pct": {
+      "2025FY_vs_2024FY": {
+        "revenue": 24.97,
+        "core_profit_int_only": 36.43,
+        "operating_profit": 95.49,
+        "net_profit_parent": 76.02,
+        "ocf": -13.11
+      },
+      "2026H1_vs_2025H1": {
+        "revenue": -8.44,
+        "core_profit_int_only": -74.98,
+        "operating_profit": -39.08,
+        "net_profit_parent": -37.86,
+        "ocf": -92.69
+      },
+      "2026Q3_vs_2025Q3": {
+        "revenue": -7.36,
+        "core_profit_int_only": null,
+        "operating_profit": -45.4,
+        "net_profit_parent": -48.54,
+        "ocf": -162.59
+      },
+      "2026Q3_standalone_vs_2025Q3_standalone": {
+        "revenue": -5.2,
+        "core_profit_int_only": null,
+        "operating_profit": -56.51,
+        "net_profit_parent": -68.42,
+        "ocf": -520.83
+      }
+    },
+    "sequential_bs_pct": {
+      "2025H1_vs_2024FY_BS": {
+        "total_assets": null,
+        "monetary_funds": null,
+        "broad_receivables": -100.0,
+        "inventory": null,
+        "true_ibd_incl_lease": -100.0
+      },
+      "2025Q3_vs_2025H1_BS": {
+        "total_assets": null,
+        "monetary_funds": null,
+        "broad_receivables": null,
+        "inventory": null,
+        "true_ibd_incl_lease": null
+      },
+      "2025FY_vs_2025Q3_BS": {
+        "total_assets": null,
+        "monetary_funds": null,
+        "broad_receivables": null,
+        "inventory": null,
+        "true_ibd_incl_lease": null
+      },
+      "2026H1_vs_2025FY_BS": {
+        "total_assets": 1.56,
+        "monetary_funds": 31.43,
+        "broad_receivables": 29.75,
+        "inventory": 4.81,
+        "true_ibd_incl_lease": 5.93
+      },
+      "2026Q3_vs_2026H1_BS": {
+        "total_assets": 3.48,
+        "monetary_funds": 3.11,
+        "broad_receivables": -3.46,
+        "inventory": 27.59,
+        "true_ibd_incl_lease": 2.56
+      }
+    }
+  }
+}

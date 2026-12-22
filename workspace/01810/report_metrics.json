@@ -1,0 +1,3493 @@
+{
+  "meta": {
+    "stock_code": "01810.HK",
+    "company_name": "小米集團－Ｗ",
+    "market": "HKEX",
+    "accounting_standard": "IFRS",
+    "industry": "消費電子與智能電動汽車",
+    "currency": "RMB",
+    "unit_multiplier": 1000,
+    "sources": {
+      "FY2025": "companies/01810_小米集團－Ｗ/reports/01810_2025年報_20260428.pdf",
+      "2026H1": "companies/01810_小米集團－Ｗ/reports/01810_2026中期報告_20260923.pdf",
+      "2026Q3": "companies/01810_小米集團－Ｗ/reports/01810_2026Q3業績公告_20261124.pdf"
+    }
+  },
+  "verification_summary": {
+    "total_periods": 6,
+    "derived_standalone_quarters": 3,
+    "derived_ttm_periods": 2,
+    "identity_gate_passed": true,
+    "failed_checks": []
+  },
+  "five_year": {
+    "2021": {
+      "revenue_k": 328309145,
+      "gp_k": 58260941,
+      "op_k": 26028664,
+      "npp_k": 19339321,
+      "non_ifrs_np_k": 22039474,
+      "ta_k": 292891870,
+      "eq_parent_k": 137212906,
+      "gm_pct": 17.75,
+      "op_margin_pct": 7.93,
+      "net_margin_parent_pct": 5.89,
+      "non_ifrs_margin_pct": 6.71
+    },
+    "2022": {
+      "revenue_k": 280044016,
+      "gp_k": 47577190,
+      "op_k": 2816498,
+      "npp_k": 2474030,
+      "non_ifrs_np_k": 8518007,
+      "ta_k": 273507211,
+      "eq_parent_k": 143658458,
+      "gm_pct": 16.99,
+      "op_margin_pct": 1.01,
+      "net_margin_parent_pct": 0.88,
+      "non_ifrs_margin_pct": 3.04
+    },
+    "2023": {
+      "revenue_k": 270970141,
+      "gp_k": 57476239,
+      "op_k": 20008670,
+      "npp_k": 17475173,
+      "non_ifrs_np_k": 19272754,
+      "ta_k": 324247439,
+      "eq_parent_k": 163995489,
+      "gm_pct": 21.21,
+      "op_margin_pct": 7.38,
+      "net_margin_parent_pct": 6.45,
+      "non_ifrs_margin_pct": 7.11
+    },
+    "2024": {
+      "revenue_k": 365906350,
+      "gp_k": 76560194,
+      "op_k": 24502896,
+      "npp_k": 23658126,
+      "non_ifrs_np_k": 27234531,
+      "ta_k": 403155289,
+      "eq_parent_k": 188737777,
+      "gm_pct": 20.92,
+      "op_margin_pct": 6.7,
+      "net_margin_parent_pct": 6.47,
+      "non_ifrs_margin_pct": 7.44
+    },
+    "2025": {
+      "revenue_k": 457286687,
+      "gp_k": 101805847,
+      "op_k": 47900920,
+      "npp_k": 41643389,
+      "non_ifrs_np_k": 39166303,
+      "ta_k": 508095967,
+      "eq_parent_k": 266218661,
+      "gm_pct": 22.26,
+      "op_margin_pct": 10.48,
+      "net_margin_parent_pct": 9.11,
+      "non_ifrs_margin_pct": 8.56
+    }
+  },
+  "segments": {
+    "2024FY": {
+      "smartphone": {
+        "rev_k": 191759315,
+        "cost_k": 167505466,
+        "gp_k": 24253849,
+        "gm_pct": 12.65,
+        "rev_share_pct": 52.41
+      },
+      "iot": {
+        "rev_k": 104103874,
+        "cost_k": 83011803,
+        "gp_k": 21092071,
+        "gm_pct": 20.26,
+        "rev_share_pct": 28.45
+      },
+      "internet": {
+        "rev_k": 34115373,
+        "cost_k": 7968553,
+        "gp_k": 26146820,
+        "gm_pct": 76.64,
+        "rev_share_pct": 9.32
+      },
+      "other_aiot": {
+        "rev_k": 3174148,
+        "cost_k": 4157041,
+        "gp_k": -982893,
+        "gm_pct": -30.97,
+        "rev_share_pct": 0.87
+      },
+      "phone_aiot": {
+        "rev_k": 333152710,
+        "cost_k": 262642863,
+        "gp_k": 70509847,
+        "gm_pct": 21.16,
+        "rev_share_pct": 91.05
+      },
+      "ev_ai": {
+        "rev_k": 32753640,
+        "cost_k": 26703293,
+        "gp_k": 6050347,
+        "gm_pct": 18.47,
+        "rev_share_pct": 8.95
+      },
+      "total": {
+        "rev_k": 365906350,
+        "cost_k": 289346156,
+        "gp_k": 76560194,
+        "gm_pct": 20.92,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 212562449,
+        "row_k": 153343901,
+        "mainland_share_pct": 58.09,
+        "row_share_pct": 41.91
+      }
+    },
+    "2025H1": {
+      "smartphone": {
+        "rev_k": 96131961,
+        "cost_k": 84629056,
+        "gp_k": 11502905,
+        "gm_pct": 11.97,
+        "rev_share_pct": 42.3
+      },
+      "iot": {
+        "rev_k": 71051387,
+        "cost_k": 54174977,
+        "gp_k": 16876410,
+        "gm_pct": 23.75,
+        "rev_share_pct": 31.27
+      },
+      "internet": {
+        "rev_k": 18173844,
+        "cost_k": 4336235,
+        "gp_k": 13837609,
+        "gm_pct": 76.14,
+        "rev_share_pct": 8.0
+      },
+      "other_aiot": {
+        "rev_k": 2048907,
+        "cost_k": 2685135,
+        "gp_k": -636228,
+        "gm_pct": -31.05,
+        "rev_share_pct": 0.9
+      },
+      "phone_aiot": {
+        "rev_k": 187406099,
+        "cost_k": 145825403,
+        "gp_k": 41580696,
+        "gm_pct": 22.19,
+        "rev_share_pct": 82.47
+      },
+      "ev_ai": {
+        "rev_k": 39843329,
+        "cost_k": 29917157,
+        "gp_k": 9926172,
+        "gm_pct": 24.91,
+        "rev_share_pct": 17.53
+      },
+      "total": {
+        "rev_k": 227249428,
+        "cost_k": 175742560,
+        "gp_k": 51506868,
+        "gm_pct": 22.67,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 152333838,
+        "row_k": 74915590,
+        "mainland_share_pct": 67.03,
+        "row_share_pct": 32.97
+      }
+    },
+    "2025Q2_standalone": {
+      "smartphone": {
+        "rev_k": 45520009,
+        "cost_k": 40299755,
+        "gp_k": 5220254,
+        "gm_pct": 11.47,
+        "rev_share_pct": 39.26
+      },
+      "iot": {
+        "rev_k": 38712153,
+        "cost_k": 29990611,
+        "gp_k": 8721542,
+        "gm_pct": 22.53,
+        "rev_share_pct": 33.39
+      },
+      "internet": {
+        "rev_k": 9097747,
+        "cost_k": 2241978,
+        "gp_k": 6855769,
+        "gm_pct": 75.36,
+        "rev_share_pct": 7.85
+      },
+      "other_aiot": {
+        "rev_k": 1362918,
+        "cost_k": 1680364,
+        "gp_k": -317446,
+        "gm_pct": -23.29,
+        "rev_share_pct": 1.18
+      },
+      "phone_aiot": {
+        "rev_k": 94692827,
+        "cost_k": 74212708,
+        "gp_k": 20480119,
+        "gm_pct": 21.63,
+        "rev_share_pct": 81.66
+      },
+      "ev_ai": {
+        "rev_k": 21263264,
+        "cost_k": 15642425,
+        "gp_k": 5620839,
+        "gm_pct": 26.43,
+        "rev_share_pct": 18.34
+      },
+      "total": {
+        "rev_k": 115956091,
+        "cost_k": 89855133,
+        "gp_k": 26100958,
+        "gm_pct": 22.51,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 79265167,
+        "row_k": 36690924,
+        "mainland_share_pct": 68.36,
+        "row_share_pct": 31.64
+      }
+    },
+    "2025Q3_standalone": {
+      "smartphone": {
+        "rev_k": 45969027,
+        "cost_k": 40873540,
+        "gp_k": 5095487,
+        "gm_pct": 11.08,
+        "rev_share_pct": 40.64
+      },
+      "iot": {
+        "rev_k": 27552155,
+        "cost_k": 20957026,
+        "gp_k": 6595129,
+        "gm_pct": 23.94,
+        "rev_share_pct": 24.36
+      },
+      "internet": {
+        "rev_k": 9380464,
+        "cost_k": 2169832,
+        "gp_k": 7210632,
+        "gm_pct": 76.87,
+        "rev_share_pct": 8.29
+      },
+      "other_aiot": {
+        "rev_k": 1209000,
+        "cost_k": 1558088,
+        "gp_k": -349088,
+        "gm_pct": -28.87,
+        "rev_share_pct": 1.07
+      },
+      "phone_aiot": {
+        "rev_k": 84110646,
+        "cost_k": 65558486,
+        "gp_k": 18552160,
+        "gm_pct": 22.06,
+        "rev_share_pct": 74.35
+      },
+      "ev_ai": {
+        "rev_k": 29010088,
+        "cost_k": 21626082,
+        "gp_k": 7384006,
+        "gm_pct": 25.45,
+        "rev_share_pct": 25.65
+      },
+      "total": {
+        "rev_k": 113120734,
+        "cost_k": 87184568,
+        "gp_k": 25936166,
+        "gm_pct": 22.93,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 73058359,
+        "row_k": 40062375,
+        "mainland_share_pct": 64.58,
+        "row_share_pct": 35.42
+      }
+    },
+    "2025_9M": {
+      "smartphone": {
+        "rev_k": 142100988,
+        "cost_k": 125502596,
+        "gp_k": 16598392,
+        "gm_pct": 11.68,
+        "rev_share_pct": 41.75
+      },
+      "iot": {
+        "rev_k": 98603542,
+        "cost_k": 75132003,
+        "gp_k": 23471539,
+        "gm_pct": 23.8,
+        "rev_share_pct": 28.97
+      },
+      "internet": {
+        "rev_k": 27554308,
+        "cost_k": 6506067,
+        "gp_k": 21048241,
+        "gm_pct": 76.39,
+        "rev_share_pct": 8.1
+      },
+      "other_aiot": {
+        "rev_k": 3257907,
+        "cost_k": 4243223,
+        "gp_k": -985316,
+        "gm_pct": -30.24,
+        "rev_share_pct": 0.96
+      },
+      "phone_aiot": {
+        "rev_k": 271516745,
+        "cost_k": 211383889,
+        "gp_k": 60132856,
+        "gm_pct": 22.15,
+        "rev_share_pct": 79.77
+      },
+      "ev_ai": {
+        "rev_k": 68853417,
+        "cost_k": 51543239,
+        "gp_k": 17310178,
+        "gm_pct": 25.14,
+        "rev_share_pct": 20.23
+      },
+      "total": {
+        "rev_k": 340370162,
+        "cost_k": 262927128,
+        "gp_k": 77443034,
+        "gm_pct": 22.75,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 225392197,
+        "row_k": 114977965,
+        "mainland_share_pct": 66.22,
+        "row_share_pct": 33.78
+      }
+    },
+    "2025FY": {
+      "smartphone": {
+        "rev_k": 186439777,
+        "cost_k": 166173621,
+        "gp_k": 20266156,
+        "gm_pct": 10.87,
+        "rev_share_pct": 40.77
+      },
+      "iot": {
+        "rev_k": 123200191,
+        "cost_k": 94776809,
+        "gp_k": 28423382,
+        "gm_pct": 23.07,
+        "rev_share_pct": 26.94
+      },
+      "internet": {
+        "rev_k": 37440346,
+        "cost_k": 8800069,
+        "gp_k": 28640277,
+        "gm_pct": 76.5,
+        "rev_share_pct": 8.19
+      },
+      "other_aiot": {
+        "rev_k": 4136860,
+        "cost_k": 5424289,
+        "gp_k": -1287429,
+        "gm_pct": -31.12,
+        "rev_share_pct": 0.9
+      },
+      "phone_aiot": {
+        "rev_k": 351217174,
+        "cost_k": 275174788,
+        "gp_k": 76042386,
+        "gm_pct": 21.65,
+        "rev_share_pct": 76.8
+      },
+      "ev_ai": {
+        "rev_k": 106069513,
+        "cost_k": 80306052,
+        "gp_k": 25763461,
+        "gm_pct": 24.29,
+        "rev_share_pct": 23.2
+      },
+      "total": {
+        "rev_k": 457286687,
+        "cost_k": 355480840,
+        "gp_k": 101805847,
+        "gm_pct": 22.26,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 306223141,
+        "row_k": 151063546,
+        "mainland_share_pct": 66.97,
+        "row_share_pct": 33.03
+      }
+    },
+    "2026H1": {
+      "smartphone": {
+        "rev_k": 86392014,
+        "cost_k": 78316143,
+        "gp_k": 8075871,
+        "gm_pct": 9.35,
+        "rev_share_pct": 41.52
+      },
+      "iot": {
+        "rev_k": 55959160,
+        "cost_k": 43471306,
+        "gp_k": 12487854,
+        "gm_pct": 22.32,
+        "rev_share_pct": 26.9
+      },
+      "internet": {
+        "rev_k": 18512009,
+        "cost_k": 4363694,
+        "gp_k": 14148315,
+        "gm_pct": 76.43,
+        "rev_share_pct": 8.9
+      },
+      "other_aiot": {
+        "rev_k": 2439791,
+        "cost_k": 2518646,
+        "gp_k": -78855,
+        "gm_pct": -3.23,
+        "rev_share_pct": 1.17
+      },
+      "phone_aiot": {
+        "rev_k": 163302974,
+        "cost_k": 128669789,
+        "gp_k": 34633185,
+        "gm_pct": 21.21,
+        "rev_share_pct": 78.49
+      },
+      "ev_ai": {
+        "rev_k": 44760253,
+        "cost_k": 35974400,
+        "gp_k": 8785853,
+        "gm_pct": 19.63,
+        "rev_share_pct": 21.51
+      },
+      "total": {
+        "rev_k": 208063227,
+        "cost_k": 164644189,
+        "gp_k": 43419038,
+        "gm_pct": 20.87,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 129238750,
+        "row_k": 78824477,
+        "mainland_share_pct": 62.12,
+        "row_share_pct": 37.88
+      }
+    },
+    "2026Q2_standalone": {
+      "smartphone": {
+        "rev_k": 42118683,
+        "cost_k": 38519459,
+        "gp_k": 3599224,
+        "gm_pct": 8.55,
+        "rev_share_pct": 38.67
+      },
+      "iot": {
+        "rev_k": 31278003,
+        "cost_k": 25005885,
+        "gp_k": 6272118,
+        "gm_pct": 20.05,
+        "rev_share_pct": 28.72
+      },
+      "internet": {
+        "rev_k": 9043663,
+        "cost_k": 2101452,
+        "gp_k": 6942211,
+        "gm_pct": 76.76,
+        "rev_share_pct": 8.3
+      },
+      "other_aiot": {
+        "rev_k": 1585424,
+        "cost_k": 1582037,
+        "gp_k": 3387,
+        "gm_pct": 0.21,
+        "rev_share_pct": 1.46
+      },
+      "phone_aiot": {
+        "rev_k": 84025773,
+        "cost_k": 67208833,
+        "gp_k": 16816940,
+        "gm_pct": 20.01,
+        "rev_share_pct": 77.14
+      },
+      "ev_ai": {
+        "rev_k": 24895836,
+        "cost_k": 20103858,
+        "gp_k": 4791978,
+        "gm_pct": 19.25,
+        "rev_share_pct": 22.86
+      },
+      "total": {
+        "rev_k": 108921609,
+        "cost_k": 87312691,
+        "gp_k": 21608918,
+        "gm_pct": 19.84,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 69667799,
+        "row_k": 39253810,
+        "mainland_share_pct": 63.96,
+        "row_share_pct": 36.04
+      }
+    },
+    "2026Q3_standalone": {
+      "smartphone": {
+        "rev_k": 45578632,
+        "cost_k": 41396735,
+        "gp_k": 4181897,
+        "gm_pct": 9.18,
+        "rev_share_pct": 42.5
+      },
+      "iot": {
+        "rev_k": 27153274,
+        "cost_k": 21263171,
+        "gp_k": 5890103,
+        "gm_pct": 21.69,
+        "rev_share_pct": 25.32
+      },
+      "internet": {
+        "rev_k": 9450235,
+        "cost_k": 2477836,
+        "gp_k": 6972399,
+        "gm_pct": 73.78,
+        "rev_share_pct": 8.81
+      },
+      "other_aiot": {
+        "rev_k": 1173819,
+        "cost_k": 1188765,
+        "gp_k": -14946,
+        "gm_pct": -1.27,
+        "rev_share_pct": 1.09
+      },
+      "phone_aiot": {
+        "rev_k": 83355960,
+        "cost_k": 66326507,
+        "gp_k": 17029453,
+        "gm_pct": 20.43,
+        "rev_share_pct": 77.73
+      },
+      "ev_ai": {
+        "rev_k": 23883565,
+        "cost_k": 19298511,
+        "gp_k": 4585054,
+        "gm_pct": 19.2,
+        "rev_share_pct": 22.27
+      },
+      "total": {
+        "rev_k": 107239525,
+        "cost_k": 85625018,
+        "gp_k": 21614507,
+        "gm_pct": 20.16,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 66316853,
+        "row_k": 40922672,
+        "mainland_share_pct": 61.84,
+        "row_share_pct": 38.16
+      }
+    },
+    "2026_9M": {
+      "smartphone": {
+        "rev_k": 131970646,
+        "cost_k": 119712878,
+        "gp_k": 12257768,
+        "gm_pct": 9.29,
+        "rev_share_pct": 41.86
+      },
+      "iot": {
+        "rev_k": 83112434,
+        "cost_k": 64734477,
+        "gp_k": 18377957,
+        "gm_pct": 22.11,
+        "rev_share_pct": 26.36
+      },
+      "internet": {
+        "rev_k": 27962244,
+        "cost_k": 6841530,
+        "gp_k": 21120714,
+        "gm_pct": 75.53,
+        "rev_share_pct": 8.87
+      },
+      "other_aiot": {
+        "rev_k": 3613610,
+        "cost_k": 3707411,
+        "gp_k": -93801,
+        "gm_pct": -2.6,
+        "rev_share_pct": 1.15
+      },
+      "phone_aiot": {
+        "rev_k": 246658934,
+        "cost_k": 194996296,
+        "gp_k": 51662638,
+        "gm_pct": 20.94,
+        "rev_share_pct": 78.23
+      },
+      "ev_ai": {
+        "rev_k": 68643818,
+        "cost_k": 55272911,
+        "gp_k": 13370907,
+        "gm_pct": 19.48,
+        "rev_share_pct": 21.77
+      },
+      "total": {
+        "rev_k": 315302752,
+        "cost_k": 250269207,
+        "gp_k": 65033545,
+        "gm_pct": 20.63,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 195555603,
+        "row_k": 119747149,
+        "mainland_share_pct": 62.02,
+        "row_share_pct": 37.98
+      }
+    },
+    "2025Q1_standalone": {
+      "smartphone": {
+        "rev_k": 50611952,
+        "cost_k": 44329301,
+        "gp_k": 6282651,
+        "gm_pct": 12.41,
+        "rev_share_pct": 45.48
+      },
+      "iot": {
+        "rev_k": 32339234,
+        "cost_k": 24184366,
+        "gp_k": 8154868,
+        "gm_pct": 25.22,
+        "rev_share_pct": 29.06
+      },
+      "internet": {
+        "rev_k": 9076097,
+        "cost_k": 2094257,
+        "gp_k": 6981840,
+        "gm_pct": 76.93,
+        "rev_share_pct": 8.16
+      },
+      "other_aiot": {
+        "rev_k": 685989,
+        "cost_k": 1004771,
+        "gp_k": -318782,
+        "gm_pct": -46.47,
+        "rev_share_pct": 0.62
+      },
+      "phone_aiot": {
+        "rev_k": 92713272,
+        "cost_k": 71612695,
+        "gp_k": 21100577,
+        "gm_pct": 22.76,
+        "rev_share_pct": 83.31
+      },
+      "ev_ai": {
+        "rev_k": 18580065,
+        "cost_k": 14274732,
+        "gp_k": 4305333,
+        "gm_pct": 23.17,
+        "rev_share_pct": 16.69
+      },
+      "total": {
+        "rev_k": 111293337,
+        "cost_k": 85887427,
+        "gp_k": 25405910,
+        "gm_pct": 22.83,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 73068671,
+        "row_k": 38224666,
+        "mainland_share_pct": 65.65,
+        "row_share_pct": 34.35
+      }
+    },
+    "2025Q4_standalone": {
+      "smartphone": {
+        "rev_k": 44338789,
+        "cost_k": 40671025,
+        "gp_k": 3667764,
+        "gm_pct": 8.27,
+        "rev_share_pct": 37.92
+      },
+      "iot": {
+        "rev_k": 24596649,
+        "cost_k": 19644806,
+        "gp_k": 4951843,
+        "gm_pct": 20.13,
+        "rev_share_pct": 21.04
+      },
+      "internet": {
+        "rev_k": 9886038,
+        "cost_k": 2294002,
+        "gp_k": 7592036,
+        "gm_pct": 76.8,
+        "rev_share_pct": 8.46
+      },
+      "other_aiot": {
+        "rev_k": 878953,
+        "cost_k": 1181066,
+        "gp_k": -302113,
+        "gm_pct": -34.37,
+        "rev_share_pct": 0.75
+      },
+      "phone_aiot": {
+        "rev_k": 79700429,
+        "cost_k": 63790899,
+        "gp_k": 15909530,
+        "gm_pct": 19.96,
+        "rev_share_pct": 68.17
+      },
+      "ev_ai": {
+        "rev_k": 37216096,
+        "cost_k": 28762813,
+        "gp_k": 8453283,
+        "gm_pct": 22.71,
+        "rev_share_pct": 31.83
+      },
+      "total": {
+        "rev_k": 116916525,
+        "cost_k": 92553712,
+        "gp_k": 24362813,
+        "gm_pct": 20.84,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 80830944,
+        "row_k": 36085581,
+        "mainland_share_pct": 69.14,
+        "row_share_pct": 30.86
+      }
+    },
+    "2026Q1_standalone": {
+      "smartphone": {
+        "rev_k": 44273331,
+        "cost_k": 39796684,
+        "gp_k": 4476647,
+        "gm_pct": 10.11,
+        "rev_share_pct": 44.66
+      },
+      "iot": {
+        "rev_k": 24681157,
+        "cost_k": 18465421,
+        "gp_k": 6215736,
+        "gm_pct": 25.18,
+        "rev_share_pct": 24.89
+      },
+      "internet": {
+        "rev_k": 9468346,
+        "cost_k": 2262242,
+        "gp_k": 7206104,
+        "gm_pct": 76.11,
+        "rev_share_pct": 9.55
+      },
+      "other_aiot": {
+        "rev_k": 854367,
+        "cost_k": 936609,
+        "gp_k": -82242,
+        "gm_pct": -9.63,
+        "rev_share_pct": 0.86
+      },
+      "phone_aiot": {
+        "rev_k": 79277201,
+        "cost_k": 61460956,
+        "gp_k": 17816245,
+        "gm_pct": 22.47,
+        "rev_share_pct": 79.96
+      },
+      "ev_ai": {
+        "rev_k": 19864417,
+        "cost_k": 15870542,
+        "gp_k": 3993875,
+        "gm_pct": 20.11,
+        "rev_share_pct": 20.04
+      },
+      "total": {
+        "rev_k": 99141618,
+        "cost_k": 77331498,
+        "gp_k": 21810120,
+        "gm_pct": 22.0,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 59570951,
+        "row_k": 39570667,
+        "mainland_share_pct": 60.09,
+        "row_share_pct": 39.91
+      }
+    },
+    "2026Q3_TTM": {
+      "smartphone": {
+        "rev_k": 176309435,
+        "cost_k": 160383903,
+        "gp_k": 15925532,
+        "gm_pct": 9.03,
+        "rev_share_pct": 40.79
+      },
+      "iot": {
+        "rev_k": 107709083,
+        "cost_k": 84379283,
+        "gp_k": 23329800,
+        "gm_pct": 21.66,
+        "rev_share_pct": 24.92
+      },
+      "internet": {
+        "rev_k": 37848282,
+        "cost_k": 9135532,
+        "gp_k": 28712750,
+        "gm_pct": 75.86,
+        "rev_share_pct": 8.76
+      },
+      "other_aiot": {
+        "rev_k": 4492563,
+        "cost_k": 4888477,
+        "gp_k": -395914,
+        "gm_pct": -8.81,
+        "rev_share_pct": 1.04
+      },
+      "phone_aiot": {
+        "rev_k": 326359363,
+        "cost_k": 258787195,
+        "gp_k": 67572168,
+        "gm_pct": 20.7,
+        "rev_share_pct": 75.51
+      },
+      "ev_ai": {
+        "rev_k": 105859914,
+        "cost_k": 84035724,
+        "gp_k": 21824190,
+        "gm_pct": 20.62,
+        "rev_share_pct": 24.49
+      },
+      "total": {
+        "rev_k": 432219277,
+        "cost_k": 342822919,
+        "gp_k": 89396358,
+        "gm_pct": 20.68,
+        "rev_share_pct": 100.0
+      },
+      "region": {
+        "mainland_k": 276386547,
+        "row_k": 155832730,
+        "mainland_share_pct": 63.95,
+        "row_share_pct": 36.05
+      }
+    }
+  },
+  "segment_deltas": {
+    "2025FY_vs_2024FY_yoy": {
+      "smartphone": {
+        "rev_chg_pct": -2.77,
+        "gm_chg_pp": -1.78
+      },
+      "iot": {
+        "rev_chg_pct": 18.34,
+        "gm_chg_pp": 2.81
+      },
+      "internet": {
+        "rev_chg_pct": 9.75,
+        "gm_chg_pp": -0.14
+      },
+      "phone_aiot": {
+        "rev_chg_pct": 5.42,
+        "gm_chg_pp": 0.49
+      },
+      "ev_ai": {
+        "rev_chg_pct": 223.84,
+        "gm_chg_pp": 5.82
+      },
+      "total": {
+        "rev_chg_pct": 24.97,
+        "gm_chg_pp": 1.34
+      }
+    },
+    "2026H1_vs_2025H1_yoy": {
+      "smartphone": {
+        "rev_chg_pct": -10.13,
+        "gm_chg_pp": -2.62
+      },
+      "iot": {
+        "rev_chg_pct": -21.24,
+        "gm_chg_pp": -1.43
+      },
+      "internet": {
+        "rev_chg_pct": 1.86,
+        "gm_chg_pp": 0.29
+      },
+      "phone_aiot": {
+        "rev_chg_pct": -12.86,
+        "gm_chg_pp": -0.98
+      },
+      "ev_ai": {
+        "rev_chg_pct": 12.34,
+        "gm_chg_pp": -5.28
+      },
+      "total": {
+        "rev_chg_pct": -8.44,
+        "gm_chg_pp": -1.8
+      }
+    },
+    "2026Q2_vs_2025Q2_yoy": {
+      "smartphone": {
+        "rev_chg_pct": -7.47,
+        "gm_chg_pp": -2.92
+      },
+      "iot": {
+        "rev_chg_pct": -19.2,
+        "gm_chg_pp": -2.48
+      },
+      "internet": {
+        "rev_chg_pct": -0.59,
+        "gm_chg_pp": 1.4
+      },
+      "phone_aiot": {
+        "rev_chg_pct": -11.26,
+        "gm_chg_pp": -1.62
+      },
+      "ev_ai": {
+        "rev_chg_pct": 17.08,
+        "gm_chg_pp": -7.18
+      },
+      "total": {
+        "rev_chg_pct": -6.07,
+        "gm_chg_pp": -2.67
+      }
+    },
+    "2026Q3_vs_2025Q3_yoy": {
+      "smartphone": {
+        "rev_chg_pct": -0.85,
+        "gm_chg_pp": -1.9
+      },
+      "iot": {
+        "rev_chg_pct": -1.45,
+        "gm_chg_pp": -2.25
+      },
+      "internet": {
+        "rev_chg_pct": 0.74,
+        "gm_chg_pp": -3.09
+      },
+      "phone_aiot": {
+        "rev_chg_pct": -0.9,
+        "gm_chg_pp": -1.63
+      },
+      "ev_ai": {
+        "rev_chg_pct": -17.67,
+        "gm_chg_pp": -6.25
+      },
+      "total": {
+        "rev_chg_pct": -5.2,
+        "gm_chg_pp": -2.77
+      }
+    },
+    "2026_9M_vs_2025_9M_yoy": {
+      "smartphone": {
+        "rev_chg_pct": -7.13,
+        "gm_chg_pp": -2.39
+      },
+      "iot": {
+        "rev_chg_pct": -15.71,
+        "gm_chg_pp": -1.69
+      },
+      "internet": {
+        "rev_chg_pct": 1.48,
+        "gm_chg_pp": -0.86
+      },
+      "phone_aiot": {
+        "rev_chg_pct": -9.16,
+        "gm_chg_pp": -1.21
+      },
+      "ev_ai": {
+        "rev_chg_pct": -0.3,
+        "gm_chg_pp": -5.66
+      },
+      "total": {
+        "rev_chg_pct": -7.36,
+        "gm_chg_pp": -2.12
+      }
+    },
+    "2026Q3_vs_2026Q2_qoq": {
+      "smartphone": {
+        "rev_chg_pct": 8.21,
+        "gm_chg_pp": 0.63
+      },
+      "iot": {
+        "rev_chg_pct": -13.19,
+        "gm_chg_pp": 1.64
+      },
+      "internet": {
+        "rev_chg_pct": 4.5,
+        "gm_chg_pp": -2.98
+      },
+      "phone_aiot": {
+        "rev_chg_pct": -0.8,
+        "gm_chg_pp": 0.42
+      },
+      "ev_ai": {
+        "rev_chg_pct": -4.07,
+        "gm_chg_pp": -0.05
+      },
+      "total": {
+        "rev_chg_pct": -1.54,
+        "gm_chg_pp": 0.32
+      }
+    }
+  },
+  "income_quality": {
+    "2024FY": {
+      "revenue_k": 365906350,
+      "gross_profit_k": 76560194,
+      "gross_margin_pct": 20.92,
+      "rd_expenses_k": 24050484,
+      "rd_ratio_pct": 6.57,
+      "selling_expenses_k": 25389628,
+      "selling_ratio_pct": 6.94,
+      "admin_expenses_k": 5601248,
+      "admin_ratio_pct": 1.53,
+      "total_opex_k": 55041360,
+      "opex_ratio_pct": 15.04,
+      "pure_operating_core_profit_k": 21518834,
+      "pure_operating_core_margin_pct": 5.88,
+      "core_profit_incl_net_fin_k": 25142591,
+      "fv_change_fvtpl_k": 1050772,
+      "share_of_associates_k": 276845,
+      "other_income_k": 1666779,
+      "other_gains_net_k": -10334,
+      "operating_profit_k": 24502896,
+      "operating_margin_pct": 6.7,
+      "pure_core_share_of_op_pct": 87.82,
+      "fv_change_share_of_op_pct": 4.29,
+      "finance_income_k": 3836204,
+      "finance_cost_k": 212447,
+      "net_finance_income_k": 3623757,
+      "profit_before_tax_k": 28126653,
+      "effective_tax_rate_pct": 16.17,
+      "net_profit_k": 23578449,
+      "net_profit_parent_k": 23658126,
+      "net_margin_parent_pct": 6.47,
+      "non_ifrs_adjusted_net_profit_k": 27234531,
+      "non_ifrs_net_margin_pct": 7.44,
+      "sbc_expense_k": 3761843,
+      "sbc_share_of_rev_pct": 1.03,
+      "sbc_share_of_opex_pct": 6.83,
+      "sbc_share_of_npp_pct": 15.9
+    },
+    "2025H1": {
+      "revenue_k": 227249428,
+      "gross_profit_k": 51506868,
+      "gross_margin_pct": 22.67,
+      "rd_expenses_k": 14475085,
+      "rd_ratio_pct": 6.37,
+      "selling_expenses_k": 14977788,
+      "selling_ratio_pct": 6.59,
+      "admin_expenses_k": 3157238,
+      "admin_ratio_pct": 1.39,
+      "total_opex_k": 32610111,
+      "opex_ratio_pct": 14.35,
+      "pure_operating_core_profit_k": 18896757,
+      "pure_operating_core_margin_pct": 8.32,
+      "core_profit_incl_net_fin_k": 19905382,
+      "fv_change_fvtpl_k": 6190519,
+      "share_of_associates_k": 150395,
+      "other_income_k": 461212,
+      "other_gains_net_k": 863243,
+      "operating_profit_k": 26562126,
+      "operating_margin_pct": 11.69,
+      "pure_core_share_of_op_pct": 71.14,
+      "fv_change_share_of_op_pct": 23.31,
+      "finance_income_k": 2482491,
+      "finance_cost_k": 1473866,
+      "net_finance_income_k": 1008625,
+      "profit_before_tax_k": 27570751,
+      "effective_tax_rate_pct": 17.43,
+      "net_profit_k": 22765909,
+      "net_profit_parent_k": 22828726,
+      "net_margin_parent_pct": 10.05,
+      "non_ifrs_adjusted_net_profit_k": 21506292,
+      "non_ifrs_net_margin_pct": 9.46,
+      "sbc_expense_k": 2363735,
+      "sbc_share_of_rev_pct": 1.04,
+      "sbc_share_of_opex_pct": 7.25,
+      "sbc_share_of_npp_pct": 10.35
+    },
+    "2025_9M": {
+      "revenue_k": 340370162,
+      "gross_profit_k": 77443034,
+      "gross_margin_pct": 22.75,
+      "rd_expenses_k": 23534458,
+      "rd_ratio_pct": 6.91,
+      "selling_expenses_k": 23287441,
+      "selling_ratio_pct": 6.84,
+      "admin_expenses_k": 5005435,
+      "admin_ratio_pct": 1.47,
+      "total_opex_k": 51827334,
+      "opex_ratio_pct": 15.23,
+      "pure_operating_core_profit_k": 25615700,
+      "pure_operating_core_margin_pct": 7.53,
+      "core_profit_incl_net_fin_k": 26469841,
+      "fv_change_fvtpl_k": 11673676,
+      "share_of_associates_k": 175539,
+      "other_income_k": 2147854,
+      "other_gains_net_k": 2059486,
+      "operating_profit_k": 41672255,
+      "operating_margin_pct": 12.24,
+      "pure_core_share_of_op_pct": 61.47,
+      "fv_change_share_of_op_pct": 28.01,
+      "finance_income_k": 3972267,
+      "finance_cost_k": 3118126,
+      "net_finance_income_k": 854141,
+      "profit_before_tax_k": 42526396,
+      "effective_tax_rate_pct": 17.64,
+      "net_profit_k": 35022650,
+      "net_profit_parent_k": 35099600,
+      "net_margin_parent_pct": 10.31,
+      "non_ifrs_adjusted_net_profit_k": 32817233,
+      "non_ifrs_net_margin_pct": 9.64,
+      "sbc_expense_k": 3935320,
+      "sbc_share_of_rev_pct": 1.16,
+      "sbc_share_of_opex_pct": 7.59,
+      "sbc_share_of_npp_pct": 11.21
+    },
+    "2025FY": {
+      "revenue_k": 457286687,
+      "gross_profit_k": 101805847,
+      "gross_margin_pct": 22.26,
+      "rd_expenses_k": 33132201,
+      "rd_ratio_pct": 7.25,
+      "selling_expenses_k": 33214338,
+      "selling_ratio_pct": 7.26,
+      "admin_expenses_k": 6653026,
+      "admin_ratio_pct": 1.45,
+      "total_opex_k": 72999565,
+      "opex_ratio_pct": 15.96,
+      "pure_operating_core_profit_k": 28806282,
+      "pure_operating_core_margin_pct": 6.3,
+      "core_profit_incl_net_fin_k": 30552227,
+      "fv_change_fvtpl_k": 13311733,
+      "share_of_associates_k": 326127,
+      "other_income_k": 2736940,
+      "other_gains_net_k": 2719838,
+      "operating_profit_k": 47900920,
+      "operating_margin_pct": 10.48,
+      "pure_core_share_of_op_pct": 60.14,
+      "fv_change_share_of_op_pct": 27.79,
+      "finance_income_k": 5380680,
+      "finance_cost_k": 3634735,
+      "net_finance_income_k": 1745945,
+      "profit_before_tax_k": 49646865,
+      "effective_tax_rate_pct": 16.28,
+      "net_profit_k": 41566439,
+      "net_profit_parent_k": 41643389,
+      "net_margin_parent_pct": 9.11,
+      "non_ifrs_adjusted_net_profit_k": 39166303,
+      "non_ifrs_net_margin_pct": 8.56,
+      "sbc_expense_k": 5365075,
+      "sbc_share_of_rev_pct": 1.17,
+      "sbc_share_of_opex_pct": 7.35,
+      "sbc_share_of_npp_pct": 12.88
+    },
+    "2026H1": {
+      "revenue_k": 208063227,
+      "gross_profit_k": 43419038,
+      "gross_margin_pct": 20.87,
+      "rd_expenses_k": 18185665,
+      "rd_ratio_pct": 8.74,
+      "selling_expenses_k": 16924978,
+      "selling_ratio_pct": 8.13,
+      "admin_expenses_k": 3112071,
+      "admin_ratio_pct": 1.5,
+      "total_opex_k": 38222714,
+      "opex_ratio_pct": 18.37,
+      "pure_operating_core_profit_k": 5196324,
+      "pure_operating_core_margin_pct": 2.5,
+      "core_profit_incl_net_fin_k": 6307549,
+      "fv_change_fvtpl_k": 7306176,
+      "share_of_associates_k": 86198,
+      "other_income_k": 3245020,
+      "other_gains_net_k": 349095,
+      "operating_profit_k": 16182813,
+      "operating_margin_pct": 7.78,
+      "pure_core_share_of_op_pct": 32.11,
+      "fv_change_share_of_op_pct": 45.15,
+      "finance_income_k": 2566152,
+      "finance_cost_k": 1454927,
+      "net_finance_income_k": 1111225,
+      "profit_before_tax_k": 17294038,
+      "effective_tax_rate_pct": 17.9,
+      "net_profit_k": 14197953,
+      "net_profit_parent_k": 14185525,
+      "net_margin_parent_pct": 6.82,
+      "non_ifrs_adjusted_net_profit_k": 12291208,
+      "non_ifrs_net_margin_pct": 5.91,
+      "sbc_expense_k": 2321102,
+      "sbc_share_of_rev_pct": 1.12,
+      "sbc_share_of_opex_pct": 6.07,
+      "sbc_share_of_npp_pct": 16.36
+    },
+    "2026_9M": {
+      "revenue_k": 315302752,
+      "gross_profit_k": 65033545,
+      "gross_margin_pct": 20.63,
+      "rd_expenses_k": 27428236,
+      "rd_ratio_pct": 8.7,
+      "selling_expenses_k": 25507288,
+      "selling_ratio_pct": 8.09,
+      "admin_expenses_k": 4765347,
+      "admin_ratio_pct": 1.51,
+      "total_opex_k": 57700871,
+      "opex_ratio_pct": 18.3,
+      "pure_operating_core_profit_k": 7332674,
+      "pure_operating_core_margin_pct": 2.33,
+      "core_profit_incl_net_fin_k": 6471302,
+      "fv_change_fvtpl_k": 10981414,
+      "share_of_associates_k": 167555,
+      "other_income_k": 3834567,
+      "other_gains_net_k": 438553,
+      "operating_profit_k": 22754763,
+      "operating_margin_pct": 7.22,
+      "pure_core_share_of_op_pct": 32.22,
+      "fv_change_share_of_op_pct": 48.26,
+      "finance_income_k": 3764753,
+      "finance_cost_k": 4626125,
+      "net_finance_income_k": -861372,
+      "profit_before_tax_k": 21893391,
+      "effective_tax_rate_pct": 17.44,
+      "net_profit_k": 18074209,
+      "net_profit_parent_k": 18061106,
+      "net_margin_parent_pct": 5.73,
+      "non_ifrs_adjusted_net_profit_k": 17175059,
+      "non_ifrs_net_margin_pct": 5.45,
+      "sbc_expense_k": 3239158,
+      "sbc_share_of_rev_pct": 1.03,
+      "sbc_share_of_opex_pct": 5.61,
+      "sbc_share_of_npp_pct": 17.93
+    },
+    "2025Q1_standalone": {
+      "revenue_k": 111293337,
+      "gross_profit_k": 25405910,
+      "gross_margin_pct": 22.83,
+      "rd_expenses_k": 6711708,
+      "rd_ratio_pct": 6.03,
+      "selling_expenses_k": 7199817,
+      "selling_ratio_pct": 6.47,
+      "admin_expenses_k": 1530094,
+      "admin_ratio_pct": 1.37,
+      "total_opex_k": 15441619,
+      "opex_ratio_pct": 13.87,
+      "pure_operating_core_profit_k": 9964291,
+      "pure_operating_core_margin_pct": 8.95,
+      "core_profit_incl_net_fin_k": 10006852,
+      "fv_change_fvtpl_k": 2827022,
+      "share_of_associates_k": 63531,
+      "other_income_k": 161766,
+      "other_gains_net_k": 108797,
+      "operating_profit_k": 13125407,
+      "operating_margin_pct": 11.79,
+      "pure_core_share_of_op_pct": 75.92,
+      "fv_change_share_of_op_pct": 21.54,
+      "finance_income_k": 1003965,
+      "finance_cost_k": 961404,
+      "net_finance_income_k": 42561,
+      "profit_before_tax_k": 13167968,
+      "effective_tax_rate_pct": 17.28,
+      "net_profit_k": 10892746,
+      "net_profit_parent_k": 10924321,
+      "net_margin_parent_pct": 9.82,
+      "non_ifrs_adjusted_net_profit_k": null,
+      "non_ifrs_net_margin_pct": null,
+      "sbc_expense_k": null,
+      "sbc_share_of_rev_pct": null,
+      "sbc_share_of_opex_pct": null,
+      "sbc_share_of_npp_pct": null
+    },
+    "2025Q2_standalone": {
+      "revenue_k": 115956091,
+      "gross_profit_k": 26100958,
+      "gross_margin_pct": 22.51,
+      "rd_expenses_k": 7763377,
+      "rd_ratio_pct": 6.7,
+      "selling_expenses_k": 7777971,
+      "selling_ratio_pct": 6.71,
+      "admin_expenses_k": 1627144,
+      "admin_ratio_pct": 1.4,
+      "total_opex_k": 17168492,
+      "opex_ratio_pct": 14.81,
+      "pure_operating_core_profit_k": 8932466,
+      "pure_operating_core_margin_pct": 7.7,
+      "core_profit_incl_net_fin_k": 9898530,
+      "fv_change_fvtpl_k": 3363497,
+      "share_of_associates_k": 86864,
+      "other_income_k": 299446,
+      "other_gains_net_k": 754446,
+      "operating_profit_k": 13436719,
+      "operating_margin_pct": 11.59,
+      "pure_core_share_of_op_pct": 66.48,
+      "fv_change_share_of_op_pct": 25.03,
+      "finance_income_k": 1478526,
+      "finance_cost_k": 512462,
+      "net_finance_income_k": 966064,
+      "profit_before_tax_k": 14402783,
+      "effective_tax_rate_pct": 17.56,
+      "net_profit_k": 11873163,
+      "net_profit_parent_k": 11904405,
+      "net_margin_parent_pct": 10.27,
+      "non_ifrs_adjusted_net_profit_k": null,
+      "non_ifrs_net_margin_pct": null,
+      "sbc_expense_k": null,
+      "sbc_share_of_rev_pct": null,
+      "sbc_share_of_opex_pct": null,
+      "sbc_share_of_npp_pct": null
+    },
+    "2025Q3_standalone": {
+      "revenue_k": 113120734,
+      "gross_profit_k": 25936166,
+      "gross_margin_pct": 22.93,
+      "rd_expenses_k": 9059373,
+      "rd_ratio_pct": 8.01,
+      "selling_expenses_k": 8309653,
+      "selling_ratio_pct": 7.35,
+      "admin_expenses_k": 1848197,
+      "admin_ratio_pct": 1.63,
+      "total_opex_k": 19217223,
+      "opex_ratio_pct": 16.99,
+      "pure_operating_core_profit_k": 6718943,
+      "pure_operating_core_margin_pct": 5.94,
+      "core_profit_incl_net_fin_k": 6564459,
+      "fv_change_fvtpl_k": 5483157,
+      "share_of_associates_k": 25144,
+      "other_income_k": 1686642,
+      "other_gains_net_k": 1196243,
+      "operating_profit_k": 15110129,
+      "operating_margin_pct": 13.36,
+      "pure_core_share_of_op_pct": 44.47,
+      "fv_change_share_of_op_pct": 36.29,
+      "finance_income_k": 1489776,
+      "finance_cost_k": 1644260,
+      "net_finance_income_k": -154484,
+      "profit_before_tax_k": 14955645,
+      "effective_tax_rate_pct": 18.05,
+      "net_profit_k": 12256741,
+      "net_profit_parent_k": 12270874,
+      "net_margin_parent_pct": 10.85,
+      "non_ifrs_adjusted_net_profit_k": 11310900,
+      "non_ifrs_net_margin_pct": 10.0,
+      "sbc_expense_k": null,
+      "sbc_share_of_rev_pct": null,
+      "sbc_share_of_opex_pct": null,
+      "sbc_share_of_npp_pct": null
+    },
+    "2025Q4_standalone": {
+      "revenue_k": 116916525,
+      "gross_profit_k": 24362813,
+      "gross_margin_pct": 20.84,
+      "rd_expenses_k": 9597743,
+      "rd_ratio_pct": 8.21,
+      "selling_expenses_k": 9926897,
+      "selling_ratio_pct": 8.49,
+      "admin_expenses_k": 1647591,
+      "admin_ratio_pct": 1.41,
+      "total_opex_k": 21172231,
+      "opex_ratio_pct": 18.11,
+      "pure_operating_core_profit_k": 3190582,
+      "pure_operating_core_margin_pct": 2.73,
+      "core_profit_incl_net_fin_k": 4082386,
+      "fv_change_fvtpl_k": 1638057,
+      "share_of_associates_k": 150588,
+      "other_income_k": 589086,
+      "other_gains_net_k": 660352,
+      "operating_profit_k": 6228665,
+      "operating_margin_pct": 5.33,
+      "pure_core_share_of_op_pct": 51.22,
+      "fv_change_share_of_op_pct": 26.3,
+      "finance_income_k": 1408413,
+      "finance_cost_k": 516609,
+      "net_finance_income_k": 891804,
+      "profit_before_tax_k": 7120469,
+      "effective_tax_rate_pct": 8.1,
+      "net_profit_k": 6543789,
+      "net_profit_parent_k": 6543789,
+      "net_margin_parent_pct": 5.6,
+      "non_ifrs_adjusted_net_profit_k": 6349070,
+      "non_ifrs_net_margin_pct": 5.43,
+      "sbc_expense_k": 1429755,
+      "sbc_share_of_rev_pct": 1.22,
+      "sbc_share_of_opex_pct": 6.75,
+      "sbc_share_of_npp_pct": 21.85
+    },
+    "2026Q1_standalone": {
+      "revenue_k": 99141618,
+      "gross_profit_k": 21810120,
+      "gross_margin_pct": 22.0,
+      "rd_expenses_k": 8954381,
+      "rd_ratio_pct": 9.03,
+      "selling_expenses_k": 8276483,
+      "selling_ratio_pct": 8.35,
+      "admin_expenses_k": 1630385,
+      "admin_ratio_pct": 1.64,
+      "total_opex_k": 18861249,
+      "opex_ratio_pct": 19.02,
+      "pure_operating_core_profit_k": 2948871,
+      "pure_operating_core_margin_pct": 2.97,
+      "core_profit_incl_net_fin_k": 3364933,
+      "fv_change_fvtpl_k": 848517,
+      "share_of_associates_k": 43767,
+      "other_income_k": 1085385,
+      "other_gains_net_k": 386105,
+      "operating_profit_k": 5312645,
+      "operating_margin_pct": 5.36,
+      "pure_core_share_of_op_pct": 55.51,
+      "fv_change_share_of_op_pct": 15.97,
+      "finance_income_k": 1278054,
+      "finance_cost_k": 861992,
+      "net_finance_income_k": 416062,
+      "profit_before_tax_k": 5728707,
+      "effective_tax_rate_pct": 17.35,
+      "net_profit_k": 4734577,
+      "net_profit_parent_k": 4723120,
+      "net_margin_parent_pct": 4.76,
+      "non_ifrs_adjusted_net_profit_k": 6072135,
+      "non_ifrs_net_margin_pct": 6.12,
+      "sbc_expense_k": 1410743,
+      "sbc_share_of_rev_pct": 1.42,
+      "sbc_share_of_opex_pct": 7.48,
+      "sbc_share_of_npp_pct": 29.87
+    },
+    "2026Q2_standalone": {
+      "revenue_k": 108921609,
+      "gross_profit_k": 21608918,
+      "gross_margin_pct": 19.84,
+      "rd_expenses_k": 9231284,
+      "rd_ratio_pct": 8.48,
+      "selling_expenses_k": 8648495,
+      "selling_ratio_pct": 7.94,
+      "admin_expenses_k": 1481686,
+      "admin_ratio_pct": 1.36,
+      "total_opex_k": 19361465,
+      "opex_ratio_pct": 17.78,
+      "pure_operating_core_profit_k": 2247453,
+      "pure_operating_core_margin_pct": 2.06,
+      "core_profit_incl_net_fin_k": 2942616,
+      "fv_change_fvtpl_k": 6457659,
+      "share_of_associates_k": 42431,
+      "other_income_k": 2159635,
+      "other_gains_net_k": -37010,
+      "operating_profit_k": 10870168,
+      "operating_margin_pct": 9.98,
+      "pure_core_share_of_op_pct": 20.68,
+      "fv_change_share_of_op_pct": 59.41,
+      "finance_income_k": 1288098,
+      "finance_cost_k": 592935,
+      "net_finance_income_k": 695163,
+      "profit_before_tax_k": 11565331,
+      "effective_tax_rate_pct": 18.17,
+      "net_profit_k": 9463376,
+      "net_profit_parent_k": 9462405,
+      "net_margin_parent_pct": 8.69,
+      "non_ifrs_adjusted_net_profit_k": 6219073,
+      "non_ifrs_net_margin_pct": 5.71,
+      "sbc_expense_k": 910359,
+      "sbc_share_of_rev_pct": 0.84,
+      "sbc_share_of_opex_pct": 4.7,
+      "sbc_share_of_npp_pct": 9.62
+    },
+    "2026Q3_standalone": {
+      "revenue_k": 107239525,
+      "gross_profit_k": 21614507,
+      "gross_margin_pct": 20.16,
+      "rd_expenses_k": 9242571,
+      "rd_ratio_pct": 8.62,
+      "selling_expenses_k": 8582310,
+      "selling_ratio_pct": 8.0,
+      "admin_expenses_k": 1653276,
+      "admin_ratio_pct": 1.54,
+      "total_opex_k": 19478157,
+      "opex_ratio_pct": 18.16,
+      "pure_operating_core_profit_k": 2136350,
+      "pure_operating_core_margin_pct": 1.99,
+      "core_profit_incl_net_fin_k": 163753,
+      "fv_change_fvtpl_k": 3675238,
+      "share_of_associates_k": 81357,
+      "other_income_k": 589547,
+      "other_gains_net_k": 89458,
+      "operating_profit_k": 6571950,
+      "operating_margin_pct": 6.13,
+      "pure_core_share_of_op_pct": 32.51,
+      "fv_change_share_of_op_pct": 55.92,
+      "finance_income_k": 1198601,
+      "finance_cost_k": 3171198,
+      "net_finance_income_k": -1972597,
+      "profit_before_tax_k": 4599353,
+      "effective_tax_rate_pct": 15.72,
+      "net_profit_k": 3876256,
+      "net_profit_parent_k": 3875581,
+      "net_margin_parent_pct": 3.61,
+      "non_ifrs_adjusted_net_profit_k": 4883851,
+      "non_ifrs_net_margin_pct": 4.55,
+      "sbc_expense_k": 918056,
+      "sbc_share_of_rev_pct": 0.86,
+      "sbc_share_of_opex_pct": 4.71,
+      "sbc_share_of_npp_pct": 23.69
+    },
+    "2026Q3_TTM": {
+      "revenue_k": 432219277,
+      "gross_profit_k": 89396358,
+      "gross_margin_pct": 20.68,
+      "rd_expenses_k": 37025979,
+      "rd_ratio_pct": 8.57,
+      "selling_expenses_k": 35434185,
+      "selling_ratio_pct": 8.2,
+      "admin_expenses_k": 6412938,
+      "admin_ratio_pct": 1.48,
+      "total_opex_k": 78873102,
+      "opex_ratio_pct": 18.25,
+      "pure_operating_core_profit_k": 10523256,
+      "pure_operating_core_margin_pct": 2.43,
+      "core_profit_incl_net_fin_k": 10553688,
+      "fv_change_fvtpl_k": 12619471,
+      "share_of_associates_k": 318143,
+      "other_income_k": 4423653,
+      "other_gains_net_k": 1098905,
+      "operating_profit_k": 28983428,
+      "operating_margin_pct": 6.71,
+      "pure_core_share_of_op_pct": 36.31,
+      "fv_change_share_of_op_pct": 43.54,
+      "finance_income_k": 5173166,
+      "finance_cost_k": 5142734,
+      "net_finance_income_k": 30432,
+      "profit_before_tax_k": 29013860,
+      "effective_tax_rate_pct": 15.15,
+      "net_profit_k": 24617998,
+      "net_profit_parent_k": 24604895,
+      "net_margin_parent_pct": 5.69,
+      "non_ifrs_adjusted_net_profit_k": 23524129,
+      "non_ifrs_net_margin_pct": 5.44,
+      "sbc_expense_k": 4668913,
+      "sbc_share_of_rev_pct": 1.08,
+      "sbc_share_of_opex_pct": 5.92,
+      "sbc_share_of_npp_pct": 18.98
+    }
+  },
+  "cash_and_debt": {
+    "2024FY": {
+      "cash_and_equivalents_k": 33661442,
+      "restricted_cash_k": 5476417,
+      "term_deposits_current_k": 36350271,
+      "term_deposits_non_current_k": 58520305,
+      "short_term_investments_fvtpl_fvoci_k": 29804839,
+      "amortized_cost_investments_k": 3919625,
+      "long_term_wealth_management_k": 10339549,
+      "bs_broad_cash_and_wm_k": 178072448,
+      "bs_broad_cash_to_assets_pct": 44.17,
+      "mda_reported_cash_reserve_k": null,
+      "mda_reported_cash_reserve_to_assets_pct": null,
+      "cash_reserve_caliber_diff_k": null,
+      "borrowings_st_k": 13327297,
+      "borrowings_lt_k": 17275721,
+      "borrowings_total_k": 30603018,
+      "lease_liabilities_total_k": 5408356,
+      "ibd_incl_lease_k": 36011374,
+      "investor_liabilities_k": 12445689,
+      "net_cash_bs_broad_ex_lease_k": 147469430,
+      "net_cash_bs_broad_incl_lease_k": 142061074,
+      "net_cash_mda_ex_lease_k": null,
+      "narrow_net_cash_ex_lease_k": 3058424,
+      "india_restricted_cash_k": 4016462,
+      "india_share_of_restricted_pct": 73.34
+    },
+    "2025FY": {
+      "cash_and_equivalents_k": 26914377,
+      "restricted_cash_k": 4578635,
+      "term_deposits_current_k": 51308666,
+      "term_deposits_non_current_k": 92045627,
+      "short_term_investments_fvtpl_fvoci_k": 29273546,
+      "amortized_cost_investments_k": 13605600,
+      "long_term_wealth_management_k": 21562313,
+      "bs_broad_cash_and_wm_k": 239288764,
+      "bs_broad_cash_to_assets_pct": 47.1,
+      "mda_reported_cash_reserve_k": 232600000,
+      "mda_reported_cash_reserve_to_assets_pct": 45.78,
+      "cash_reserve_caliber_diff_k": 6688764,
+      "borrowings_st_k": 13202226,
+      "borrowings_lt_k": 22921433,
+      "borrowings_total_k": 36123659,
+      "lease_liabilities_total_k": 5714237,
+      "ibd_incl_lease_k": 41837896,
+      "investor_liabilities_k": 13906689,
+      "net_cash_bs_broad_ex_lease_k": 203165105,
+      "net_cash_bs_broad_incl_lease_k": 197450868,
+      "net_cash_mda_ex_lease_k": 196476341,
+      "narrow_net_cash_ex_lease_k": -9209282,
+      "india_restricted_cash_k": 3784968,
+      "india_share_of_restricted_pct": 82.67
+    },
+    "2026H1": {
+      "cash_and_equivalents_k": 37252369,
+      "restricted_cash_k": 4138063,
+      "term_deposits_current_k": 62465572,
+      "term_deposits_non_current_k": 65710773,
+      "short_term_investments_fvtpl_fvoci_k": 21505612,
+      "amortized_cost_investments_k": 16508606,
+      "long_term_wealth_management_k": 19890149,
+      "bs_broad_cash_and_wm_k": 227471144,
+      "bs_broad_cash_to_assets_pct": 44.08,
+      "mda_reported_cash_reserve_k": 219300000,
+      "mda_reported_cash_reserve_to_assets_pct": 42.5,
+      "cash_reserve_caliber_diff_k": 8171144,
+      "borrowings_st_k": 9706402,
+      "borrowings_lt_k": 29570360,
+      "borrowings_total_k": 39276762,
+      "lease_liabilities_total_k": 5040762,
+      "ibd_incl_lease_k": 44317524,
+      "investor_liabilities_k": null,
+      "net_cash_bs_broad_ex_lease_k": 188194382,
+      "net_cash_bs_broad_incl_lease_k": 183153620,
+      "net_cash_mda_ex_lease_k": 180023238,
+      "narrow_net_cash_ex_lease_k": -2024393,
+      "india_restricted_cash_k": 3535831,
+      "india_share_of_restricted_pct": 85.45
+    },
+    "2026Q3": {
+      "cash_and_equivalents_k": 38442969,
+      "restricted_cash_k": 4234142,
+      "term_deposits_current_k": 56537448,
+      "term_deposits_non_current_k": 56324577,
+      "short_term_investments_fvtpl_fvoci_k": 12321762,
+      "amortized_cost_investments_k": 17516766,
+      "long_term_wealth_management_k": 19787068,
+      "bs_broad_cash_and_wm_k": 205164732,
+      "bs_broad_cash_to_assets_pct": 38.42,
+      "mda_reported_cash_reserve_k": 196900000,
+      "mda_reported_cash_reserve_to_assets_pct": 36.87,
+      "cash_reserve_caliber_diff_k": 8264732,
+      "borrowings_st_k": 17547096,
+      "borrowings_lt_k": 27906615,
+      "borrowings_total_k": 45453711,
+      "lease_liabilities_total_k": null,
+      "ibd_incl_lease_k": null,
+      "investor_liabilities_k": null,
+      "net_cash_bs_broad_ex_lease_k": 159711021,
+      "net_cash_bs_broad_incl_lease_k": null,
+      "net_cash_mda_ex_lease_k": 151446289,
+      "narrow_net_cash_ex_lease_k": -7010742,
+      "india_restricted_cash_k": 3460725,
+      "india_share_of_restricted_pct": 81.73
+    }
+  },
+  "balance_sheet_restructure": {
+    "2024FY": {
+      "total_assets_k": 403155289,
+      "cash_reserve_k": 178072448,
+      "cash_reserve_pct": 44.17,
+      "strategic_investments_k": 57923694,
+      "strategic_investments_pct": 14.37,
+      "pure_operating_assets_k": 165462508,
+      "pure_operating_assets_pct": 41.04,
+      "working_capital_assets_k": 119715634,
+      "long_term_operating_assets_k": 45746874,
+      "goodwill_k": 1696639,
+      "goodwill_pct": 0.42,
+      "inventory_pct": 15.51,
+      "accounts_receivable_pct": 3.62,
+      "other_receivables_pct": 7.22,
+      "accounts_payable_k": 98280585,
+      "contract_liabilities_k": 16581252,
+      "op_liab_upstream_k": 114861837,
+      "op_liab_upstream_pct": 28.49,
+      "net_working_capital_trade_k": 37763576,
+      "equity_parent_k": 188737777,
+      "equity_to_assets_pct": 46.93
+    },
+    "2025FY": {
+      "total_assets_k": 508095967,
+      "cash_reserve_k": 239288764,
+      "cash_reserve_pct": 47.1,
+      "strategic_investments_k": 65587233,
+      "strategic_investments_pct": 12.91,
+      "pure_operating_assets_k": 201523331,
+      "pure_operating_assets_pct": 39.66,
+      "working_capital_assets_k": 142535565,
+      "long_term_operating_assets_k": 58987766,
+      "goodwill_k": 1696639,
+      "goodwill_pct": 0.33,
+      "inventory_pct": 15.94,
+      "accounts_receivable_pct": 3.0,
+      "other_receivables_pct": 6.64,
+      "accounts_payable_k": 110699472,
+      "contract_liabilities_k": 19272778,
+      "op_liab_upstream_k": 129972250,
+      "op_liab_upstream_pct": 25.58,
+      "net_working_capital_trade_k": 33742921,
+      "equity_parent_k": 266218661,
+      "equity_to_assets_pct": 52.42
+    },
+    "2026H1": {
+      "total_assets_k": 516040794,
+      "cash_reserve_k": 227471144,
+      "cash_reserve_pct": 44.08,
+      "strategic_investments_k": 72067774,
+      "strategic_investments_pct": 13.97,
+      "pure_operating_assets_k": 214805237,
+      "pure_operating_assets_pct": 41.63,
+      "working_capital_assets_k": 151912836,
+      "long_term_operating_assets_k": 62892401,
+      "goodwill_k": 1696639,
+      "goodwill_pct": 0.33,
+      "inventory_pct": 16.45,
+      "accounts_receivable_pct": 3.83,
+      "other_receivables_pct": 6.62,
+      "accounts_payable_k": 118328052,
+      "contract_liabilities_k": 18563761,
+      "op_liab_upstream_k": 136891813,
+      "op_liab_upstream_pct": 26.53,
+      "net_working_capital_trade_k": 32236633,
+      "equity_parent_k": 269699912,
+      "equity_to_assets_pct": 52.29
+    },
+    "2026Q3": {
+      "total_assets_k": 534011292,
+      "cash_reserve_k": 205164732,
+      "cash_reserve_pct": 38.42,
+      "strategic_investments_k": 77469703,
+      "strategic_investments_pct": 14.51,
+      "pure_operating_assets_k": 249680218,
+      "pure_operating_assets_pct": 46.76,
+      "working_capital_assets_k": 185909946,
+      "long_term_operating_assets_k": 63770272,
+      "goodwill_k": 1696639,
+      "goodwill_pct": 0.32,
+      "inventory_pct": 20.28,
+      "accounts_receivable_pct": 3.57,
+      "other_receivables_pct": 8.74,
+      "accounts_payable_k": 113588776,
+      "contract_liabilities_k": 18107779,
+      "op_liab_upstream_k": 131696555,
+      "op_liab_upstream_pct": 24.66,
+      "net_working_capital_trade_k": 4303669,
+      "equity_parent_k": 272274215,
+      "equity_to_assets_pct": 51.01
+    }
+  },
+  "working_capital_days": {
+    "2024FY_ending": {
+      "dio_days": 78.9,
+      "dso_days": 14.6,
+      "dpo_days": 124.0,
+      "ccc_days": -30.5
+    },
+    "2025FY_avg": {
+      "dio_days": 73.7,
+      "dso_days": 11.9,
+      "dpo_days": 107.3,
+      "ccc_days": -21.7
+    },
+    "2026H1_avg": {
+      "dio_days": 91.2,
+      "dso_days": 15.2,
+      "dpo_days": 125.9,
+      "ccc_days": -19.5
+    },
+    "2026_9M_avg": {
+      "dio_days": 103.2,
+      "dso_days": 14.9,
+      "dpo_days": 122.3,
+      "ccc_days": -4.2
+    },
+    "2026Q3_standalone_avg": {
+      "dio_days": 103.8,
+      "dso_days": 16.7,
+      "dpo_days": 124.6,
+      "ccc_days": -4.1
+    }
+  },
+  "inventory_analysis": {
+    "2024FY": {
+      "raw_materials_k": 14321504,
+      "raw_materials_share_pct": 22.04,
+      "finished_goods_k": 40837606,
+      "finished_goods_share_pct": 62.84,
+      "wip_k": 5446620,
+      "spare_parts_k": 3800223,
+      "gross_inventory_k": 64985811,
+      "impairment_provision_k": 2476129,
+      "impairment_coverage_pct": 3.81,
+      "net_inventory_k": 62509682,
+      "ev_segment_inventory_k": null,
+      "phone_aiot_inventory_k": null
+    },
+    "2025FY": {
+      "raw_materials_k": 23974417,
+      "raw_materials_share_pct": 28.54,
+      "finished_goods_k": 50094764,
+      "finished_goods_share_pct": 59.64,
+      "wip_k": 4658465,
+      "spare_parts_k": 3999973,
+      "gross_inventory_k": 83991838,
+      "impairment_provision_k": 3002386,
+      "impairment_coverage_pct": 3.57,
+      "net_inventory_k": 80989452,
+      "ev_segment_inventory_k": 6230987,
+      "phone_aiot_inventory_k": 74758465
+    },
+    "2026H1": {
+      "raw_materials_k": 45260017,
+      "raw_materials_share_pct": 51.6,
+      "finished_goods_k": 33165578,
+      "finished_goods_share_pct": 37.81,
+      "wip_k": 4126939,
+      "spare_parts_k": 3725716,
+      "gross_inventory_k": 87714831,
+      "impairment_provision_k": 2832716,
+      "impairment_coverage_pct": 3.23,
+      "net_inventory_k": 84882115,
+      "ev_segment_inventory_k": 6884476,
+      "phone_aiot_inventory_k": 77997639
+    },
+    "2026Q3": {
+      "raw_materials_k": 58903465,
+      "raw_materials_share_pct": 53.14,
+      "finished_goods_k": 41883435,
+      "finished_goods_share_pct": 37.79,
+      "wip_k": 4923965,
+      "spare_parts_k": 4107302,
+      "gross_inventory_k": 110845676,
+      "impairment_provision_k": 2541615,
+      "impairment_coverage_pct": 2.29,
+      "net_inventory_k": 108304061,
+      "ev_segment_inventory_k": 10268087,
+      "phone_aiot_inventory_k": 98035974
+    }
+  },
+  "ev_metrics": {
+    "2024FY": {
+      "deliveries": 136854,
+      "ev_vehicle_rev_m": 32100.0,
+      "ev_asp_yuan": 234479,
+      "segment_rev_k": 32753640,
+      "segment_gm_pct": 18.47,
+      "segment_opex_m": 13200.0
+    },
+    "2025H1": {
+      "deliveries": 157171,
+      "ev_vehicle_rev_m": 38700.0,
+      "ev_asp_yuan": 246247,
+      "segment_rev_k": 39843329,
+      "segment_gm_pct": 24.91,
+      "segment_opex_m": 10700.0
+    },
+    "2025Q3_standalone": {
+      "ev_vehicle_rev_m": 28300.0,
+      "segment_rev_k": 29010088,
+      "segment_gm_pct": 25.45,
+      "segment_opex_m": 6700.0
+    },
+    "2025FY": {
+      "deliveries": 411082,
+      "ev_vehicle_rev_m": 103300.0,
+      "ev_asp_yuan": 251171,
+      "segment_rev_k": 106069513,
+      "segment_gm_pct": 24.29,
+      "segment_opex_m": 24800.0
+    },
+    "2026H1": {
+      "deliveries": 185055,
+      "ev_vehicle_rev_m": 42900.0,
+      "ev_asp_yuan": 231848,
+      "segment_rev_k": 44760253,
+      "segment_gm_pct": 19.63,
+      "segment_opex_m": 14500.0,
+      "segment_op_loss_m": -5700.0
+    },
+    "2026Q2_standalone": {
+      "ev_vehicle_rev_m": 23900.0,
+      "segment_rev_k": 24895836,
+      "segment_gm_pct": 19.25,
+      "segment_opex_m": 7400.0
+    },
+    "2026Q3_standalone": {
+      "deliveries": 100975,
+      "ev_vehicle_rev_m": 22700.0,
+      "ev_asp_implied_yuan": 224808,
+      "segment_rev_k": 23883565,
+      "segment_gm_pct": 19.2,
+      "segment_opex_m": 8000.0,
+      "segment_op_loss_m": -3400.0
+    },
+    "2026_9M": {
+      "deliveries": 286030,
+      "ev_vehicle_rev_m": 65600.0,
+      "segment_rev_k": 68643818,
+      "segment_gm_pct": 19.48,
+      "segment_opex_m": 22500.0,
+      "segment_op_loss_m": -9100.0
+    }
+  },
+  "sbc_and_buyback": {
+    "2025FY_shares_end_m": 26047.24,
+    "2025FY_class_a_m": 4511.55,
+    "2025FY_class_b_m": 21535.68,
+    "2025FY_class_a_voting_pct": 67.69,
+    "2026H1_shares_end_m": 25785.37,
+    "2026H1_class_a_m": 4443.62,
+    "2026H1_class_b_m": 21341.75,
+    "2026H1_class_a_voting_pct": 67.55,
+    "2026Q3_weighted_basic_shares_m": 25637.41,
+    "2026Q3_weighted_diluted_shares_m": 26178.12,
+    "2026_9M_to_lpd_buyback_shares_m": 431.54,
+    "2026_9M_to_lpd_buyback_hkd_m": 13106.13,
+    "2026H1_buyback_cash_paid_k": 9685177,
+    "2025FY_buyback_cash_paid_k": 6172545,
+    "2025FY_placing_proceeds_k": 39225991,
+    "2026H1_unvested_rsu_options_m": 799.88,
+    "2026H1_hk_plan_options_m": 461.18
+  },
+  "cash_flow_detail": {
+    "2024FY": {
+      "ocf_k": 39295499,
+      "icf_k": -35386391,
+      "fcf_k": -3998976,
+      "capex_cash_k": 7297307,
+      "free_cash_flow_k": 31998192,
+      "capex_mda_m": 10480.2
+    },
+    "2025H1": {
+      "ocf_k": 28054740,
+      "icf_k": -60128639,
+      "fcf_k": 34434304,
+      "capex_cash_k": 5085940,
+      "free_cash_flow_k": 22968800,
+      "capex_mda_m": 7597.5
+    },
+    "2025_9M": {
+      "ocf_k": 33528360,
+      "icf_k": -62221104,
+      "fcf_k": 30518153
+    },
+    "2025Q3_standalone": {
+      "ocf_k": 5473620,
+      "icf_k": -2092465,
+      "fcf_k": -3916151
+    },
+    "2025Q4_standalone": {
+      "ocf_k": 614017,
+      "icf_k": -9457623,
+      "fcf_k": 247711
+    },
+    "2025FY": {
+      "ocf_k": 34142377,
+      "icf_k": -71678727,
+      "fcf_k": 30765864,
+      "capex_cash_k": 12769155,
+      "free_cash_flow_k": 21373222,
+      "capex_mda_m": 18157.0
+    },
+    "2026H1": {
+      "ocf_k": 2050234,
+      "icf_k": 18222664,
+      "fcf_k": -9704493,
+      "capex_cash_k": 3773539,
+      "free_cash_flow_k": -1723305,
+      "capex_mda_m": 6894.6
+    },
+    "2026Q2_standalone": {
+      "ocf_m": 3842.2,
+      "icf_m": 9895.8,
+      "fcf_m": -2645.2,
+      "capex_mda_m": 3620.5
+    },
+    "2026Q1_standalone_implied_from_h1_minus_q2_m": {
+      "ocf_m": -1792.0,
+      "icf_m": 8326.9,
+      "fcf_m": -7059.3,
+      "capex_mda_m": 3274.1
+    },
+    "2026Q3_standalone": {
+      "ocf_k": -23034508,
+      "icf_k": 21053024,
+      "fcf_k": 3260336,
+      "ocf_reported_m": -23034.4,
+      "icf_reported_m": 21053.0,
+      "fcf_reported_m": 3260.3,
+      "capex_mda_m": 3580.7
+    },
+    "2026_9M": {
+      "ocf_k": -20984274,
+      "icf_k": 39275688,
+      "fcf_k": -6444157,
+      "capex_mda_m": 10475.3
+    },
+    "2026Q3_TTM": {
+      "ocf_k": -20370257,
+      "icf_k": 29818065,
+      "fcf_k": -6196446
+    }
+  },
+  "parent_analysis": {
+    "2024FY": {
+      "parent_total_assets_k": 67475405,
+      "parent_cash_k": 1520771,
+      "parent_prepay_other_rec_k": 22877669,
+      "parent_subsidiaries_inv_k": 42888797,
+      "parent_equity_k": 63464415,
+      "parent_liabilities_k": 4010990,
+      "parent_net_profit_k": -298913,
+      "cons_to_parent_assets_x": 5.97,
+      "parent_cash_share_pct": 3.89,
+      "control_leverage_x": 8.83
+    },
+    "2025FY": {
+      "parent_total_assets_k": 105970743,
+      "parent_cash_k": 1549454,
+      "parent_prepay_other_rec_k": 55583791,
+      "parent_subsidiaries_inv_k": 48273282,
+      "parent_equity_k": 100745215,
+      "parent_liabilities_k": 5225528,
+      "parent_net_profit_k": 340432,
+      "cons_to_parent_assets_x": 4.79,
+      "parent_cash_share_pct": 4.92,
+      "control_leverage_x": 9.33
+    }
+  },
+  "forensic_extras": {
+    "meta": {
+      "stock_code": "01810.HK",
+      "company_name": "小米集團－Ｗ",
+      "period": "2026Q3 / 9M2026",
+      "generated_by": "workspace/01810/compute_forensic_extras.py"
+    },
+    "module_8d_fv_hierarchy": {
+      "2024FY": {
+        "lt_fvtpl_l1_k": 6613312,
+        "lt_fvtpl_l3_k": 55498876,
+        "lt_fvtpl_total_k": 62112188,
+        "st_fvtpl_l3_k": 28123777,
+        "st_fvoci_l1_k": 1681062,
+        "bills_fvoci_l3_k": 1255767,
+        "total_fv_assets_l1_k": 8294374,
+        "total_fv_assets_l3_k": 84878420,
+        "total_fv_assets_k": 93172794,
+        "l3_fv_change_k": 1023375,
+        "l3_unrealized_gain_k": 1803382,
+        "l3_transfer_from_equity_method_k": 1315051,
+        "l3_transfer_to_l1_k": 813011,
+        "investor_liab_fvtpl_l3_k": 3757399,
+        "source": "FY2025 PDF p.327, 329",
+        "l3_share_of_total_fv_pct": 91.1,
+        "l3_share_of_lt_fvtpl_pct": 89.35,
+        "l3_unrealized_share_of_l3_fv_change_pct": 176.22,
+        "total_fv_assets_yi": 931.73,
+        "total_fv_assets_l3_yi": 848.78,
+        "lt_fvtpl_l1_yi": 66.13,
+        "lt_fvtpl_l3_yi": 554.99
+      },
+      "2025FY": {
+        "lt_fvtpl_l1_k": 7166829,
+        "lt_fvtpl_l3_k": 73714508,
+        "lt_fvtpl_total_k": 80881337,
+        "st_fvtpl_l3_k": 29273546,
+        "total_fv_assets_l1_k": 7166829,
+        "total_fv_assets_l3_k": 102988054,
+        "total_fv_assets_k": 110154883,
+        "l3_fv_change_k": 11301752,
+        "l3_unrealized_gain_k": 9287031,
+        "l3_transfer_from_equity_method_k": 1874849,
+        "l3_transfer_to_l1_k": 1329593,
+        "investor_liab_fvtpl_l3_k": 6059722,
+        "sensitivity_5pct_pbt_k": 2757169,
+        "source": "FY2025 PDF p.329-331; 2026H1 PDF p.72",
+        "l3_share_of_total_fv_pct": 93.49,
+        "l3_share_of_lt_fvtpl_pct": 91.14,
+        "l3_unrealized_share_of_l3_fv_change_pct": 82.17,
+        "total_fv_assets_yi": 1101.55,
+        "total_fv_assets_l3_yi": 1029.88,
+        "lt_fvtpl_l1_yi": 71.67,
+        "lt_fvtpl_l3_yi": 737.15
+      },
+      "2026H1": {
+        "lt_fvtpl_l1_k": 5646419,
+        "lt_fvtpl_l3_k": 79696594,
+        "lt_fvtpl_total_k": 85343013,
+        "st_fvtpl_l3_k": 21505612,
+        "total_fv_assets_l1_k": 5646419,
+        "total_fv_assets_l3_k": 101202206,
+        "total_fv_assets_k": 106848625,
+        "l3_fv_change_k": 8802560,
+        "l3_unrealized_gain_k": 8852459,
+        "l3_transfer_from_equity_method_k": 0,
+        "l3_transfer_to_l1_k": 163411,
+        "investor_liab_fvtpl_l3_k": 6846530,
+        "source": "2026H1 PDF p.71, 74-76",
+        "l3_share_of_total_fv_pct": 94.72,
+        "l3_share_of_lt_fvtpl_pct": 93.38,
+        "l3_unrealized_share_of_l3_fv_change_pct": 100.57,
+        "total_fv_assets_yi": 1068.49,
+        "total_fv_assets_l3_yi": 1012.02,
+        "lt_fvtpl_l1_yi": 56.46,
+        "lt_fvtpl_l3_yi": 796.97
+      }
+    },
+    "module_8d_fvtpl_propping": {
+      "2024FY": {
+        "pure_core_yi": 215.19,
+        "fv_change_fvtpl_yi": 10.51,
+        "other_income_yi": 16.67,
+        "assoc_and_other_gains_yi": 2.67,
+        "non_core_op_total_yi": 29.84,
+        "operating_profit_yi": 245.03,
+        "pure_core_share_of_op_pct": 87.82,
+        "fv_change_share_of_op_pct": 4.29,
+        "non_core_share_of_op_pct": 12.18,
+        "fv_to_pure_core_x": 0.05
+      },
+      "2025H1": {
+        "pure_core_yi": 188.97,
+        "fv_change_fvtpl_yi": 61.91,
+        "other_income_yi": 4.61,
+        "assoc_and_other_gains_yi": 10.14,
+        "non_core_op_total_yi": 76.65,
+        "operating_profit_yi": 265.62,
+        "pure_core_share_of_op_pct": 71.14,
+        "fv_change_share_of_op_pct": 23.31,
+        "non_core_share_of_op_pct": 28.86,
+        "fv_to_pure_core_x": 0.33
+      },
+      "2025_9M": {
+        "pure_core_yi": 256.16,
+        "fv_change_fvtpl_yi": 116.74,
+        "other_income_yi": 21.48,
+        "assoc_and_other_gains_yi": 22.35,
+        "non_core_op_total_yi": 160.57,
+        "operating_profit_yi": 416.72,
+        "pure_core_share_of_op_pct": 61.47,
+        "fv_change_share_of_op_pct": 28.01,
+        "non_core_share_of_op_pct": 38.53,
+        "fv_to_pure_core_x": 0.46
+      },
+      "2025FY": {
+        "pure_core_yi": 288.06,
+        "fv_change_fvtpl_yi": 133.12,
+        "other_income_yi": 27.37,
+        "assoc_and_other_gains_yi": 30.46,
+        "non_core_op_total_yi": 190.95,
+        "operating_profit_yi": 479.01,
+        "pure_core_share_of_op_pct": 60.14,
+        "fv_change_share_of_op_pct": 27.79,
+        "non_core_share_of_op_pct": 39.86,
+        "fv_to_pure_core_x": 0.46
+      },
+      "2026H1": {
+        "pure_core_yi": 51.96,
+        "fv_change_fvtpl_yi": 73.06,
+        "other_income_yi": 32.45,
+        "assoc_and_other_gains_yi": 4.35,
+        "non_core_op_total_yi": 109.86,
+        "operating_profit_yi": 161.83,
+        "pure_core_share_of_op_pct": 32.11,
+        "fv_change_share_of_op_pct": 45.15,
+        "non_core_share_of_op_pct": 67.89,
+        "fv_to_pure_core_x": 1.41
+      },
+      "2026_9M": {
+        "pure_core_yi": 73.33,
+        "fv_change_fvtpl_yi": 109.81,
+        "other_income_yi": 38.35,
+        "assoc_and_other_gains_yi": 6.06,
+        "non_core_op_total_yi": 154.22,
+        "operating_profit_yi": 227.55,
+        "pure_core_share_of_op_pct": 32.22,
+        "fv_change_share_of_op_pct": 48.26,
+        "non_core_share_of_op_pct": 67.78,
+        "fv_to_pure_core_x": 1.5
+      },
+      "2026Q2_standalone": {
+        "pure_core_yi": 22.47,
+        "fv_change_fvtpl_yi": 64.58,
+        "other_income_yi": 21.6,
+        "assoc_and_other_gains_yi": 0.05,
+        "non_core_op_total_yi": 86.23,
+        "operating_profit_yi": 108.7,
+        "pure_core_share_of_op_pct": 20.68,
+        "fv_change_share_of_op_pct": 59.41,
+        "non_core_share_of_op_pct": 79.32,
+        "fv_to_pure_core_x": 2.87
+      },
+      "2026Q3_standalone": {
+        "pure_core_yi": 21.36,
+        "fv_change_fvtpl_yi": 36.75,
+        "other_income_yi": 5.9,
+        "assoc_and_other_gains_yi": 1.71,
+        "non_core_op_total_yi": 44.36,
+        "operating_profit_yi": 65.72,
+        "pure_core_share_of_op_pct": 32.51,
+        "fv_change_share_of_op_pct": 55.92,
+        "non_core_share_of_op_pct": 67.49,
+        "fv_to_pure_core_x": 1.72
+      },
+      "2026Q3_TTM": {
+        "pure_core_yi": 105.23,
+        "fv_change_fvtpl_yi": 126.19,
+        "other_income_yi": 44.24,
+        "assoc_and_other_gains_yi": 14.17,
+        "non_core_op_total_yi": 184.6,
+        "operating_profit_yi": 289.83,
+        "pure_core_share_of_op_pct": 36.31,
+        "fv_change_share_of_op_pct": 43.54,
+        "non_core_share_of_op_pct": 63.69,
+        "fv_to_pure_core_x": 1.2
+      }
+    },
+    "module_8d_ecosystem_portfolio_q3": {
+      "ordinary_shares_yi": 250.2,
+      "preferred_shares_yi": 392.29,
+      "wealth_management_yi": 197.87,
+      "other_pe_funds_yi": 65.59,
+      "fvtpl_lt_total_yi": 905.96,
+      "fvtpl_eq_pref_pe_ex_wm_yi": 708.09,
+      "equity_method_associates_yi": 66.61,
+      "total_strategic_eco_inv_yi": 774.7,
+      "total_strategic_eco_share_of_assets_pct": 14.51,
+      "total_eco_and_wm_fvtpl_plus_assoc_yi": 972.57,
+      "q3_5pct_price_shock_yi": 32.12,
+      "q3_5pct_shock_vs_9m26_pbt_pct": 14.67,
+      "fy25_5pct_shock_vs_fy25_pbt_pct": 5.55,
+      "companies_invested_count_q3": 420,
+      "mda_reported_carrying_val_yi": 973.0,
+      "q3_disposal_net_gain_after_tax_yi": 7.0,
+      "source": "2026Q3 PDF p.30, p.34, p.42; FY2025 PDF p.331, p.349"
+    },
+    "module_8f_liabilities_3way": {
+      "2024FY": {
+        "total_liabilities_yi": 2139.5,
+        "cat1_true_debt_narrow_yi": 360.11,
+        "cat1_borrowings_ex_cb_yi": 252.43,
+        "cat1_convertible_bonds_yi": 53.6,
+        "cat1_lease_liabilities_yi": 54.08,
+        "cat1_intangible_deferred_payables_yi": 38.61,
+        "cat1_investor_liabilities_total_yi": 124.46,
+        "cat1_true_debt_broad_yi": 523.18,
+        "cat1_broad_share_of_liab_pct": 24.45,
+        "cat1_broad_share_of_assets_pct": 12.98,
+        "cat2_operating_interest_free_yi": 1495.8,
+        "cat2_share_of_liab_pct": 69.91,
+        "cat3_provisions_warranty_yi": 86.97,
+        "cat3_dtl_yi": 12.82,
+        "cat3_deferred_revenue_yi": 20.73,
+        "cat3_total_yi": 120.52,
+        "cat3_share_of_liab_pct": 5.63
+      },
+      "2025FY": {
+        "total_liabilities_yi": 2417.73,
+        "cat1_true_debt_narrow_yi": 418.38,
+        "cat1_borrowings_ex_cb_yi": 310.03,
+        "cat1_convertible_bonds_yi": 51.21,
+        "cat1_lease_liabilities_yi": 57.14,
+        "cat1_intangible_deferred_payables_yi": 28.04,
+        "cat1_investor_liabilities_total_yi": 139.07,
+        "cat1_investor_liabilities_nc_yi": 127.73,
+        "cat1_investor_liabilities_ac_yi": 78.47,
+        "cat1_investor_liabilities_fvtpl_yi": 60.6,
+        "cat1_true_debt_broad_yi": 585.48,
+        "cat1_broad_share_of_liab_pct": 24.22,
+        "cat1_broad_share_of_assets_pct": 11.52,
+        "cat2_operating_interest_free_yi": 1675.03,
+        "cat2_share_of_liab_pct": 69.28,
+        "cat3_provisions_warranty_yi": 108.82,
+        "cat3_provisions_current_yi": 72.3,
+        "cat3_provisions_non_current_yi": 36.52,
+        "cat3_dtl_yi": 24.01,
+        "cat3_dtl_fvtpl_gross_yi": 23.06,
+        "cat3_dtl_fvtpl_share_of_gross_dtl_pct": 63.8,
+        "cat3_deferred_revenue_yi": 24.39,
+        "cat3_total_yi": 157.22,
+        "cat3_share_of_liab_pct": 6.5
+      },
+      "2026H1": {
+        "total_liabilities_yi": 2462.21,
+        "cat1_true_debt_narrow_yi": 443.18,
+        "cat1_borrowings_ex_cb_yi": 341.99,
+        "cat1_convertible_bonds_yi": 50.78,
+        "cat1_lease_liabilities_yi": 50.41,
+        "cat1_intangible_deferred_payables_yi": 50.75,
+        "cat1_investor_liabilities_nc_yi": 142.32,
+        "cat1_investor_liabilities_fvtpl_yi": 68.47,
+        "cat1_true_debt_broad_yi": 636.24,
+        "cat1_broad_share_of_liab_pct": 25.84,
+        "cat1_broad_share_of_assets_pct": 12.33,
+        "cat2_operating_interest_free_yi": 1652.16,
+        "cat2_share_of_liab_pct": 67.1,
+        "cat3_provisions_warranty_yi": 116.85,
+        "cat3_dtl_yi": 28.22,
+        "cat3_deferred_revenue_yi": 28.74,
+        "cat3_total_yi": 173.81,
+        "cat3_share_of_liab_pct": 7.06
+      },
+      "2026Q3": {
+        "total_liabilities_yi": 2616.17,
+        "borrowings_ex_cb_yi": 403.74,
+        "convertible_bonds_yi": 50.8,
+        "borrowings_total_reported_yi": 454.54,
+        "est_ibd_incl_h1_lease_yi": 504.94,
+        "est_ibd_incl_h1_lease_to_assets_pct": 9.46,
+        "est_broad_debt_h1_base_yi": 698.01,
+        "est_broad_debt_incl_q3_fund_fv_yi": 728.78,
+        "est_broad_debt_incl_q3_fund_fv_to_assets_pct": 13.65,
+        "accounts_payable_yi": 1135.89,
+        "accounts_payable_share_of_liab_pct": 43.42,
+        "contract_liabilities_yi": 181.08,
+        "contract_liabilities_share_of_liab_pct": 6.92,
+        "other_payables_yi": 395.32,
+        "other_nc_liab_yi": 261.61,
+        "other_nc_liab_qoq_change_yi": 20.14,
+        "provisions_total_yi": 119.7,
+        "provisions_current_yi": 83.87,
+        "provisions_non_current_yi": 35.83,
+        "dtl_yi": 28.47,
+        "tax_payable_yi": 39.55,
+        "cash_stress_test": {
+          "bs_broad_cash_yi": 2051.65,
+          "mda_cash_reserve_yi": 1969.0,
+          "caliber_diff_yi": 82.65,
+          "restricted_cash_yi": 42.34,
+          "india_restricted_cash_yi": 34.61,
+          "india_share_of_restricted_pct": 81.73,
+          "free_broad_cash_bs_yi": 2009.31,
+          "free_broad_cash_mda_yi": 1926.66,
+          "net_free_cash_bs_vs_borrowings_yi": 1554.77,
+          "net_free_cash_mda_vs_borrowings_yi": 1472.12,
+          "net_free_cash_mda_vs_est_broad_debt_yi": 1197.88,
+          "unrestricted_cash_to_st_borrowings_x": 2.19,
+          "cash_plus_st_td_to_st_borrowings_x": 5.41,
+          "mainland_cash_controlled_fy25_yi": 1126.62,
+          "mainland_cash_share_of_fy25_cash_td_rc_pct": 64.43
+        }
+      }
+    },
+    "module_8f_fund_finance_impact": {
+      "2024FY": {
+        "finance_income_yi": 38.36,
+        "finance_cost_total_yi": 2.12,
+        "interest_expense_true_yi": 13.32,
+        "fund_investor_loss_or_gain_yi": -11.2,
+        "net_finance_income_yi": 36.24
+      },
+      "2025FY": {
+        "finance_income_yi": 53.81,
+        "finance_cost_total_yi": 36.35,
+        "interest_expense_true_yi": 12.66,
+        "fund_investor_loss_or_gain_yi": 23.69,
+        "fund_share_of_fin_cost_pct": 65.18,
+        "net_finance_income_yi": 17.46
+      },
+      "2026H1": {
+        "finance_income_yi": 25.66,
+        "finance_cost_total_yi": 14.55,
+        "interest_expense_true_yi": 6.39,
+        "fund_investor_loss_or_gain_yi": 8.16,
+        "fund_share_of_fin_cost_pct": 56.1,
+        "net_finance_income_yi": 11.11
+      },
+      "2026Q3_standalone": {
+        "finance_income_yi": 11.99,
+        "finance_cost_total_yi": 31.71,
+        "fund_investor_fv_change_non_ifrs_yi": 30.77,
+        "implied_other_fin_cost_yi": 0.95,
+        "fund_non_ifrs_share_of_fin_cost_pct": 97.02,
+        "net_finance_income_yi": -19.73
+      },
+      "2026_9M": {
+        "finance_income_yi": 37.65,
+        "finance_cost_total_yi": 46.26,
+        "fund_investor_fv_change_non_ifrs_yi": 42.33,
+        "implied_other_fin_cost_yi": 3.93,
+        "fund_non_ifrs_share_of_fin_cost_pct": 91.51,
+        "net_finance_income_yi": -8.61
+      }
+    },
+    "module_8g_ppe_age_and_capex_da": {
+      "2024FY": {
+        "total_cost_k": 23337218,
+        "cip_k": 4121183,
+        "depreciable_cost_k": 19216035,
+        "accum_dep_k": 5249635,
+        "depreciable_net_k": 13966400,
+        "ppe_dep_expense_k": 1640588,
+        "factory_equip_cost_k": 5852772,
+        "factory_equip_accum_dep_k": 536159,
+        "factory_equip_net_k": 5316613,
+        "total_da_k": 6318269,
+        "capex_cash_k": 7297307,
+        "capex_mda_k": 10480200,
+        "annualize_mult": 1.0,
+        "depreciable_net_to_cost_pct": 72.68,
+        "depreciable_accum_dep_pct": 27.32,
+        "factory_equip_net_to_cost_pct": 90.84,
+        "cip_to_fixed_assets_net_pct": 29.51,
+        "est_remaining_life_years": 8.51,
+        "est_useful_life_years": 11.71,
+        "total_da_yi": 63.18,
+        "capex_cash_to_da_x": 1.15,
+        "capex_mda_to_da_x": 1.66
+      },
+      "2025FY": {
+        "total_cost_k": 35686091,
+        "cip_k": 6911904,
+        "depreciable_cost_k": 28774187,
+        "accum_dep_k": 7735798,
+        "depreciable_net_k": 21038389,
+        "ppe_dep_expense_k": 2680260,
+        "factory_equip_cost_k": 11233016,
+        "factory_equip_accum_dep_k": 1210628,
+        "factory_equip_net_k": 10022388,
+        "total_da_k": 8756747,
+        "capex_cash_k": 12769155,
+        "capex_mda_k": 18157000,
+        "annualize_mult": 1.0,
+        "depreciable_net_to_cost_pct": 73.12,
+        "depreciable_accum_dep_pct": 26.88,
+        "factory_equip_net_to_cost_pct": 89.22,
+        "cip_to_fixed_assets_net_pct": 32.85,
+        "est_remaining_life_years": 7.85,
+        "est_useful_life_years": 10.74,
+        "total_da_yi": 87.57,
+        "capex_cash_to_da_x": 1.46,
+        "capex_mda_to_da_x": 2.07
+      },
+      "2026H1": {
+        "total_cost_k": 38632337,
+        "cip_k": 8364473,
+        "depreciable_cost_k": 30267864,
+        "accum_dep_k": 9555204,
+        "depreciable_net_k": 20712660,
+        "ppe_dep_expense_k": 1898692,
+        "factory_equip_cost_k": 11443589,
+        "factory_equip_accum_dep_k": 1668581,
+        "factory_equip_net_k": 9775008,
+        "total_da_k": 4985901,
+        "capex_cash_k": 3773539,
+        "capex_mda_k": 6894600,
+        "annualize_mult": 2.0,
+        "depreciable_net_to_cost_pct": 68.43,
+        "depreciable_accum_dep_pct": 31.57,
+        "factory_equip_net_to_cost_pct": 85.42,
+        "cip_to_fixed_assets_net_pct": 40.38,
+        "est_remaining_life_years": 5.45,
+        "est_useful_life_years": 7.97,
+        "total_da_yi": 49.86,
+        "capex_cash_to_da_x": 0.76,
+        "capex_mda_to_da_x": 1.38
+      },
+      "2026_9M": {
+        "total_da_yi": 76.92,
+        "dep_yi": 49.16,
+        "amort_yi": 27.75,
+        "capex_mda_yi": 104.75,
+        "capex_mda_to_da_x": 1.36,
+        "source": "2026Q3 PDF p.29, p.40; 2026H1 PDF p.29"
+      },
+      "2026Q3_standalone": {
+        "total_da_yi": 27.06,
+        "dep_yi": 17.6,
+        "amort_yi": 9.46,
+        "capex_mda_yi": 35.81,
+        "capex_mda_ev_share_pct": 63.54,
+        "capex_mda_to_da_x": 1.32,
+        "source": "2026Q3 PDF p.29, p.40"
+      }
+    },
+    "module_8g_inventory_forensic": {
+      "raw_materials_26q3_vs_25fy_pct": 145.69,
+      "raw_materials_26q3_vs_26h1_pct": 30.14,
+      "raw_materials_26q3_vs_24fy_pct": 311.29,
+      "raw_materials_26q3_abs_add_vs_25fy_yi": 349.29,
+      "finished_goods_26q3_vs_25fy_pct": -16.39,
+      "finished_goods_26q3_vs_26h1_pct": 26.29,
+      "phone_aiot_inv_26q3_vs_25fy_pct": 31.14,
+      "ev_inv_26q3_vs_25fy_pct": 64.79,
+      "impairment_provision_expense_9m26_yi": 60.25,
+      "impairment_provision_expense_9m25_yi": 47.1,
+      "impairment_provision_expense_9m_yoy_pct": 27.93,
+      "impairment_writeoff_transfer_9m26_yi": 64.86,
+      "impairment_writeoff_transfer_9m25_yi": 45.07,
+      "impairment_writeoff_9m_yoy_pct": 43.91,
+      "impairment_expense_share_of_cogs_9m26_pct": 2.41,
+      "impairment_expense_share_of_cogs_9m25_pct": 1.79,
+      "impairment_expense_share_of_cogs_25fy_pct": 1.93
+    },
+    "module_8h_ar_ageing_forensic": {
+      "2024FY": {
+        "gross_yi": 151.31,
+        "net_yi": 145.89,
+        "within_6m_share_pct": 89.25,
+        "over_6m_yi": 16.27,
+        "over_6m_share_pct": 10.75,
+        "over_1y_yi": 11.0,
+        "over_1y_share_pct": 7.27,
+        "ecl_yi": 5.42,
+        "ecl_rate_pct": 3.58,
+        "ecl_cover_over_6m_pct": 33.33
+      },
+      "2025FY": {
+        "gross_yi": 155.49,
+        "net_yi": 152.4,
+        "within_6m_share_pct": 88.56,
+        "over_6m_yi": 17.79,
+        "over_6m_share_pct": 11.44,
+        "over_1y_yi": 6.62,
+        "over_1y_share_pct": 4.25,
+        "ecl_yi": 3.09,
+        "ecl_rate_pct": 1.99,
+        "ecl_cover_over_6m_pct": 17.37
+      },
+      "2026H1": {
+        "gross_yi": 201.06,
+        "net_yi": 197.73,
+        "within_6m_share_pct": 92.12,
+        "over_6m_yi": 15.85,
+        "over_6m_share_pct": 7.88,
+        "over_1y_yi": 7.31,
+        "over_1y_share_pct": 3.63,
+        "ecl_yi": 3.33,
+        "ecl_rate_pct": 1.66,
+        "ecl_cover_over_6m_pct": 21.0
+      },
+      "2026Q3": {
+        "gross_yi": 194.59,
+        "net_yi": 190.89,
+        "within_6m_share_pct": 88.92,
+        "over_6m_yi": 21.56,
+        "over_6m_share_pct": 11.08,
+        "over_1y_yi": 8.21,
+        "over_1y_share_pct": 4.22,
+        "ecl_yi": 3.71,
+        "ecl_rate_pct": 1.9,
+        "ecl_cover_over_6m_pct": 17.19
+      }
+    },
+    "module_8h_prepayments_other_ar": {
+      "2024FY_net_yi": 291.0,
+      "2025FY_net_yi": 337.26,
+      "2026H1_net_yi": 341.68,
+      "2026Q3_net_yi": 466.86,
+      "q3_vs_h1_jump_yi": 125.19,
+      "q3_vs_h1_jump_pct": 36.64,
+      "q3_vs_fy25_jump_yi": 129.6,
+      "q3_vs_fy25_jump_pct": 38.43,
+      "2026H1_breakdown": {
+        "vat_recoverable_yi": 112.78,
+        "vat_share_pct": 32.81,
+        "outsourcing_raw_materials_yi": 87.17,
+        "outsourcing_share_pct": 25.36,
+        "prepaid_expenses_yi": 60.99,
+        "prepaid_expenses_share_pct": 17.75,
+        "prepaid_expenses_vs_fy25_pct": 59.26,
+        "prepayments_to_suppliers_yi": 45.36,
+        "prepayments_to_suppliers_share_pct": 13.2,
+        "associates_prepay_other_ar_yi": 45.95,
+        "associates_share_of_net_pct": 13.45,
+        "associates_vs_fy25_pct": 78.73,
+        "ecl_allowance_yi": 2.02,
+        "ecl_rate_pct": 0.59,
+        "source": "2026H1 PDF p.95, p.118"
+      }
+    },
+    "module_8h_warranty_3way": {
+      "2024FY": {
+        "bs_current_yi": 70.02,
+        "bs_non_current_yi": 16.95,
+        "bs_total_yi": 86.97,
+        "is_expense_yi": 44.47,
+        "is_expense_pct_of_rev": 1.22,
+        "cf_provision_increase_yi": 12.43,
+        "implied_cash_settled_yi": 32.04,
+        "expense_to_settled_x": 1.39
+      },
+      "2025FY": {
+        "bs_current_yi": 72.3,
+        "bs_non_current_yi": 36.52,
+        "bs_total_yi": 108.82,
+        "bs_net_change_yi": 21.85,
+        "cf_provision_increase_yi": 21.85,
+        "bs_vs_cf_diff_k": 0,
+        "is_expense_yi": 57.75,
+        "is_expense_pct_of_rev": 1.26,
+        "implied_cash_settled_yi": 35.89,
+        "expense_to_settled_x": 1.61
+      },
+      "2026H1": {
+        "bs_current_yi": 82.42,
+        "bs_non_current_yi": 34.43,
+        "bs_total_yi": 116.85,
+        "bs_net_change_vs_fy25_yi": 8.03,
+        "is_expense_yi": 22.91,
+        "is_expense_pct_of_rev": 1.1,
+        "implied_cash_settled_yi": 14.88,
+        "expense_to_settled_x": 1.54
+      },
+      "2026_9M": {
+        "bs_current_yi": 83.87,
+        "bs_non_current_yi": 35.83,
+        "bs_total_yi": 119.7,
+        "bs_net_change_vs_fy25_yi": 10.88,
+        "is_expense_yi": 36.31,
+        "is_expense_pct_of_rev": 1.15,
+        "implied_cash_settled_yi": 25.43,
+        "expense_to_settled_x": 1.43,
+        "non_current_growth_26q3_vs_24fy_pct": 111.37
+      }
+    },
+    "module_8i_sbc_forensic": {
+      "2024FY": {
+        "sbc_yi": 37.62,
+        "sbc_share_of_rev_pct": 1.03,
+        "sbc_share_of_npp_pct": 15.9,
+        "sbc_share_of_pure_core_pct": 17.48,
+        "non_ifrs_yi": 272.35,
+        "non_ifrs_ex_sbc_yi": 234.73,
+        "fcf_yi": 319.98,
+        "fcf_after_sbc_yi": 282.36
+      },
+      "2025FY": {
+        "sbc_yi": 53.65,
+        "sbc_share_of_rev_pct": 1.17,
+        "sbc_share_of_npp_pct": 12.88,
+        "sbc_share_of_pure_core_pct": 18.62,
+        "non_ifrs_yi": 391.66,
+        "non_ifrs_ex_sbc_yi": 338.01,
+        "fcf_yi": 213.73,
+        "fcf_after_sbc_yi": 160.08
+      },
+      "2026H1": {
+        "sbc_yi": 23.21,
+        "sbc_share_of_rev_pct": 1.12,
+        "sbc_share_of_npp_pct": 16.36,
+        "sbc_share_of_pure_core_pct": 44.67,
+        "non_ifrs_yi": 122.91,
+        "non_ifrs_ex_sbc_yi": 99.7,
+        "fcf_yi": -17.23,
+        "fcf_after_sbc_yi": -40.44
+      },
+      "2026_9M": {
+        "sbc_yi": 32.39,
+        "sbc_share_of_rev_pct": 1.03,
+        "sbc_share_of_npp_pct": 17.93,
+        "sbc_share_of_pure_core_pct": 44.17,
+        "non_ifrs_yi": 171.75,
+        "non_ifrs_ex_sbc_yi": 139.36,
+        "fcf_yi": -314.6,
+        "fcf_after_sbc_yi": -346.99
+      },
+      "2026Q3_standalone": {
+        "sbc_yi": 9.18,
+        "sbc_share_of_rev_pct": 0.86,
+        "sbc_share_of_npp_pct": 23.69,
+        "sbc_share_of_pure_core_pct": 42.97,
+        "non_ifrs_yi": 48.84,
+        "non_ifrs_ex_sbc_yi": 39.66,
+        "fcf_yi": null,
+        "fcf_after_sbc_yi": null
+      },
+      "2026Q3_TTM": {
+        "sbc_yi": 46.69,
+        "sbc_share_of_rev_pct": 1.08,
+        "sbc_share_of_npp_pct": 18.98,
+        "sbc_share_of_pure_core_pct": 44.37,
+        "non_ifrs_yi": 235.24,
+        "non_ifrs_ex_sbc_yi": 188.55,
+        "fcf_yi": null,
+        "fcf_after_sbc_yi": null
+      }
+    },
+    "module_8i_sbc_overhang": {
+      "pre_ipo_options_m": 129.5,
+      "plan_2018_options_m": 115.7,
+      "rsu_2018_m": 131.91,
+      "rsu_2023_m": 422.76,
+      "total_parent_overhang_m": 799.88,
+      "overhang_pct_of_26h1_shares": 3.1,
+      "hk_subsidiary_options_m": 461.18,
+      "rsu_grant_date_fv_hkd_yi": 153.1,
+      "avg_2026_buyback_price_hkd": 30.37,
+      "overhang_intrinsic_at_buyback_avg_hkd_yi": 212.19,
+      "q3_diluted_vs_basic_dilution_pct": 2.11,
+      "m9_diluted_vs_basic_dilution_pct": 2.56,
+      "q3_basic_shares_yoy_chg_pct": -1.04,
+      "q3_diluted_shares_yoy_chg_pct": -2.5,
+      "buyback_shares_2026_to_nov19_m": 431.54,
+      "cancelled_b_shares_2026_to_nov19_m": 535.99,
+      "new_rsu_granted_26h1_m": 79.19,
+      "buyback_to_new_grant_ratio_h1_x": 4.44,
+      "source": "2026H1 PDF p.106-111; 2026Q3 PDF p.41, p.45-46"
+    },
+    "module_8_roce_rote_rd_restatement": {
+      "2025FY": {
+        "roe_parent_pct": 18.31,
+        "rote_ex_all_intangibles_pct": 18.99,
+        "tangible_equity_end_yi": 2578.99,
+        "goodwill_to_equity_pct": 0.64,
+        "roce_accounting_op_pct": 17.96,
+        "roce_accounting_core_pct": 10.8,
+        "pure_op_capital_start_yi": 419.04,
+        "pure_op_capital_end_yi": 606.69,
+        "pure_op_roce_pct": 56.17,
+        "rd_cap_restatement_2y_exact": {
+          "rd_2024_yi": 240.5,
+          "rd_2025_yi": 331.32,
+          "rd_implied_amort_2y_yi": 285.91,
+          "rd_core_ebit_lift_2y_yi": 45.41,
+          "rd_unamortized_asset_2y_yi": 165.66,
+          "pure_core_rd_adj_2y_yi": 333.47,
+          "pure_op_roce_rd_adj_2y_pct": 49.15
+        }
+      },
+      "2026Q3_TTM": {
+        "roe_parent_pct": 9.14,
+        "rote_ex_all_intangibles_pct": 9.48,
+        "tangible_equity_end_yi": 2614.44,
+        "goodwill_to_equity_pct": 0.62,
+        "roce_accounting_op_pct": 9.19,
+        "roce_accounting_core_pct": 3.34,
+        "pure_op_capital_start_yi": 606.69,
+        "pure_op_capital_end_yi": 1060.13,
+        "pure_op_roce_pct": 12.63,
+        "rd_cap_restatement_3y": {
+          "rd_curr_yi": 370.26,
+          "rd_implied_amort_yi": 314.03,
+          "rd_core_ebit_lift_yi": 56.23,
+          "rd_unamortized_asset_yi": 357.28,
+          "pure_core_rd_adj_yi": 161.46,
+          "pure_op_roce_rd_adj_pct": 13.56
+        }
+      }
+    },
+    "module_8_accruals": {
+      "2024FY": {
+        "net_profit_yi": 235.78,
+        "ocf_yi": 392.95,
+        "total_accruals_yi": -157.17,
+        "accruals_to_ending_assets_pct": -3.9
+      },
+      "2025FY": {
+        "net_profit_yi": 415.66,
+        "ocf_yi": 341.42,
+        "total_accruals_yi": 74.24,
+        "accruals_to_avg_assets_pct": 1.63
+      },
+      "2026H1": {
+        "net_profit_yi": 141.98,
+        "ocf_yi": 20.5,
+        "total_accruals_yi": 121.48,
+        "accruals_to_avg_assets_pct": 2.37
+      },
+      "2026_9M": {
+        "net_profit_yi": 180.74,
+        "ocf_yi": -209.84,
+        "total_accruals_yi": 390.58,
+        "accruals_to_avg_assets_pct": 7.5
+      },
+      "2026Q3_TTM": {
+        "net_profit_yi": 246.18,
+        "ocf_yi": -203.7,
+        "total_accruals_yi": 449.88,
+        "accruals_to_avg_assets_pct": 8.63
+      }
+    },
+    "unit_economics": {
+      "smartphone_25q3_vs_26q3": {
+        "shipments_25q3_m": 43.3,
+        "shipments_26q3_m": 30.7,
+        "shipments_yoy_pct": -29.1,
+        "asp_25q3_yuan": 1062.8,
+        "asp_26q3_yuan": 1486.1,
+        "asp_yoy_pct": 39.83,
+        "gm_25q3_pct": 11.08,
+        "gm_26q3_pct": 9.18,
+        "gp_per_unit_25q3_yuan": 117.7,
+        "gp_per_unit_26q3_yuan": 136.2,
+        "gp_per_unit_yoy_pct": 15.75,
+        "cost_per_unit_25q3_yuan": 944.0,
+        "cost_per_unit_26q3_yuan": 1348.4,
+        "cost_per_unit_yoy_pct": 42.85
+      },
+      "ev_25fy_vs_26q3": {
+        "asp_25fy_yuan": 251171,
+        "asp_26h1_yuan": 231848,
+        "asp_26q3_implied_yuan": 224808,
+        "asp_26q3_vs_25fy_pct": -10.5,
+        "gm_25q3_pct": 25.45,
+        "gm_25fy_pct": 24.29,
+        "gm_26h1_pct": 19.63,
+        "gm_26q3_pct": 19.2,
+        "op_loss_26h1_yi": -57.0,
+        "op_loss_26q3_yi": -34.0,
+        "op_loss_9m26_yi": -91.0,
+        "opex_25q3_yi": 67.0,
+        "opex_26q2_yi": 74.0,
+        "opex_26q3_yi": 80.0,
+        "opex_26q3_yoy_pct": 19.4,
+        "opex_26q3_qoq_pct": 8.11,
+        "ev_gp_per_vehicle_26q3_approx_yuan": 45408.0,
+        "ev_op_loss_per_vehicle_26q3_yuan": -33672.0
+      }
+    },
+    "parent_vs_consolidated_forensic": {
+      "2025FY": {
+        "parent_total_assets_yi": 1059.71,
+        "parent_prepay_other_ar_yi": 555.84,
+        "parent_prepay_share_of_parent_assets_pct": 52.45,
+        "parent_prepay_yoy_pct": 142.96,
+        "parent_inv_subsidiaries_yi": 482.73,
+        "parent_cash_yi": 15.49,
+        "parent_cash_share_of_cons_monetary_pct": 4.92,
+        "parent_accumulated_losses_yi": -107.67,
+        "parent_share_premium_yi": 1018.97,
+        "parent_placing_2025_yi": 392.26,
+        "parent_net_profit_yi": 3.4,
+        "cons_net_profit_parent_yi": 416.43,
+        "cons_to_parent_assets_x": 4.79,
+        "control_leverage_x": 9.33,
+        "source": "FY2025 PDF p.404-405"
+      }
+    },
+    "wvr_governance": {
+      "2026H1_total_shares_ex_treasury_m": 25785.37,
+      "leijun_class_a_m": 4001.96,
+      "leijun_class_b_m": 2054.82,
+      "leijun_economic_stake_pct": 23.49,
+      "leijun_class_a_only_voting_pct": 60.84,
+      "leijun_total_voting_pct": 63.96,
+      "leijun_vote_to_econ_wedge_x": 2.72,
+      "linbin_class_a_m": 441.65,
+      "linbin_economic_stake_pct": 9.04,
+      "linbin_total_voting_pct": 9.58,
+      "wvr_combined_total_voting_pct": 73.55,
+      "a_to_b_conversions_2026_to_nov19_m": 92.36,
+      "a_to_b_leijun_m": 83.18,
+      "a_to_b_linbin_m": 9.18,
+      "source": "2026H1 PDF p.35-37, p.49; 2026Q3 PDF p.45-46"
+    },
+    "related_party_forensic": {
+      "2024FY_purchases_from_assoc_yi": 437.24,
+      "2024FY_purchases_share_of_cogs_pct": 15.11,
+      "2025FY_purchases_from_assoc_yi": 359.78,
+      "2025FY_purchases_share_of_cogs_pct": 10.12,
+      "2025H1_purchases_from_assoc_yi": 218.06,
+      "2025H1_purchases_share_of_cogs_pct": 12.41,
+      "2026H1_purchases_from_assoc_yi": 70.92,
+      "2026H1_purchases_share_of_cogs_pct": 4.31,
+      "2026H1_purchases_yoy_pct": -67.48,
+      "2026H1_ap_to_assoc_yi": 62.45,
+      "2026H1_prepay_other_ar_assoc_yi": 45.95,
+      "2026H1_ar_assoc_yi": 12.55,
+      "source": "FY2025 PDF p.402; 2026H1 PDF p.117-118"
+    },
+    "other_income_forensic": {
+      "2024FY_yi": 16.67,
+      "2025FY_yi": 27.37,
+      "2025H1_yi": 4.61,
+      "2026H1_yi": 32.45,
+      "2025_9M_yi": 21.48,
+      "2026_9M_yi": 38.35,
+      "2026_9M_yoy_pct": 78.53,
+      "2026_9M_share_of_op_pct": 16.85,
+      "2026_9M_share_of_pbt_pct": 17.51,
+      "2026Q2_yi": 21.6,
+      "2026Q3_yi": 5.9,
+      "2026Q3_yoy_pct": -65.05,
+      "2026Q3_qoq_pct": -72.7
+    },
+    "zhang_5dim_scoring": {
+      "dimensions": {
+        "底子_資產與資本結構": {
+          "max": 25,
+          "score": 21.0,
+          "deductions": -4.0
+        },
+        "面子_盈利規模與純度": {
+          "max": 20,
+          "score": 11.5,
+          "deductions": -8.5
+        },
+        "日子_現金流與營運效率": {
+          "max": 20,
+          "score": 10.5,
+          "deductions": -9.5
+        },
+        "格局_護城河與雙引擎協同": {
+          "max": 20,
+          "score": 16.5,
+          "deductions": -3.5
+        },
+        "風險_減值治理與合規排雷": {
+          "max": 15,
+          "score": 10.5,
+          "deductions": -4.5
+        }
+      },
+      "total_score": 70.0,
+      "rating_suggestion": "B+（厚底子抗逆風，但主業盈利純度與現金流承壓，靜待存貨去化與汽車拐點）"
+    }
+  },
+  "market_valuation": {
+    "as_of_date": "2026-12-22",
+    "fx_rates": {
+      "HKD_per_USD": 7.8334,
+      "CNY_per_USD": 6.707,
+      "CNY_per_HKD": 0.856205,
+      "HKD_per_CNY": 1.167944
+    },
+    "quote_and_shares": {
+      "close_price_hkd": 24.7,
+      "high_52w_yfinance_hkd": 40.62,
+      "high_52w_hkex_hkd": 42.6,
+      "low_52w_hkd": 21.3,
+      "ytd_pct": -36.99,
+      "ret_3m_pct": -5.65,
+      "ret_1y_pct": -37.94,
+      "yahoo_shares_outstanding_trap": 21289640691,
+      "yahoo_implied_shares": 25708838557,
+      "hkex_shares_as_of": "2026-12-11",
+      "hkex_class_a_shares": 4419197866,
+      "hkex_class_b_shares": 21321963691,
+      "hkex_total_basic_shares": 25741161557,
+      "rsu_options_dilutive_q3": 540716000,
+      "total_diluted_shares_core": 26281877557,
+      "cb_otm_potential_shares": 170057698,
+      "total_diluted_shares_incl_cb": 26451935255,
+      "mcap_basic_hkd_yi": 6358.07,
+      "mcap_basic_rmb_yi": 5443.81,
+      "mcap_basic_usd_yi": 811.66,
+      "mcap_diluted_hkd_yi": 6491.62,
+      "mcap_diluted_rmb_yi": 5558.16
+    },
+    "current_multiples": {
+      "denominators_rmb_yi": {
+        "revenue_ttm": 4322.19,
+        "pure_core_profit_pretax_ttm": 105.23,
+        "pure_core_profit_aftertax_ttm": 89.29,
+        "core_profit_incl_fin_ttm": 105.54,
+        "operating_profit_ttm": 289.83,
+        "net_profit_parent_ttm": 246.05,
+        "non_ifrs_net_profit_ttm": 235.24,
+        "equity_parent_26q3": 2722.74,
+        "tangible_equity_26q3": 2705.78
+      },
+      "ev_bridge_rmb_yi": {
+        "mcap_basic": 5443.81,
+        "borrowings_26q3": 454.54,
+        "lease_liabilities_26h1": 50.41,
+        "investor_liabilities_26h1": 142.32,
+        "nci_26q3": 1.2,
+        "broad_cash_and_wm_26q3": 2051.65,
+        "restricted_cash_26q3": 42.34,
+        "unrestricted_broad_cash_26q3": 2009.31,
+        "unrestricted_narrow_cash_26q3": 384.43,
+        "net_cash_broad_excl_inv_liab": 1504.36,
+        "ev_broad_rmb_yi": 3940.65,
+        "ev_broad_incl_inv_liab_rmb_yi": 4082.97,
+        "ev_narrow_rmb_yi": 5565.53
+      },
+      "multiples": {
+        "pe_ttm_gaap_basic": 22.12,
+        "pe_ttm_gaap_diluted": 22.59,
+        "pe_ttm_non_ifrs_basic": 23.14,
+        "pe_ttm_non_ifrs_diluted": 23.63,
+        "pe_core_pretax_basic": 51.73,
+        "pe_core_aftertax_basic": 60.97,
+        "pb_basic": 1.999,
+        "pb_diluted": 2.041,
+        "ptbv_basic": 2.012,
+        "ps_ttm_basic": 1.26,
+        "ev_sales_broad": 0.912,
+        "ev_core_profit_pretax_broad": 37.45,
+        "ev_operating_profit_broad": 13.6,
+        "ev_sales_narrow": 1.288,
+        "ev_core_profit_pretax_narrow": 52.89
+      },
+      "antill_lee_8_1": {
+        "roe_ttm_avg_pct": 9.14,
+        "rote_ttm_avg_pct": 9.2,
+        "rote_ttm_end_pct": 9.09,
+        "rote_non_ifrs_avg_pct": 8.79,
+        "rote_25fy_peak_pct": 18.44,
+        "ptbv_actual_x": 2.012,
+        "theoretical_ptbv_k10_ttm": 0.92,
+        "theoretical_ptbv_k11_ttm": 0.836,
+        "theoretical_ptbv_k10_25fy": 1.844,
+        "theoretical_ptbv_k11_25fy": 1.677
+      }
+    },
+    "historical_5y": {
+      "2021": {
+        "rev_yi": 3283.09,
+        "gm_pct": 17.75,
+        "npp_yi": 193.39,
+        "non_ifrs_yi": 220.39,
+        "eq_parent_yi": 1372.13,
+        "shares_yi": 249.27,
+        "fx_cny_per_hkd": 0.8176,
+        "price_high_hkd": 35.9,
+        "price_low_hkd": 17.5,
+        "price_median_hkd": 25.4,
+        "price_close_hkd": 18.9,
+        "pe_gaap_high": 37.8,
+        "pe_gaap_low": 18.4,
+        "pe_gaap_median": 26.8,
+        "pe_gaap_close": 19.9,
+        "pe_non_ifrs_high": 33.2,
+        "pe_non_ifrs_low": 16.2,
+        "pe_non_ifrs_median": 23.5,
+        "pe_non_ifrs_close": 17.5,
+        "pb_high": 5.33,
+        "pb_low": 2.6,
+        "pb_median": 3.77,
+        "pb_close": 2.81
+      },
+      "2022": {
+        "rev_yi": 2800.44,
+        "gm_pct": 16.99,
+        "npp_yi": 24.74,
+        "non_ifrs_yi": 85.18,
+        "eq_parent_yi": 1436.58,
+        "shares_yi": 248.28,
+        "fx_cny_per_hkd": 0.8933,
+        "price_high_hkd": 19.08,
+        "price_low_hkd": 8.31,
+        "price_median_hkd": 11.7,
+        "price_close_hkd": 10.94,
+        "pe_gaap_high": 171.1,
+        "pe_gaap_low": 74.5,
+        "pe_gaap_median": 104.9,
+        "pe_gaap_close": 98.1,
+        "pe_non_ifrs_high": 49.7,
+        "pe_non_ifrs_low": 21.6,
+        "pe_non_ifrs_median": 30.5,
+        "pe_non_ifrs_close": 28.5,
+        "pb_high": 2.95,
+        "pb_low": 1.28,
+        "pb_median": 1.81,
+        "pb_close": 1.69
+      },
+      "2023": {
+        "rev_yi": 2709.7,
+        "gm_pct": 21.21,
+        "npp_yi": 174.75,
+        "non_ifrs_yi": 192.73,
+        "eq_parent_yi": 1639.95,
+        "shares_yi": 250.41,
+        "fx_cny_per_hkd": 0.9062,
+        "price_high_hkd": 16.98,
+        "price_low_hkd": 9.86,
+        "price_median_hkd": 11.98,
+        "price_close_hkd": 15.6,
+        "pe_gaap_high": 22.0,
+        "pe_gaap_low": 12.8,
+        "pe_gaap_median": 15.6,
+        "pe_gaap_close": 20.3,
+        "pe_non_ifrs_high": 20.0,
+        "pe_non_ifrs_low": 11.6,
+        "pe_non_ifrs_median": 14.1,
+        "pe_non_ifrs_close": 18.4,
+        "pb_high": 2.35,
+        "pb_low": 1.36,
+        "pb_median": 1.66,
+        "pb_close": 2.16
+      },
+      "2024": {
+        "rev_yi": 3659.06,
+        "gm_pct": 20.92,
+        "npp_yi": 236.58,
+        "non_ifrs_yi": 272.35,
+        "eq_parent_yi": 1887.38,
+        "shares_yi": 248.25,
+        "fx_cny_per_hkd": 0.926,
+        "price_high_hkd": 34.95,
+        "price_low_hkd": 11.84,
+        "price_median_hkd": 17.5,
+        "price_close_hkd": 34.65,
+        "pe_gaap_high": 34.0,
+        "pe_gaap_low": 11.5,
+        "pe_gaap_median": 17.0,
+        "pe_gaap_close": 33.7,
+        "pe_non_ifrs_high": 29.5,
+        "pe_non_ifrs_low": 10.0,
+        "pe_non_ifrs_median": 14.8,
+        "pe_non_ifrs_close": 29.2,
+        "pb_high": 4.26,
+        "pb_low": 1.44,
+        "pb_median": 2.13,
+        "pb_close": 4.22
+      },
+      "2025": {
+        "rev_yi": 4572.87,
+        "gm_pct": 22.26,
+        "npp_yi": 416.43,
+        "non_ifrs_yi": 391.66,
+        "eq_parent_yi": 2662.19,
+        "shares_yi": 256.57,
+        "fx_cny_per_hkd": 0.901,
+        "price_high_hkd": 61.45,
+        "price_low_hkd": 32.2,
+        "price_median_hkd": 51.35,
+        "price_close_hkd": 39.2,
+        "pe_gaap_high": 34.1,
+        "pe_gaap_low": 17.9,
+        "pe_gaap_median": 28.5,
+        "pe_gaap_close": 21.8,
+        "pe_non_ifrs_high": 36.3,
+        "pe_non_ifrs_low": 19.0,
+        "pe_non_ifrs_median": 30.3,
+        "pe_non_ifrs_close": 23.1,
+        "pb_high": 5.34,
+        "pb_low": 2.8,
+        "pb_median": 4.46,
+        "pb_close": 3.4
+      },
+      "2026_TTM": {
+        "rev_yi": 4322.19,
+        "gm_pct": 20.68,
+        "npp_yi": 246.05,
+        "non_ifrs_yi": 235.24,
+        "eq_parent_yi": 2722.74,
+        "shares_yi": 257.41,
+        "fx_cny_per_hkd": 0.8562,
+        "price_high_hkd": 40.6,
+        "price_low_hkd": 21.3,
+        "price_median_hkd": 28.4,
+        "price_close_hkd": 24.7,
+        "pe_gaap_high": 36.4,
+        "pe_gaap_low": 19.1,
+        "pe_gaap_median": 25.4,
+        "pe_gaap_close": 22.1,
+        "pe_non_ifrs_high": 38.0,
+        "pe_non_ifrs_low": 20.0,
+        "pe_non_ifrs_median": 26.6,
+        "pe_non_ifrs_close": 23.1,
+        "pb_high": 3.29,
+        "pb_low": 1.72,
+        "pb_median": 2.3,
+        "pb_close": 2.0
+      }
+    },
+    "peers": [
+      {
+        "symbol": "01810.HK",
+        "name": "小米集團－Ｗ",
+        "sector": "消費電子×AIoT＋新能源車",
+        "close_price": "HK$24.70",
+        "mcap_usd_b": 81.2,
+        "pe_ttm": 22.1,
+        "pe_forward": 17.33,
+        "pb": 2.0,
+        "gm_pct": 20.7,
+        "nm_pct": 5.7,
+        "roe_pct": 9.1,
+        "div_yield_pct": 0.0
+      },
+      {
+        "symbol": "AAPL",
+        "name": "Apple Inc.",
+        "sector": "消費電子生態龍頭",
+        "close_price": "US$342.01",
+        "mcap_usd_b": 4970.2,
+        "pe_ttm": 37.0,
+        "pe_forward": 32.4,
+        "pb": 44.34,
+        "gm_pct": 48.8,
+        "nm_pct": 27.6,
+        "roe_pct": 142.3,
+        "div_yield_pct": 0.31
+      },
+      {
+        "symbol": "00992.HK",
+        "name": "聯想集團",
+        "sector": "PC/AI伺服器與智能設備",
+        "close_price": "HK$18.61",
+        "mcap_usd_b": 30.5,
+        "pe_ttm": null,
+        "pe_forward": 6.2,
+        "pb": 5.2,
+        "gm_pct": 16.3,
+        "nm_pct": 4.26,
+        "roe_pct": null,
+        "div_yield_pct": 2.27
+      },
+      {
+        "symbol": "00300.HK / 000333.SZ",
+        "name": "美的集團",
+        "sector": "智能家電與工業科技",
+        "close_price": "HK$102.80 / ¥93.03",
+        "mcap_usd_b": 103.8,
+        "pe_ttm": 14.8,
+        "pe_forward": 14.5,
+        "pb": 3.11,
+        "gm_pct": 26.4,
+        "nm_pct": 10.3,
+        "roe_pct": 20.1,
+        "div_yield_pct": 4.89
+      },
+      {
+        "symbol": "01211.HK",
+        "name": "比亞迪股份",
+        "sector": "新能源車與動力電池",
+        "close_price": "HK$56.75",
+        "mcap_usd_b": 66.1,
+        "pe_ttm": 15.1,
+        "pe_forward": 10.5,
+        "pb": 1.76,
+        "gm_pct": 18.2,
+        "nm_pct": 3.9,
+        "roe_pct": 11.9,
+        "div_yield_pct": 0.74
+      },
+      {
+        "symbol": "02015.HK",
+        "name": "理想汽車－Ｗ",
+        "sector": "增程/純電新能源車",
+        "close_price": "HK$47.54",
+        "mcap_usd_b": 11.9,
+        "pe_ttm": null,
+        "pe_forward": 33.8,
+        "pb": 1.24,
+        "gm_pct": 13.4,
+        "nm_pct": -4.3,
+        "roe_pct": -6.2,
+        "div_yield_pct": 0.0
+      },
+      {
+        "symbol": "TSLA",
+        "name": "Tesla, Inc.",
+        "sector": "電動車＋AI/自動駕駛/儲能",
+        "close_price": "US$391.54",
+        "mcap_usd_b": 1547.7,
+        "pe_ttm": 412.1,
+        "pe_forward": 181.8,
+        "pb": 17.33,
+        "gm_pct": 19.3,
+        "nm_pct": 3.1,
+        "roe_pct": 3.8,
+        "div_yield_pct": 0.0
+      }
+    ],
+    "scenarios": {
+      "bear": {
+        "label": "熊市情景（存儲通脹超預期＋電動車價格戰）",
+        "sotp": {
+          "phone_aiot_np_yi": 160.0,
+          "phone_aiot_pe_x": 14.0,
+          "phone_aiot_val_yi": 2240.0,
+          "ev_ai_ttm_rev_yi": 1058.6,
+          "ev_ai_ps_x": 0.8,
+          "ev_ai_val_yi": 846.9,
+          "net_cash_haircut": 0.85,
+          "strat_inv_discount": 0.5,
+          "net_cash_and_inv_val_yi": 1523.7,
+          "total_equity_rmb_yi": 4610.6,
+          "total_equity_hkd_yi": 5384.9,
+          "target_price_basic_hkd": 20.92,
+          "target_price_diluted_hkd": 20.49,
+          "upside_basic_pct": -15.3
+        },
+        "consolidated_pe_crosscheck": {
+          "forward_norm_np_yi": 200.0,
+          "forward_pe_x": 20.0,
+          "implied_mcap_rmb_yi": 4000.0,
+          "target_price_basic_hkd": 18.15,
+          "upside_basic_pct": -26.5
+        }
+      },
+      "base": {
+        "label": "基準情景（手機毛利企穩＋汽車月交付破5萬減虧）",
+        "sotp": {
+          "phone_aiot_np_yi": 210.0,
+          "phone_aiot_pe_x": 17.0,
+          "phone_aiot_val_yi": 3570.0,
+          "ev_ai_ttm_rev_yi": 1058.6,
+          "ev_ai_ps_x": 1.3,
+          "ev_ai_val_yi": 1376.2,
+          "net_cash_haircut": 1.0,
+          "strat_inv_discount": 0.7,
+          "net_cash_and_inv_val_yi": 1904.3,
+          "total_equity_rmb_yi": 6850.5,
+          "total_equity_hkd_yi": 8001.0,
+          "target_price_basic_hkd": 31.08,
+          "target_price_diluted_hkd": 30.44,
+          "upside_basic_pct": 25.8
+        },
+        "consolidated_pe_crosscheck": {
+          "forward_norm_np_yi": 275.0,
+          "forward_pe_x": 25.0,
+          "implied_mcap_rmb_yi": 6875.0,
+          "target_price_basic_hkd": 31.19,
+          "upside_basic_pct": 26.3
+        }
+      },
+      "bull": {
+        "label": "牛市情景（存儲週期反轉＋汽車出海歐洲＋AI變現）",
+        "sotp": {
+          "phone_aiot_np_yi": 260.0,
+          "phone_aiot_pe_x": 20.0,
+          "phone_aiot_val_yi": 5200.0,
+          "ev_ai_ttm_rev_yi": 1058.6,
+          "ev_ai_ps_x": 2.0,
+          "ev_ai_val_yi": 2117.2,
+          "net_cash_haircut": 1.0,
+          "strat_inv_discount": 0.9,
+          "net_cash_and_inv_val_yi": 2059.3,
+          "total_equity_rmb_yi": 9376.5,
+          "total_equity_hkd_yi": 10951.2,
+          "target_price_basic_hkd": 42.54,
+          "target_price_diluted_hkd": 41.67,
+          "upside_basic_pct": 72.2
+        },
+        "consolidated_pe_crosscheck": {
+          "forward_norm_np_yi": 380.0,
+          "forward_pe_x": 25.0,
+          "implied_mcap_rmb_yi": 9500.0,
+          "target_price_basic_hkd": 43.1,
+          "upside_basic_pct": 74.5
+        }
+      }
+    }
+  },
+  "report_summary_metrics": {
+    "rev_9m_yoy_pct": -7.36,
+    "gp_9m_yoy_pct": -16.02,
+    "core_9m_yoy_pct": -71.37,
+    "op_9m_yoy_pct": -45.4,
+    "npp_9m_yoy_pct": -48.54,
+    "nonifrs_9m_yoy_pct": -47.66,
+    "rd_9m_yoy_pct": 16.55,
+    "rev_q3_yoy_pct": -5.2,
+    "npp_q3_yoy_pct": -68.42,
+    "nonifrs_q3_yoy_pct": -56.82,
+    "core_q3_yoy_pct": -68.2,
+    "gm_9m_pp": -2.12,
+    "core_m_9m_pp": -5.2,
+    "inet_gm_q3_yoy_pp": -3.09,
+    "inet_gm_q3_qoq_pp": -2.98,
+    "phone_gm_q3_qoq_pp": 0.63,
+    "seg_gp_share_9m26_pct": {
+      "smartphone": 18.85,
+      "iot": 28.26,
+      "internet": 32.48,
+      "other_aiot": -0.14,
+      "phone_aiot": 79.44,
+      "ev_ai": 20.56
+    },
+    "buyback_ytd_hkd_yi": 135.7,
+    "buyback_ytd_yield_pct": 2.13,
+    "buyback_plan_pct": 67.8,
+    "net_cash_share_mcap_pct": 27.63,
+    "dd_52w_yf_pct": -39.2,
+    "dd_52w_hkex_pct": -42.0,
+    "dd_2025_peak_pct": -59.8,
+    "cash_drop_9m_yi": -341.24,
+    "inv_jump_9m_yi": 273.15,
+    "inv_jump_qoq_yi": 234.22,
+    "inv_jump_qoq_pct": 27.59,
+    "inv_jump_9m_pct": 33.73,
+    "borr_growth_pct": 25.83,
+    "pe_nonifrs_ex_sbc_basic_x": 28.87,
+    "pe_core_pretax_diluted_x": 52.82,
+    "pe_core_aftertax_diluted_x": 62.25,
+    "core_profit_cash_realization_2024fy_x": 1.47,
+    "core_profit_cash_realization_2025fy_x": 1.03,
+    "core_profit_cash_realization_2026h1_x": 0.21,
+    "core_profit_cash_realization_2026_9m_x": -2.04,
+    "growth_prem_k10_x": 2.19,
+    "growth_prem_k11_x": 2.41,
+    "growth_prem_25_k10_x": 1.09,
+    "growth_prem_25_k11_x": 1.2,
+    "implied_ev_ex_cash_inv_low_yi": 3397.2,
+    "implied_ev_ex_cash_inv_high_yi": 3552.1,
+    "post_q3_events": {
+      "oct_nov_monthly_deliveries_wan": 5.0,
+      "nov_insured_deliveries_wan": 5.16,
+      "skynomad_cum_deliveries_wan": 6.0,
+      "ai_budget_2026_yi": 160.0,
+      "linbin_sale_shares_yi": 1.52,
+      "linbin_sale_hkd_yi": 37.88,
+      "xiaomi18_base_price_yuan": 5500,
+      "consensus_target_low_hkd": 36.16,
+      "consensus_target_high_hkd": 36.39,
+      "gs_target_hkd": 34.0,
+      "citi_target_hkd": 33.2,
+      "ms_target_hkd": 35.0,
+      "clsa_target_hkd": 35.0
+    },
+    "scale_yi_clean": {
+      "phone_rev_9m26_yi": 1319.71,
+      "iot_rev_9m26_yi": 831.12,
+      "internet_rev_9m26_yi": 279.62,
+      "ev_ai_rev_9m26_yi": 686.44,
+      "phone_aiot_rev_9m26_yi": 2466.59,
+      "phone_gp_9m26_yi": 122.58,
+      "iot_gp_9m26_yi": 183.78,
+      "internet_gp_9m26_yi": 211.21,
+      "ev_ai_gp_9m26_yi": 133.71,
+      "ev_ai_rev_25fy_yi": 1060.7,
+      "ev_ai_rev_24fy_yi": 327.54,
+      "ev_ai_rev_q3_26_yi": 238.84,
+      "ev_ai_rev_q3_25_yi": 290.1,
+      "internet_gp_ttm_yi": 287.13,
+      "total_assets_26q3_yi": 5340.11,
+      "total_assets_25fy_yi": 5080.96,
+      "total_assets_24fy_yi": 4031.55,
+      "pure_op_assets_26q3_yi": 2496.8,
+      "pure_op_assets_25fy_yi": 2015.23,
+      "raw_mat_24fy_yi": 143.22,
+      "raw_mat_25fy_yi": 239.74,
+      "raw_mat_26h1_yi": 452.6,
+      "raw_mat_26q3_yi": 589.03,
+      "fg_24fy_yi": 408.38,
+      "fg_25fy_yi": 500.95,
+      "fg_26h1_yi": 331.66,
+      "fg_26q3_yi": 418.83,
+      "inv_net_24fy_yi": 625.1,
+      "inv_net_25fy_yi": 809.89,
+      "inv_net_26h1_yi": 848.82,
+      "inv_net_26q3_yi": 1083.04,
+      "ppe_26q3_yi": 294.9,
+      "intangibles_26q3_yi": 108.31,
+      "goodwill_yi": 16.97,
+      "ocf_24fy_yi": 392.95,
+      "ocf_25fy_yi": 341.42,
+      "ocf_25_9m_yi": 335.28,
+      "ocf_26h1_yi": 20.5,
+      "ocf_26_9m_yi": -209.84,
+      "ocf_26q3_yi": -230.35,
+      "ocf_26q2_yi": 38.42,
+      "ocf_26q1_yi": -17.92,
+      "ocf_ttm_yi": -203.7,
+      "icf_24fy_yi": -353.86,
+      "icf_25fy_yi": -716.79,
+      "icf_26_9m_yi": 392.76,
+      "icf_26q3_yi": 210.53,
+      "fcf_fin_24fy_yi": -39.99,
+      "fcf_fin_25fy_yi": 307.66,
+      "fcf_fin_26_9m_yi": -64.44,
+      "fcf_fin_26q3_yi": 32.6,
+      "free_cf_24fy_yi": 319.98,
+      "free_cf_25fy_yi": 213.73,
+      "free_cf_26h1_yi": -17.23,
+      "capex_cash_24fy_yi": 72.97,
+      "capex_cash_25fy_yi": 127.69,
+      "capex_cash_26h1_yi": 37.74,
+      "buyback_26_to_nov19_hkd_yi": 131.06,
+      "buyback_26h1_rmb_yi": 96.85,
+      "buyback_25fy_rmb_yi": 61.73,
+      "placing_25fy_rmb_yi": 392.26
+    }
+  }
+}

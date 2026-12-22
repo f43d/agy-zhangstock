@@ -1,0 +1,318 @@
+{
+  "fig1": {
+    "height": 300,
+    "title": "圖 1｜四大業務誰最賺毛利？（2026 年首九個月）",
+    "tell": "智能手機扛起 41.9% 收入卻只貢獻 18.9% 毛利（毛利率 9.3%）；互聯網服務僅佔 8.9% 收入，卻憑 75.5% 超高毛利率拿下全集團 32.5% 毛利，是真正的盈利壓艙石。",
+    "source": "資料來源：2026 年第三季度業績公告第 10–13、38 頁；workspace/01810/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["收入（億元人民幣）", "毛利（億元人民幣）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["毛利率（%）"], "top": "53%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 56, "right": 18, "top": 28, "height": "34%" },
+        { "left": 56, "right": 18, "top": "63%", "height": "26%" }
+      ],
+      "xAxis": [
+        { "type": "category", "gridIndex": 0, "data": ["智能手機", "物聯網與生活消費", "互聯網服務", "新能源車及AI"], "axisLabel": { "fontSize": 10 } },
+        { "type": "category", "gridIndex": 1, "data": ["智能手機", "物聯網與生活消費", "互聯網服務", "新能源車及AI"], "axisLabel": { "fontSize": 10 } }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "億元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 1600 },
+        { "type": "value", "gridIndex": 1, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 90 }
+      ],
+      "series": [
+        {
+          "name": "收入（億元人民幣）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [1319.7, 831.1, 279.6, 686.4],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "毛利（億元人民幣）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [122.6, 183.8, 211.2, 133.7],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "毛利率（%）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 36,
+          "itemStyle": { "color": "#1E8E3E" },
+          "data": [9.29, 22.11, 75.53, 19.48],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "fig2": {
+    "height": 300,
+    "title": "圖 2｜利潤有多真實？純經營核心利潤連跌七季與紙面浮盈對比",
+    "tell": "上半圖：剔除投資浮盈與政府補助後，主業純經營核心利潤由 99.6 億連降七季至 21.4 億元，2026 年第二、三季帳面經營利潤逾半靠投資公允價值浮盈支撐；下半圖：純經營核心利潤率由 8.95% 壓縮至 1.99%。",
+    "source": "資料來源：2025 年報、2026 中期報告、2026 年第三季度業績公告；workspace/01810/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis" },
+      "legend": [
+        { "data": ["純經營核心利潤（億元）", "投資公允價值變動收益（億元）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["純經營核心利潤率（%）"], "top": "53%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 52, "right": 18, "top": 28, "height": "34%" },
+        { "left": 52, "right": 18, "top": "63%", "height": "26%" }
+      ],
+      "xAxis": [
+        { "type": "category", "gridIndex": 0, "data": ["2025 第一季", "2025 第二季", "2025 第三季", "2025 第四季", "2026 第一季", "2026 第二季", "2026 第三季"], "axisLabel": { "fontSize": 9 } },
+        { "type": "category", "gridIndex": 1, "data": ["2025 第一季", "2025 第二季", "2025 第三季", "2025 第四季", "2026 第一季", "2026 第二季", "2026 第三季"], "axisLabel": { "fontSize": 9 } }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "億元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 120 },
+        { "type": "value", "gridIndex": 1, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 11 }
+      ],
+      "series": [
+        {
+          "name": "純經營核心利潤（億元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [99.6, 89.3, 67.2, 31.9, 29.5, 22.5, 21.4],
+          "label": { "show": true, "position": "top", "fontSize": 8 }
+        },
+        {
+          "name": "投資公允價值變動收益（億元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "itemStyle": { "color": "#FA903E" },
+          "data": [28.3, 33.6, 54.8, 16.4, 8.5, 64.6, 36.8],
+          "label": { "show": true, "position": "top", "fontSize": 8 }
+        },
+        {
+          "name": "純經營核心利潤率（%）",
+          "type": "line",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "smooth": false,
+          "symbolSize": 6,
+          "itemStyle": { "color": "#D93025" },
+          "data": [8.95, 7.7, 5.94, 2.73, 2.97, 2.06, 1.99],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8 }
+        }
+      ]
+    }
+  },
+  "fig3": {
+    "height": 300,
+    "title": "圖 3｜千億存貨背後的結構逆轉：原材料暴增與週轉天數飆升",
+    "tell": "上半圖：存貨升至 1,083.0 億元並非滯銷成品堆積，而是原材料 9 個月內激增 145.7% 至 589.0 億元（佔毛額 53.1%），製成品反降 16.4%；下半圖：大手筆囤料將存貨週轉天數推高至 103.8 天。",
+    "source": "資料來源：2025 年報附註 22、2026 中期報告附註 18、2026 年第三季度業績公告附註 8；workspace/01810/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis" },
+      "legend": [
+        { "data": ["原材料（億元）", "製成品（億元）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["存貨週轉天數（天）"], "top": "53%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 56, "right": 20, "top": 28, "height": "34%" },
+        { "left": 56, "right": 20, "top": "63%", "height": "26%" }
+      ],
+      "xAxis": [
+        { "type": "category", "gridIndex": 0, "data": ["2024 年底", "2025 年底", "2026 年 6 月底", "2026 年 9 月底"], "axisLabel": { "fontSize": 10 } },
+        { "type": "category", "gridIndex": 1, "data": ["2024 全年", "2025 全年", "2026 上半年", "2026 第三季"], "axisLabel": { "fontSize": 10 } }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "億元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 700 },
+        { "type": "value", "gridIndex": 1, "name": "天", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": 50, "max": 120 }
+      ],
+      "series": [
+        {
+          "name": "原材料（億元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [143.2, 239.7, 452.6, 589.0],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "製成品（億元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [408.4, 500.9, 331.7, 418.8],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "存貨週轉天數（天）",
+          "type": "line",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "smooth": false,
+          "symbolSize": 7,
+          "itemStyle": { "color": "#1A73E8" },
+          "data": [78.9, 73.7, 91.2, 103.8],
+          "label": { "show": true, "position": "top", "formatter": "{c}天", "fontSize": 9 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#FA903E" },
+            "label": { "formatter": "90天警戒", "position": "insideEndTop", "fontSize": 8 },
+            "data": [{ "yAxis": 90 }]
+          }
+        }
+      ]
+    }
+  },
+  "fig4": {
+    "height": 240,
+    "title": "圖 4｜家底有多厚？現金儲備雙口徑對比廣義全債務壓力測試（2026 年 9 月底）",
+    "tell": "即使以較保守的管理層現金儲備（1,969.0 億）全額扣除受限現金（42.3 億）與廣義全債務估算（728.8 億，含借款、租賃、無形遞延應付與產業基金負債），小米仍握有 1,197.9 億元自由淨現金安全墊。",
+    "source": "資料來源：2026 年第三季度業績公告第 27、34–35 頁、2026 中期報告附註 21、27；workspace/01810/forensic_extras.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "grid": { "left": 58, "right": 20, "top": 28, "bottom": 36 },
+      "xAxis": {
+        "type": "category",
+        "data": ["報表廣義現金理財", "管理層現金儲備", "銀行借款及可轉債", "廣義全債務估算", "極端壓力淨現金"],
+        "axisLabel": { "fontSize": 9.5 }
+      },
+      "yAxis": { "type": "value", "name": "億元人民幣", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 2400 },
+      "series": [
+        {
+          "name": "金額（億元人民幣）",
+          "type": "bar",
+          "barMaxWidth": 42,
+          "data": [
+            { "value": 2051.6, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 1969.0, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 454.5, "itemStyle": { "color": "#FA903E" } },
+            { "value": 728.8, "itemStyle": { "color": "#D93025" } },
+            { "value": 1197.9, "itemStyle": { "color": "#1E8E3E" } }
+          ],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "fig5": {
+    "height": 300,
+    "title": "圖 5｜現金流肖像急轉：經營現金流與核心利潤獲現率軌跡",
+    "tell": "上半圖：過去兩年每年造血逾 340 億元的現金奶牛，於 2026 年第三季因囤料佔款急轉為淨流出 230.3 億元；下半圖：首九個月核心利潤獲現率跌至負 2.04 倍，短期靠贖回定存與理財回流支應營運。",
+    "source": "資料來源：2025 年報第 275 頁、2026 中期報告第 65 頁、2026 年第三季度業績公告第 36 頁；workspace/01810/verified_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["經營現金流淨額（億元）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["核心利潤獲現率（倍）"], "top": "53%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 56, "right": 20, "top": 28, "height": "34%" },
+        { "left": 56, "right": 20, "top": "63%", "height": "26%" }
+      ],
+      "xAxis": [
+        { "type": "category", "gridIndex": 0, "data": ["2024 全年", "2025 全年", "2026 第一季", "2026 第二季", "2026 第三季"], "axisLabel": { "fontSize": 9.5 } },
+        { "type": "category", "gridIndex": 1, "data": ["2024 全年", "2025 全年", "2026 上半年", "2026 首九個月"], "axisLabel": { "fontSize": 9.5 } }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "億元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": -300, "max": 480 },
+        { "type": "value", "gridIndex": 1, "name": "倍", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": -2.6, "max": 2.0 }
+      ],
+      "series": [
+        {
+          "name": "經營現金流淨額（億元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "barMaxWidth": 36,
+          "data": [
+            { "value": 393.0, "itemStyle": { "color": "#1E8E3E" } },
+            { "value": 341.4, "itemStyle": { "color": "#1E8E3E" } },
+            { "value": -17.9, "itemStyle": { "color": "#FA903E" } },
+            { "value": 38.4, "itemStyle": { "color": "#12B5CB" } },
+            { "value": -230.3, "itemStyle": { "color": "#D93025" } }
+          ],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "核心利潤獲現率（倍）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 36,
+          "data": [
+            { "value": 1.47, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 1.03, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 0.21, "itemStyle": { "color": "#FA903E" } },
+            { "value": -2.04, "itemStyle": { "color": "#D93025" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}x", "fontSize": 9 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#1E8E3E" },
+            "label": { "formatter": "1.0x基準", "position": "insideEndTop", "fontSize": 8 },
+            "data": [{ "yAxis": 1.0 }]
+          }
+        }
+      ]
+    }
+  },
+  "fig6": {
+    "height": 300,
+    "title": "圖 6｜現在貴不貴？近五年市賬率軌跡與分部加總情景價對比",
+    "tell": "上半圖：年內回撤 37.0% 後，現價市賬率回落至 2.00 倍，處於近五年偏低區間；下半圖：現價 24.70 港元下檔緊貼熊市情景（20.92 港元），較基準情景（31.08 港元）有 25.8% 空間，但需盈利拐點催化。",
+    "source": "資料來源：Yahoo Finance（2026-12-22）、2025 年報、高盛研報（2026-12-11）；workspace/01810/market_valuation.json。",
+    "option": {
+      "tooltip": { "trigger": "axis" },
+      "legend": [
+        { "data": ["年末／現價市賬率（倍）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["每股價格／情景目標價（港元）"], "top": "53%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 56, "right": 20, "top": 28, "height": "34%" },
+        { "left": 56, "right": 20, "top": "63%", "height": "26%" }
+      ],
+      "xAxis": [
+        { "type": "category", "gridIndex": 0, "data": ["2021 年底", "2022 年底", "2023 年底", "2024 年底", "2025 年底", "2026 年 12 月"], "axisLabel": { "fontSize": 9.5 } },
+        { "type": "category", "gridIndex": 1, "data": ["熊市情景", "現價（12月22日）", "基準情景", "高盛目標價", "牛市情景"], "axisLabel": { "fontSize": 9.5 } }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "倍", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 5.0 },
+        { "type": "value", "gridIndex": 1, "name": "港元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 52 }
+      ],
+      "series": [
+        {
+          "name": "年末／現價市賬率（倍）",
+          "type": "line",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "smooth": false,
+          "symbolSize": 7,
+          "itemStyle": { "color": "#1A73E8" },
+          "data": [2.81, 1.69, 2.16, 4.22, 3.4, 2.0],
+          "label": { "show": true, "position": "top", "formatter": "{c}x", "fontSize": 9 }
+        },
+        {
+          "name": "每股價格／情景目標價（港元）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 36,
+          "data": [
+            { "value": 20.92, "itemStyle": { "color": "#D93025" } },
+            { "value": 24.7, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 31.08, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 34.0, "itemStyle": { "color": "#FA903E" } },
+            { "value": 42.54, "itemStyle": { "color": "#1E8E3E" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}", "fontSize": 9 }
+        }
+      ]
+    }
+  }
+}
