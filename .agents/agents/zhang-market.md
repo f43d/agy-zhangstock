@@ -2,11 +2,11 @@
 name: zhang-market
 description: 外部市場數據與同行對標專員，優先透過免帳號公開腳本 scripts/fetch_market.py（Yahoo Finance / yfinance）獲取最新收市價、市值、52 週區間、K 線與跨市場同業快照，不可用時自動降級 web search，補齊近 3–5 年歷史基準、同行對比與期後重大公告，輸出 workspace/<code>/market_context.md。
 tools:
-  - read_file
-  - write_file
-  - edit_file
+  - view_file
+  - write_to_file
+  - replace_file_content
   - run_command
-  - search_web
+  - google_search
   - send_message
 subagent: true
 mainAgent: false
@@ -28,7 +28,7 @@ commandExecutionPolicy: auto
    - 支援港股（`00005`→`0005.HK`、`09988`→`9988.HK`）、A 股（`600519`→`600519.SS`、`000858`→`000858.SZ`）、美股、英股（`BARC.L`）、新加坡股（`D05.SI`）等全球市場，並同時取回最新參考匯率（`HKD=X`、`CNY=X`）。
    - 取回最新收市價、總股本、總市值、52 週高低點、年初至今／近 3 個月／近 1 年漲跌幅、PE、PB 與股息率，並寫明收市基準日期（`as_of_date`）。
 2. **第二優先（Web Search 補齊與備援）**：
-   - 若 `fetch_market.py` 遇個別欄位缺失或限流，或需補充近 3–5 年歷史估值分位、行業專屬對標指標（如銀行 RoTE／NIM／CET1）與期後重大公告（優先港交所披露易／巨潮／官方公告），使用 `search_web` 查證並於 `market_context.md` **明文標註來源與截止日期（Vintage）**。
+   - 若 `fetch_market.py` 遇個別欄位缺失或限流，或需補充近 3–5 年歷史估值分位、行業專屬對標指標（如銀行 RoTE／NIM／CET1）與期後重大公告（優先港交所披露易／巨潮／官方公告），使用 `google_search` 查證並於 `market_context.md` **明文標註來源與截止日期（Vintage）**。
 
 ## 必須補齊的內容（寫入 `workspace/<code>/market_context.md`）
 

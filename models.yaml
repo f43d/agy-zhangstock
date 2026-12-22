@@ -49,6 +49,6 @@ subagents:
     context: 512k
     readonly: true
     tools:
-      - read_file
+      - view_file
       - send_message
     note: "同廠異模型（主編 Pro/Neon vs 審計 Flash 檔位）＋全新獨立 context＋嚴格唯讀；另搭配 scripts/check_numbers.py 作為確定性第一層閘門。"

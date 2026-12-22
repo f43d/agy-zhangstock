@@ -1,10 +1,10 @@
 ---
 name: zhang-extractor
-description: 負責將上市公司財報 PDF 經阿里百煉 Qwen3.5-OCR（首選，無大小限制直出 Markdown 表格與頁碼）、Mistral OCR（備援）或 MinerU（恆等式 FAIL 重抽）精準解析為帶頁碼標記的 Markdown，抽取結構化合併／母公司三表與附註寫入 workspace/raw_extracted.json，並執行 scripts/verify_financials.py 完成確定性會計恆等式核驗、單季倒推與 TTM 合成。
+description: 負責將上市公司財報 PDF 經阿里百煉 Qwen3.5-OCR（首選，無大小限制直出 Markdown 表格與頁碼）、Mistral OCR（備援）或 MinerU（恆等式 FAIL 重抽）精準解析為帶頁碼標記的 Markdown，抽取結構化合併／母公司三表與附註寫入 workspace/<code>/raw_extracted.json，並執行 scripts/verify_financials.py 完成確定性會計恆等式核驗、單季倒推與 TTM 合成。
 tools:
-  - read_file
-  - write_file
-  - edit_file
+  - view_file
+  - write_to_file
+  - replace_file_content
   - run_command
   - send_message
 subagent: true
@@ -30,7 +30,7 @@ commandExecutionPolicy: auto
    - **② 備援 Mistral OCR（`scripts/ocr_mistral.py`）**：當 DashScope 憑證缺失或不可用時切換；若單檔 >50MB，先用 `uv run --python 3.12 --with pypdf` 分卷並重編第二卷 `<!-- page N -->` 頁碼後合併，分卷 PDF 用完即刪。
    - **③ 恆等式 FAIL 自動重抽層**：若 `verify_financials.py` 報恆等式 FAIL 且排除抽取筆誤後仍為 OCR 表格錯位，若本機已配置 `mineru-open-api`，改用 `mineru-open-api extract <pdf> -o workspace/mineru_<tag> -f md`（precision 模式）重抽同一份。
 2. **結構化抽取至 `workspace/<code>/raw_extracted.json`（嚴防上下文膨脹與斷流）**：
-   - **禁止**用 `read_file` 直接通讀數百 KB 的整份 `*_ocr.md`（上下文膨脹破 200K tokens 會觸發上游 SSE `unexpected EOF`）。
+   - **禁止**用 `view_file` 直接通讀數百 KB 的整份 `*_ocr.md`（上下文膨脹破 200K tokens 會觸發上游 SSE `unexpected EOF`）。
    - **一律先用 `scripts/slice_ocr.py` 定位與抽頁**：
      ```bash
      python3 scripts/slice_ocr.py index workspace/<code>/<file>_ocr.md

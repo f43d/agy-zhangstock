@@ -101,7 +101,7 @@ agy-zhangstock/
 | `zhang-forensic` | `inherit` | Gemini Neon | 資產重構、母子公司對比、附註深挖與行業排雷 |
 | `zhang-extractor` | `flash` | Gemini Helium | 分卷 OCR、抽取三表、`verify_financials.py` 恆等式門禁 |
 | `zhang-market` | `flash` | Gemini Helium | 行情估值、同業對標、期後重大公告 |
-| `zhang-auditor` | `flash` | Gemini Helium | **嚴格唯讀**（僅 `read_file`、`send_message`）＋全新隔離 context |
+| `zhang-auditor` | `flash` | Gemini Helium | **嚴格唯讀**（僅 `view_file`、`send_message`）＋全新隔離 context |
 
 > **D4 審計降級說明**：本環境僅開放 Google Gemini 系列模型，無法進行跨廠家交叉審計。每份報告強制執行三層補償：① `scripts/check_numbers.py` 確定性數值閘門（容差 0.01）；② 同廠異變體（主編 Pro vs 審計 Flash）＋全新 context＋嚴格唯讀 `zhang-auditor`（有 BLOCKER 退回修正，最多 2 輪）；③ 報告附錄明示降級聲明，絕不假裝完成跨廠家核驗。
 

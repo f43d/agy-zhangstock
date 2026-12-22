@@ -26,7 +26,7 @@ description: 張氏法證財務分析常駐鐵律、一句話觸發規則、樣�
 
 本環境僅有 Gemini 系列模型，無法執行跨廠家交叉審計。每份報告**必須**執行三層補償且於報告附錄明示，**嚴禁假裝已完成跨廠家審計**：
 1. **確定性數值閘門**：先執行 `python3 scripts/check_numbers.py` 產出 `workspace/number_check.md`（容差 0.01）。
-2. **同廠異模型＋全新 context＋唯讀**：派遣 `.agents/agents/zhang-auditor.md`（`model: flash`，僅具 `read_file`、`send_message`，與主編旗艦 Pro 分離）。
+2. **同廠異模型＋全新 context＋唯讀**：派遣 `.agents/agents/zhang-auditor.md`（`model: flash`，僅具 `view_file`、`send_message`，與主編旗艦 Pro 分離）。
 3. **附錄強制聲明**：每份報告附錄必含：
    > 本期審計為「同廠異模型 + 確定性腳本」降級版，非跨廠家交叉核驗。
 
