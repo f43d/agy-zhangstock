@@ -28,10 +28,13 @@ Markdown 契約（見 references/style-standard.md）
     ---（文末）---                        → 自動收成 <details> 技術附錄
 """
 import argparse, html, json, re, shutil, subprocess, sys
+from datetime import datetime
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
 THEME = SKILL / "assets/theme.css"
+if not THEME.is_file():
+    THEME = Path.cwd() / ".agents/skills/zhang-financial-analysis/assets/theme.css"
 
 PALETTE = ["#1A73E8", "#12B5CB", "#FA903E", "#1E8E3E", "#D93025", "#9AA0A6"]
 FONT = "'Noto Sans CJK TC','Noto Sans TC',sans-serif"
@@ -639,7 +642,10 @@ def main():
 
     meta, body_md = split_front_matter(Path(a.md).read_text(encoding="utf-8"))
     charts = json.loads(Path(a.charts).read_text(encoding="utf-8")) if a.charts else {}
-    css = THEME.read_text(encoding="utf-8")
+    created_date = (meta.get("created_at") or meta.get("date") or datetime.now().strftime("%Y-%m-%d")).strip()
+    footer_title = meta.get("title", "張氏法證財務分析").strip()
+    footer_text = f"{footer_title} · 報告生成日期：{created_date}".replace("\\", "\\\\").replace('"', '\\"')
+    css = THEME.read_text(encoding="utf-8").replace("__REPORT_FOOTER__", footer_text)
     body = convert(body_md, charts)
 
     if "<!--APPENDIX-->" in body:
