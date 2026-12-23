@@ -35,3 +35,11 @@
   - 於 `.agents/skills/zhang-financial-analysis/assets/theme.css` 的 `@page` 區塊加入 `@bottom-left`（`__REPORT_FOOTER__`）與 `@bottom-right`（`第 X / Y 頁`）CSS Paged Media 頁尾樣式（`7.5pt` `#6B7280` 附 `0.5pt` `#E5E7EB` 頂線，底部邊界 `15mm`）。
   - 於 `scripts/build_report.py` 載入 `theme.css` 時自動將 `__REPORT_FOOTER__` 替換為 `{title} · 報告生成日期：{created_date}`（優先取 front matter `created_at`／`date`，預設為執行當日 `YYYY-MM-DD`）。
 - **理由**：讓每份獨立傳閱或歸檔的 PDF 皆於每頁頁尾明確標示生成日期與頁數，同時相容 Chromium 列印與 WeasyPrint 渲染，且不新增任何正文 HTML 元件。
+
+## ADR-005：採納 `f43d/antigravity-scaffold`（`v1.0.0`，`template=python`）統一專案骨架與 `/call-it-a-day` 流程
+- **日期**：2026-12-23
+- **狀態**：已採納
+- **決策**：
+  - 引入 `SCAFFOLD-VERSION`、`CLAUDE.md`、`.agents/agents/{planner,executor,reviewer}.md`、`.agents/skills/{bootstrap,call-it-a-day,new-project,resume,review-change}/`、`scripts/{end-of-day.py,check_rules_sync.py,sync_scaffold.py}` 及 `docs/{HANDOFF.md,AI-WORKFLOW.md,CODE-COMMENTS.md,PERMANENCE.md,sessions/}`，並於 `AGENTS.md` 補齊跨專案共享規則段。
+  - 為相容本倉 `scripts -> .agents/skills/zhang-financial-analysis/scripts` 相對符號連結，於 `check_rules_sync.py` 與 `end-of-day.py` 加入符號連結安全之專案根目錄回退（`Path.cwd()`／`os.getcwd()`）。
+- **理由**：與 `f43d` 旗下所有 Antigravity 專案對齊統一的規則檢查、版本追蹤（`sync_scaffold.py`）與每日收工快照（`/call-it-a-day`）流程，同時保留本倉既有的張氏法證結構與符號連結設計。

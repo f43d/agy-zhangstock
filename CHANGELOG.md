@@ -19,7 +19,9 @@ All notable changes to `agy-zhangstock` are documented in this file.
 - **回歸測試、架構紀錄與 `00005.HK` 端到端重跑**：
   - `tests/test_pipeline.py` 新增 `blind_metrics.py`、確定性同業中位數／百分位／銀行 `EV/EBITDA` 禁用／10Y Rf 股息利差，以及 `verify_financials.py --market-quotes` 附加合併單元測試（14/14 通過）。
   - 以升級後完整流程重跑 `00005.HK`（滙豐控股，基準日 `2026-12-23`，收市 `HK$123.00`，`^TNX 5.011%`，`AUDIT_VERDICT: PASS`，維持「持有觀察｜80 分」），並重建 HTML、PDF（含頁尾生成日期）與 NotebookLM `.md`。
-  - 新增 `docs/DECISIONS.md`（ADR-001 至 ADR-004）與本 `CHANGELOG.md`。
+  - 新增 `docs/DECISIONS.md`（ADR-001 至 ADR-005）與本 `CHANGELOG.md`。
+- **`f43d/antigravity-scaffold`（`v1.0.0`）專案骨架對齊**：
+  - 引入 `SCAFFOLD-VERSION`、`CLAUDE.md`、共享子代理（`planner`／`executor`／`reviewer`）、共享技能（`bootstrap`／`call-it-a-day`／`new-project`／`resume`／`review-change`）、標準庫維運腳本（`end-of-day.py`、`check_rules_sync.py`、`sync_scaffold.py`）與 `docs/{HANDOFF.md,sessions/}` 規範。
 
 ### Changed
 - 強化 `scripts/blind_metrics.py`：新增長文敘述欄位脫敏（`PROSE_REDACT_KEYS`）、緊湊日期（`COMPACT_DATE_RE`）與鍵名年份替換，並保留 `benchmark_rf_10y.symbol`（`^TNX`）。
