@@ -52,3 +52,32 @@ python3 -m unittest tests/test_pipeline.py -v
 - 不得改動 `scripts/verify_financials.py` 既有會計計算與恆等式邏輯；不得私自修改 `assets/theme.css`（改樣式須升版並回歸）。
 - 憑證僅從環境變數或 `~/.secrets/` 讀取，永不寫入倉庫或對話。
 - 本套件僅供教育性財務研究，不構成任何投資建議。
+
+## Scaffold provenance & update check
+
+Instantiated from `f43d/antigravity-scaffold`; pinned in `SCAFFOLD-VERSION`.
+Before changing `AGENTS.md`, `.agents/`, or `scripts/` — or whenever the user asks about scaffold updates — run `python3 scripts/sync_scaffold.py --check` if it exists. Shared files are `.agents/agents/{planner,executor,reviewer}.md`, `.agents/skills/{bootstrap,call-it-a-day,new-project,resume,review-change}/`, `scripts/end-of-day.py`, `scripts/check_rules_sync.py`, `scripts/sync_scaffold.py`, and `CLAUDE.md`. Never overwrite `AGENTS.md` prose, `docs/`, `README.md`, `CHANGELOG.md`, `.github/`, or project code without explicit approval. Propose a patch, never auto-apply, and wait for approval.
+
+## Interaction & Check-In Rules
+
+- **Proactive check-in**: Pause and state what you are about to do and why before any non-trivial change.
+- **Multiple-choice format**: Always present all options alongside `(Recommended — <brief reason>)` on the recommended option (plus `Type your own answer`).
+
+## Skills
+
+Check the installed skills under `.agents/skills/` (`zhang-financial-analysis`, `fetch-financial-reports`, `bootstrap`, `call-it-a-day`, `new-project`, `resume`, `review-change`) and use whichever can help — don't hand-roll a workflow a skill already covers.
+
+## Testing & Definition of Done
+
+- `python3 -m unittest tests/test_pipeline.py -v` and `python3 scripts/check_rules_sync.py` must pass.
+- For stock reports, `verify_financials.py` (all accounting identities) and `check_numbers.py` (D4 deterministic gate) must pass with `0` BLOCKER findings.
+- Never delete or skip a failing test.
+
+## Commits & PRs
+
+- Conventional commits: `<type>(<scope>): <summary>`.
+- Run `/call-it-a-day` (`python3 scripts/end-of-day.py --markdown`) to draft `docs/sessions/<today>.md`, `docs/DECISIONS.md`, and `CHANGELOG.md` updates for approval before committing and pushing.
+
+## When to Stop and Ask
+
+- Changing schema / deps / auth, contradicting a settled decision in `docs/DECISIONS.md`, or the same test or audit check failing twice.
