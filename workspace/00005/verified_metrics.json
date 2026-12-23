@@ -1127,5 +1127,118 @@
         "true_ibd_incl_lease": -1.04
       }
     }
+  },
+  "market_valuation": {
+    "source": "Yahoo Finance (stdlib v8 Chart API, public zero-auth)",
+    "fetched_at_utc": "2026-12-23T12:25:42Z",
+    "fx_rates": {
+      "HKD=X": 7.837,
+      "CNY=X": 6.6929
+    },
+    "benchmark_rf_10y": {
+      "symbol": "^TNX",
+      "as_of_date": "2026-12-22",
+      "yield_pct": 5.011,
+      "note": "US 10Y Treasury yield (^TNX) for HKD/USD-pegged dividend-yield spread"
+    },
+    "dividend_yield_spread": {
+      "target_dividend_yield_pct": 4.78,
+      "rf_10y_pct": 5.011,
+      "dividend_yield_spread_pct": -0.23,
+      "dividend_yield_spread_bps": -23.1
+    },
+    "target_quote": {
+      "yahoo_symbol": "0005.HK",
+      "as_of_date": "2026-12-23",
+      "currency": "HKD",
+      "close_price": 123.0,
+      "market_cap": 2099255937489,
+      "pe_ttm": 10.15,
+      "pe_forward": 8.29,
+      "pb": 1.546,
+      "ev_ebitda": null,
+      "dividend_yield_pct": 4.78,
+      "operating_margin_pct": null,
+      "roe_pct": null,
+      "ret_1y_pct": 0.57
+    },
+    "peer_comparison": {
+      "target_symbol": "0005.HK",
+      "peer_symbols": [
+        "2888.HK",
+        "2388.HK",
+        "BARC.L",
+        "D05.SI"
+      ],
+      "is_bank": true,
+      "percentile_method": "inclusive_midrank_over_target_plus_peers",
+      "metrics": {
+        "pe_ttm": {
+          "disabled": false,
+          "target_value": 10.15,
+          "peer_median": 10.785,
+          "peer_count": 4,
+          "target_vs_median_pct": -5.89,
+          "target_percentile": 25.0
+        },
+        "pe_forward": {
+          "disabled": false,
+          "target_value": 8.29,
+          "peer_median": 9.345,
+          "peer_count": 4,
+          "target_vs_median_pct": -11.29,
+          "target_percentile": 25.0
+        },
+        "pb": {
+          "disabled": false,
+          "target_value": 1.546,
+          "peer_median": 1.253,
+          "peer_count": 4,
+          "target_vs_median_pct": 23.38,
+          "target_percentile": 75.0
+        },
+        "ev_ebitda": {
+          "disabled": true,
+          "disabled_reason": "銀行業禁用 EV/EBITDA（依 industry-matrix.md 改用 P/TBV、ROTCE、NIM、CET1）",
+          "target_value": null,
+          "peer_median": null,
+          "peer_count": 0,
+          "target_vs_median_pct": null,
+          "target_percentile": null
+        },
+        "dividend_yield_pct": {
+          "disabled": false,
+          "target_value": 4.78,
+          "peer_median": 3.59,
+          "peer_count": 4,
+          "target_vs_median_pct": 33.15,
+          "target_percentile": 100.0
+        },
+        "operating_margin_pct": {
+          "disabled": false,
+          "target_value": null,
+          "peer_median": null,
+          "peer_count": 0,
+          "target_vs_median_pct": null,
+          "target_percentile": null
+        },
+        "roe_pct": {
+          "disabled": false,
+          "target_value": null,
+          "peer_median": null,
+          "peer_count": 0,
+          "target_vs_median_pct": null,
+          "target_percentile": null
+        },
+        "ret_1y_pct": {
+          "disabled": false,
+          "target_value": 0.57,
+          "peer_median": 4.5,
+          "peer_count": 4,
+          "target_vs_median_pct": -87.33,
+          "target_percentile": 25.0
+        }
+      }
+    }
   }
 }

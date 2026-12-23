@@ -229,15 +229,15 @@
   "fig6": {
     "height": 240,
     "title": "圖 6｜現價在三個情景與券商目標價的哪裡？（港元）",
-    "tell": "2026 年 12 月 21 日收市價 119.6 港元距基準情景（136.1 港元）有 +13.8% 上行空間（即現價較基準情景折讓 12.1%），亦遠低於券商一致目標價 169.94 港元；但熊市情景（90.7 港元）仍有 24.2% 下行空間，盈虧比尚未極端傾斜。",
-    "source": "資料來源：情景假設見附錄 E（錨定交行改制後備考每股有形淨資產 69.77 港元）；股價與券商均值取自 Yahoo Finance（2026-12-21）。",
+    "tell": "2026 年 12 月 23 日收市價 123.0 港元距基準情景（136.2 港元）有 +10.7% 上行空間（即現價較基準情景折讓 9.7%），亦低於券商一致目標價 169.94 港元；但熊市情景（90.8 港元）仍有 26.2% 下行空間，盈虧比尚未極端傾斜。",
+    "source": "資料來源：情景假設見附錄 E（錨定交行改制後備考每股有形淨資產 69.83 港元）；股價與券商均值取自 Yahoo Finance（2026-12-23）。",
     "option": {
       "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
       "grid": { "left": 148, "right": 44, "top": 18, "bottom": 26 },
       "xAxis": { "type": "value", "name": "港元", "min": 0, "max": 195, "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 } },
       "yAxis": {
         "type": "category",
-        "data": ["熊市情景（1.30倍）", "現價（12月21日）", "基準情景（1.95倍）", "牛市情景（2.25倍）", "券商一致目標價"],
+        "data": ["熊市情景（1.30倍）", "現價（12月23日）", "基準情景（1.95倍）", "牛市情景（2.25倍）", "券商一致目標價"],
         "axisLabel": { "fontSize": 10 }
       },
       "series": [
@@ -246,10 +246,10 @@
           "type": "bar",
           "barMaxWidth": 22,
           "data": [
-            { "value": 90.7, "itemStyle": { "color": "#D93025" } },
-            { "value": 119.6, "itemStyle": { "color": "#FA903E" } },
-            { "value": 136.1, "itemStyle": { "color": "#1A73E8" } },
-            { "value": 157.0, "itemStyle": { "color": "#1E8E3E" } },
+            { "value": 90.8, "itemStyle": { "color": "#D93025" } },
+            { "value": 123.0, "itemStyle": { "color": "#FA903E" } },
+            { "value": 136.2, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 157.1, "itemStyle": { "color": "#1E8E3E" } },
             { "value": 169.94, "itemStyle": { "color": "#9AA0A6" } }
           ],
           "label": { "show": true, "position": "right", "formatter": "HK${c}", "fontSize": 10 },
@@ -257,7 +257,7 @@
             "symbol": "none",
             "lineStyle": { "type": "dashed", "color": "#FA903E", "width": 1.2 },
             "label": { "show": false },
-            "data": [{ "xAxis": 119.6 }]
+            "data": [{ "xAxis": 123.0 }]
           }
         }
       ]
