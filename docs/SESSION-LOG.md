@@ -1,5 +1,21 @@
 ---
 
+## 2026-12-23（晚間場）— `$0 Upgrade Pack (HKEX / A-Share Edition)`、PDF 頁尾生成日期與 00005.HK 端到端重跑
+
+**背景**：將 `f43d/agy-usstock` 的 `$0 Upgrade Pack` 完整適配至港股／A 股張氏法證框架，嚴守零心算與 `$0` 零付費資料棧，並以滙豐控股（`00005.HK`）完成端到端重跑與 PDF 頁尾增強。
+
+**決策與落地**：
+- **確定性同業估值分位與 10Y 無風險利差（ADR-001）**：擴充 `scripts/fetch_market.py`（`--peers`、`--sector`、`^TNX` 免費 10Y 美債殖利率基準）與 `scripts/verify_financials.py`（純附加式 `--market-quotes`），在 Python 端確定性輸出同業中位數、相對中位數偏離（%）、標的百分位排名（0–100）、銀行業 `EV/EBITDA` 自動禁用（`null`）以及 `Dividend Yield − 10Y Rf` 利差。
+- **Chicago Booth 盲評數值檢驗（ADR-002）**：新增純標準庫 `scripts/blind_metrics.py`（並強化長文敘述欄位、緊湊日期與鍵名年份脫敏，保留 `^TNX`），輸出 `workspace/<code>/blinded_metrics.json`；寫入 `SKILL.md` 與 `zhang-forensic.md` 強制 Step 0 盲評流程。
+- **雙回合多空對抗辯論與 Risk Manager 裁決（ADR-003）**：新增唯讀子代理 `.agents/agents/zhang-bull.md` 與 `.agents/agents/zhang-bear.md`（`model: flash`），於 `SKILL.md` 新增 Phase 2.5（輸出 `workspace/<code>/debate_transcript.md`），由主編收斂至 Hero `> [!VERDICT]` 與第 9 章破位／升級觸發條件。
+- **PDF 頁尾報告生成日期與頁碼（ADR-004）**：更新 `.agents/skills/zhang-financial-analysis/assets/theme.css`（`@page` `@bottom-left`／`@bottom-right`、`15mm` 底邊界）與 `scripts/build_report.py`（自動寫入 `報告生成日期：YYYY-MM-DD` 與 `第 X / Y 頁`），保留 `references/style-standard.md`（v1.1）9 章與 9 元件契約。
+- **`00005.HK` 全鏈重跑（2026-12-23）**：收市 `HK$123.00`（`+2.84%` vs 12-21 基線）、`^TNX 5.011%`（現金息率 `4.78%`，利差 `-23.1 bps`；預測市盈率 `8.29x` 處同業 25% 分位、息率 100% 分位）、芝加哥布斯盲評 `80/100` → 解盲 `80/100`、兩輪多空對抗後維持 **持有觀察｜80 分**；`verify_financials.py` 11/11 PASS、`check_numbers.py` 87.1% 自動命中（0 BLOCKER、`AUDIT_VERDICT: PASS`）；重建 HTML（1,069 KB）、18 頁 PDF（795 KB，含頁尾日期）與 NotebookLM `.md`（27 KB）。
+- **測試與文檔**：`tests/test_pipeline.py` 擴充至 **14/14 OK**；新增 `CHANGELOG.md` 與 `docs/DECISIONS.md`（ADR-001 至 ADR-004）。
+
+**結束狀態**：已完成本機 `main` 提交（`1dd6061`、`c3250cc` 暨本筆日誌），工作區乾淨，尚未推送 `origin/main`。
+
+---
+
 ## 2026-12-20（晚間場）— Antigravity 原生移植（agy-zhangstock）與 00992 全鏈回歸
 
 **背景**：將凍結於 `271e0ff` 的 OpenCode 套件 `cheungstock` 移植為 Google Antigravity（macOS Apple Silicon）原生唯一權威倉庫 `f43d/agy-zhangstock`，保留完整 git 歷史與確定性資產，並以聯想 00992 完成端對端回歸驗收。
