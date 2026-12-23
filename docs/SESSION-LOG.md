@@ -1,5 +1,16 @@
 ---
 
+## 2026-12-23 — 混合儲存架構升級（GitHub 可攜式記憶 ＋ Google Drive 長期重型快取與歸檔）
+
+**背景**：港股／A 股年報與中報之原始 PDF、OCR 轉錄檔（`*_ocr.md`、`mineru_*/`）及渲染成品（`*.pdf`、`*.html`）體積龐大，入 Git 會膨脹倉儲與 diff 雜訊；但若丟棄則每季重跑需重複下載與付費 OCR。
+
+**決策與落地**：
+- **Google Drive 長期重型庫（`Zhang-Stocks/`）**：建立 `Zhang-Stocks/`（ID：`1e7jj7-t7Hz5oaQ81FXsJ3XUCggUsNpU3`）並掛載為專案資源，按 `<code>_<公司名>/{raw_pdfs/, ocr_cache/, reports/<period>/}` 分層歸檔。已完成 `00005_滙豐控股`（6 檔）、`00992_聯想集團`（10 檔）與 `01810_小米集團－Ｗ`（6 檔）共 22 個重型與成品檔上載，並經 `gdrive readonly tree` 驗證。
+- **Git 輕量可攜式記憶**：更新 `.gitignore` 排除 `workspace/**/*_ocr.md`、`workspace/mineru_*/`、`output/*.pdf`、`output/*.html`，並以 `git rm --cached` 解除追蹤（保留本地複本與 Drive 歸檔），Git 僅保留程式碼、技能、樣式資產、`stance.md`、結構化 JSON／法證底稿與 NotebookLM `.md`。
+- **增量快取與自動歸檔工具**：新增純標準庫工具 `scripts/sync_gdrive.py`（`--status`、`--pull <code>`、`--push <code> --period <period>`，支援 `<code>_` 前綴匹配防異體字重複建夾、冪等 `update`/`upload`，以及未連線時優雅降級退出碼 0），同步更新 `SKILL.md`（Phase 0／Phase 1 增量差異模式／Phase 5 自動歸檔）、`AGENTS.md`、`zhang-iron-rules.md` 與 `docs/DECISIONS.md`。
+
+---
+
 ## 2026-12-20（晚間場）— Antigravity 原生移植（agy-zhangstock）與 00992 全鏈回歸
 
 **背景**：將凍結於 `271e0ff` 的 OpenCode 套件 `cheungstock` 移植為 Google Antigravity（macOS Apple Silicon）原生唯一權威倉庫 `f43d/agy-zhangstock`，保留完整 git 歷史與確定性資產，並以聯想 00992 完成端對端回歸驗收。

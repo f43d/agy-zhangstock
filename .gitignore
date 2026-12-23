@@ -1,12 +1,19 @@
-# 原始財報 PDF（單份可達 60MB；由 fetch_reports.py 可重新下載，不入倉）
+# 原始財報 PDF（單份可達 60MB；歸檔於 Google Drive Zhang-Stocks/<code>_<公司名>/raw_pdfs/，不入倉）
 companies/*/reports/*.pdf
-# 解析中間物：分卷 PDF、OCR 圖片與斷點快取；文字與 JSON 仍入倉（法證軌跡）
+# 解析中間物與重型 OCR 轉錄（歸檔於 Google Drive Zhang-Stocks/<code>_<公司名>/ocr_cache/，不入倉；結構化 JSON 與已消化法證筆記仍入倉）
 workspace/*.pdf
 workspace/**/*.pdf
+workspace/*_ocr.md
+workspace/**/*_ocr.md
+workspace/mineru_*/
+workspace/**/mineru_*/
 workspace/**/images/
 workspace/*.png
 workspace/**/*.png
 workspace/**/*.cache.jsonl
+# 重型渲染成品（歸檔於 Google Drive Zhang-Stocks/<code>_<公司名>/reports/<period>/；NotebookLM .md 仍入倉）
+output/*.pdf
+output/*.html
 
 # Python
 __pycache__/
