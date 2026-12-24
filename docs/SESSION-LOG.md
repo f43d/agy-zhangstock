@@ -5,9 +5,25 @@
 **背景**：港股／A 股年報與中報之原始 PDF、OCR 轉錄檔（`*_ocr.md`、`mineru_*/`）及渲染成品（`*.pdf`、`*.html`）體積龐大，入 Git 會膨脹倉儲與 diff 雜訊；但若丟棄則每季重跑需重複下載與付費 OCR。
 
 **決策與落地**：
-- **Google Drive 長期重型庫（`Zhang-Stocks/`）**：建立 `Zhang-Stocks/`（ID：`1e7jj7-t7Hz5oaQ81FXsJ3XUCggUsNpU3`）並掛載為專案資源，按 `<code>_<公司名>/{raw_pdfs/, ocr_cache/, reports/<period>/}` 分層歸檔。已完成 `00005_滙豐控股`（6 檔）、`00992_聯想集團`（10 檔）與 `01810_小米集團－Ｗ`（6 檔）共 22 個重型與成品檔上載，並經 `gdrive readonly tree` 驗證。
+- **Google Drive 長期重型庫（`Zhang-Stocks/`）**：建立 `Zhang-Stocks/`（ID：`1e7jj7-t7Hz5oaQ81FXsJ3XUCggUsNpU3`）並掛載為專案資源，按 `<code>_<公司名>/{raw_pdfs/, ocr_cache/, reports/<period>/}` 分層歸檔。已完成 `00005_滙豐控股`（含 2026-12-23 最新重跑成品）、`00992_聯想集團` 與 `01810_小米集團－Ｗ` 全部重型與成品檔上載，並經 `gdrive readonly tree` 驗證。
 - **Git 輕量可攜式記憶**：更新 `.gitignore` 排除 `workspace/**/*_ocr.md`、`workspace/mineru_*/`、`output/*.pdf`、`output/*.html`，並以 `git rm --cached` 解除追蹤（保留本地複本與 Drive 歸檔），Git 僅保留程式碼、技能、樣式資產、`stance.md`、結構化 JSON／法證底稿與 NotebookLM `.md`。
-- **增量快取與自動歸檔工具**：新增純標準庫工具 `scripts/sync_gdrive.py`（`--status`、`--pull <code>`、`--push <code> --period <period>`，支援 `<code>_` 前綴匹配防異體字重複建夾、冪等 `update`/`upload`，以及未連線時優雅降級退出碼 0），同步更新 `SKILL.md`（Phase 0／Phase 1 增量差異模式／Phase 5 自動歸檔）、`AGENTS.md`、`zhang-iron-rules.md` 與 `docs/DECISIONS.md`。
+- **增量快取與自動歸檔工具**：新增純標準庫工具 `scripts/sync_gdrive.py`（`--status`、`--pull <code>`、`--push <code> --period <period>`，支援 `<code>_` 前綴匹配防異體字重複建夾、冪等 `update`/`upload`，以及未連線時優雅降級退出碼 0），同步更新 `SKILL.md`（Phase 0／Phase 1 增量差異模式／Phase 5 自動歸檔）、`AGENTS.md`、`zhang-iron-rules.md` 與 `docs/DECISIONS.md`（ADR-006）。
+
+---
+
+## 2026-12-23（晚間場）— `$0 Upgrade Pack (HKEX / A-Share Edition)`、PDF 頁尾生成日期與 00005.HK 端到端重跑
+
+**背景**：將 `f43d/agy-usstock` 的 `$0 Upgrade Pack` 完整適配至港股／A 股張氏法證框架，嚴守零心算與 `$0` 零付費資料棧，並以滙豐控股（`00005.HK`）完成端到端重跑與 PDF 頁尾增強。
+
+**決策與落地**：
+- **確定性同業估值分位與 10Y 無風險利差（ADR-001）**：擴充 `scripts/fetch_market.py`（`--peers`、`--sector`、`^TNX` 免費 10Y 美債殖利率基準）與 `scripts/verify_financials.py`（純附加式 `--market-quotes`），在 Python 端確定性輸出同業中位數、相對中位數偏離（%）、標的百分位排名（0–100）、銀行業 `EV/EBITDA` 自動禁用（`null`）以及 `Dividend Yield − 10Y Rf` 利差。
+- **Chicago Booth 盲評數值檢驗（ADR-002）**：新增純標準庫 `scripts/blind_metrics.py`（並強化長文敘述欄位、緊湊日期與鍵名年份脫敏，保留 `^TNX`），輸出 `workspace/<code>/blinded_metrics.json`；寫入 `SKILL.md` 與 `zhang-forensic.md` 強制 Step 0 盲評流程。
+- **雙回合多空對抗辯論與 Risk Manager 裁決（ADR-003）**：新增唯讀子代理 `.agents/agents/zhang-bull.md` 與 `.agents/agents/zhang-bear.md`（`model: flash`），於 `SKILL.md` 新增 Phase 2.5（輸出 `workspace/<code>/debate_transcript.md`），由主編收斂至 Hero `> [!VERDICT]` 與第 9 章破位／升級觸發條件。
+- **PDF 頁尾報告生成日期與頁碼（ADR-004）**：更新 `.agents/skills/zhang-financial-analysis/assets/theme.css`（`@page` `@bottom-left`／`@bottom-right`、`15mm` 底邊界）與 `scripts/build_report.py`（自動寫入 `報告生成日期：YYYY-MM-DD` 與 `第 X / Y 頁`），保留 `references/style-standard.md`（v1.1）9 章與 9 元件契約。
+- **`00005.HK` 全鏈重跑（2026-12-23）**：收市 `HK$123.00`（`+2.84%` vs 12-21 基線）、`^TNX 5.011%`（現金息率 `4.78%`，利差 `-23.1 bps`；預測市盈率 `8.29x` 處同業 25% 分位、息率 100% 分位）、芝加哥布斯盲評 `80/100` → 解盲 `80/100`、兩輪多空對抗後維持 **持有觀察｜80 分**；`verify_financials.py` 11/11 PASS、`check_numbers.py` 87.1% 自動命中（0 BLOCKER、`AUDIT_VERDICT: PASS`）；重建 HTML（1,069 KB）、18 頁 PDF（795 KB，含頁尾日期）與 NotebookLM `.md`（27 KB）。
+- **測試與文檔**：`tests/test_pipeline.py` 擴充至 **14/14 OK**；新增 `CHANGELOG.md` 與 `docs/DECISIONS.md`（ADR-001 至 ADR-004）。
+
+**結束狀態**：已完成本機 `main` 提交（`1dd6061`、`c3250cc` 暨本筆日誌），工作區乾淨，尚未推送 `origin/main`。
 
 ---
 

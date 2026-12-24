@@ -7,12 +7,12 @@
 #   inherit / pro / flash / flash_lite（不可直接傳精確模型 ID）。
 # - 本帳號僅有 Google Gemini 系列模型，故 D4 採「確定性腳本 + 同廠異模型 + 全新 context + 唯讀」三層降級方案。
 
-version: "1.1"
+version: "1.2"
 platform: antigravity
 cross_vendor_audit_available: false
 
 main:
-  role: 主編排、綜合撰寫、內容契約與圖表配置（吸收原 visualizer）
+  role: 主編排、風險經理（Risk Manager）裁決、綜合撰寫、內容契約與圖表配置（吸收原 visualizer）
   recommended_ui_model: "Orchestrator (Gemini Neon Medium + Gemini Helium)"
   fallback_ui_model: "Gemini Neon (Medium)"
   id: gemini-4-neon
@@ -24,7 +24,7 @@ main:
 subagents:
   zhang-forensic:
     file: .agents/agents/zhang-forensic.md
-    role: 張氏法證偵探（資產重構、母子公司雙表、附註深挖、行業排雷）
+    role: 張氏法證偵探（強制盲評數值初判 → 資產重構、母子公司雙表、附註深挖、行業排雷）
     id: gemini-4-neon
     tier: pro
     context: 512k
@@ -41,11 +41,33 @@ subagents:
 
   zhang-market:
     file: .agents/agents/zhang-market.md
-    role: 外部行情、估值分位、同業對標與期後重大公告
+    role: 外部行情、10Y Rf 利差、確定性同業中位數／百分位對標與期後重大公告
     id: gemini-helium
     tier: flash
     context: 512k
     readonly: false
+
+  zhang-bull:
+    file: .agents/agents/zhang-bull.md
+    role: 多頭對抗辯手（TradingAgents 風格雙回合辯論，嚴格唯讀底稿）
+    id: gemini-helium
+    tier: flash
+    context: 512k
+    readonly: true
+    tools:
+      - view_file
+      - send_message
+
+  zhang-bear:
+    file: .agents/agents/zhang-bear.md
+    role: 空頭風控辯手（TradingAgents 風格雙回合辯論，嚴格唯讀底稿，嚴守風險≠造假）
+    id: gemini-helium
+    tier: flash
+    context: 512k
+    readonly: true
+    tools:
+      - view_file
+      - send_message
 
   zhang-auditor:
     file: .agents/agents/zhang-auditor.md

@@ -442,10 +442,47 @@ def compute_yoy_qoq_deltas(computed_periods: List[Dict[str, Any]], standalone_pe
 
     return {"yoy_flow_pct": yoy_changes, "sequential_bs_pct": qoq_changes}
 
+def build_market_valuation_block(market_quotes: Dict[str, Any]) -> Dict[str, Any]:
+    """將 fetch_market.py 產出的確定性 10Y 無風險利率、股息率利差與同業分位快照併入 verified_metrics.json。"""
+    quotes = market_quotes.get("quotes") or []
+    target_quote = quotes[0] if quotes else None
+    target_summary = None
+    if isinstance(target_quote, dict):
+        target_summary = {
+            "yahoo_symbol": target_quote.get("yahoo_symbol"),
+            "as_of_date": target_quote.get("as_of_date"),
+            "currency": target_quote.get("currency"),
+            "close_price": target_quote.get("close_price"),
+            "market_cap": target_quote.get("market_cap"),
+            "pe_ttm": target_quote.get("pe_ttm"),
+            "pe_forward": target_quote.get("pe_forward"),
+            "pb": target_quote.get("pb"),
+            "ev_ebitda": target_quote.get("ev_ebitda"),
+            "dividend_yield_pct": target_quote.get("dividend_yield_pct"),
+            "operating_margin_pct": target_quote.get("operating_margin_pct"),
+            "roe_pct": target_quote.get("roe_pct"),
+            "ret_1y_pct": target_quote.get("ret_1y_pct"),
+        }
+    return {
+        "source": market_quotes.get("source"),
+        "fetched_at_utc": market_quotes.get("fetched_at_utc"),
+        "fx_rates": market_quotes.get("fx_rates"),
+        "benchmark_rf_10y": market_quotes.get("benchmark_rf_10y"),
+        "dividend_yield_spread": market_quotes.get("dividend_yield_spread"),
+        "target_quote": target_summary,
+        "peer_comparison": market_quotes.get("peer_comparison"),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Zhang Financial Analysis Deterministic Verifier")
     parser.add_argument("--input", required=True, help="Path to raw_extracted.json")
     parser.add_argument("--output", required=True, help="Path to verified_metrics.json")
+    parser.add_argument(
+        "--market-quotes",
+        default="",
+        help="Optional path to market_quotes.json from fetch_market.py to attach deterministic peer percentiles & 10Y Rf spread",
+    )
     args = parser.parse_args()
 
     raw = json.loads(Path(args.input).read_text(encoding="utf-8"))
@@ -478,6 +515,12 @@ def main() -> None:
         "ttm_verified": derived["ttm"],
         "cross_period_deltas": deltas,
     }
+
+    if args.market_quotes:
+        mq_path = Path(args.market_quotes)
+        if mq_path.exists():
+            mq_data = json.loads(mq_path.read_text(encoding="utf-8"))
+            result["market_valuation"] = build_market_valuation_block(mq_data)
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)

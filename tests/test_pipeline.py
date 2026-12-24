@@ -208,6 +208,147 @@ class TestVerifyAndCheckNumbers(unittest.TestCase):
         self.assertTrue(all(t.category == "amount_yi" for t in toks))
 
 
+    def test_verify_financials_attaches_market_quotes(self):
+        with tempfile.TemporaryDirectory() as td:
+            mq_path = Path(td) / "market_quotes.json"
+            mq_path.write_text(json.dumps({
+                "source": "Yahoo Finance (yfinance, public zero-auth)",
+                "fetched_at_utc": "2026-12-23T10:00:00Z",
+                "fx_rates": {"HKD=X": 7.78, "CNY=X": 7.25},
+                "benchmark_rf_10y": {"symbol": "^TNX", "as_of_date": "2026-12-22", "yield_pct": 4.25},
+                "dividend_yield_spread": {
+                    "target_dividend_yield_pct": 6.50,
+                    "rf_10y_pct": 4.25,
+                    "dividend_yield_spread_pct": 2.25,
+                    "dividend_yield_spread_bps": 225.0,
+                },
+                "quotes": [{"yahoo_symbol": "0005.HK", "close_price": 75.0, "dividend_yield_pct": 6.50}],
+                "peer_comparison": {"target_symbol": "0005.HK", "peer_symbols": ["0011.HK"], "is_bank": True, "metrics": {}},
+            }), encoding="utf-8")
+            out_path = Path(td) / "verified_with_mq.json"
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPTS / "verify_financials.py"),
+                 "--input", str(ROOT / "tests/sample_raw_extracted.json"),
+                 "--output", str(out_path),
+                 "--market-quotes", str(mq_path)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            out = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertIn("market_valuation", out)
+            self.assertEqual(out["market_valuation"]["dividend_yield_spread"]["dividend_yield_spread_pct"], 2.25)
+            self.assertTrue(out["market_valuation"]["peer_comparison"]["is_bank"])
+
+
+class TestUpgradePackDeterministic(unittest.TestCase):
+    def test_fetch_market_peer_percentiles_bank_gate_and_spread(self):
+        fm = load_mod("fetch_market", SCRIPTS / "fetch_market.py")
+        target = {
+            "yahoo_symbol": "0005.HK",
+            "pe_ttm": 8.0,
+            "pe_forward": 7.5,
+            "pb": 1.0,
+            "ev_ebitda": 99.0,  # 銀行業應被強制禁用
+            "dividend_yield_pct": 6.5,
+            "operating_margin_pct": 42.0,
+            "roe_pct": 14.0,
+            "ret_1y_pct": 25.0,
+        }
+        peers = [
+            {"yahoo_symbol": "0011.HK", "pe_ttm": 10.0, "pe_forward": 9.5, "pb": 1.1, "ev_ebitda": 12.0,
+             "dividend_yield_pct": 5.5, "operating_margin_pct": 45.0, "roe_pct": 11.0, "ret_1y_pct": 10.0},
+            {"yahoo_symbol": "2388.HK", "pe_ttm": 7.0, "pe_forward": 6.8, "pb": 0.8, "ev_ebitda": 10.0,
+             "dividend_yield_pct": 7.0, "operating_margin_pct": 50.0, "roe_pct": 12.0, "ret_1y_pct": 15.0},
+            {"yahoo_symbol": "2888.HK", "pe_ttm": 9.0, "pe_forward": 8.5, "pb": 0.9, "ev_ebitda": 11.0,
+             "dividend_yield_pct": 4.0, "operating_margin_pct": 38.0, "roe_pct": 10.0, "ret_1y_pct": 30.0},
+        ]
+        # Bank sector: EV/EBITDA must be disabled & null
+        bank_stats = fm.compute_peer_stats(target, peers, is_bank=True)
+        self.assertTrue(bank_stats["metrics"]["ev_ebitda"]["disabled"])
+        self.assertIsNone(bank_stats["metrics"]["ev_ebitda"]["peer_median"])
+        self.assertIsNone(bank_stats["metrics"]["ev_ebitda"]["target_percentile"])
+
+        # Peer median of [10, 7, 9] is 9.0; target 8.0 in [7, 8, 9, 10] -> percentile 33.3
+        pe_m = bank_stats["metrics"]["pe_ttm"]
+        self.assertEqual(pe_m["peer_median"], 9.0)
+        self.assertEqual(pe_m["target_percentile"], 33.3)
+        self.assertEqual(pe_m["target_vs_median_pct"], -11.11)
+
+        # ROE: peers [11, 12, 10] -> median 11.0; target 14.0 is highest -> percentile 100.0
+        roe_m = bank_stats["metrics"]["roe_pct"]
+        self.assertEqual(roe_m["peer_median"], 11.0)
+        self.assertEqual(roe_m["target_percentile"], 100.0)
+
+        # General sector: EV/EBITDA enabled
+        gen_stats = fm.compute_peer_stats(target, peers, is_bank=False)
+        self.assertFalse(gen_stats["metrics"]["ev_ebitda"]["disabled"])
+        self.assertEqual(gen_stats["metrics"]["ev_ebitda"]["peer_median"], 11.0)
+        self.assertEqual(gen_stats["metrics"]["ev_ebitda"]["target_percentile"], 100.0)
+
+        # Dividend yield spread vs 10Y Rf
+        sp = fm.compute_dividend_spread(6.50, 4.25)
+        self.assertEqual(sp["dividend_yield_spread_pct"], 2.25)
+        self.assertEqual(sp["dividend_yield_spread_bps"], 225.0)
+
+    def test_blind_metrics_strips_identity_and_dates(self):
+        bm = load_mod("blind_metrics", SCRIPTS / "blind_metrics.py")
+        sample_verified = {
+            "meta": {
+                "stock_code": "00005",
+                "company_name": "滙豐控股",
+                "market": "HKEX",
+                "accounting_standard": "HKFRS",
+                "industry": "銀行業",
+            },
+            "periods_verified": [
+                {"period_id": "2024FY", "period_type": "FY", "ratios": {"gross_margin_pct": 40.5}, "red_amber_flags": ["2024FY 滙豐控股 (00005) 測試提醒"]},
+                {"period_id": "2025FY", "period_type": "FY", "ratios": {"gross_margin_pct": 42.1}, "red_amber_flags": []},
+                {"period_id": "2026H1", "period_type": "H1", "ratios": {"gross_margin_pct": 43.0}, "red_amber_flags": []},
+            ],
+            "ttm_verified": [
+                {"period_id": "2026H1_TTM", "period_type": "TTM", "ratios": {"net_margin_parent_pct": 25.0}},
+            ],
+            "cross_period_deltas": {
+                "yoy_flow_pct": {"2025FY_vs_2024FY": {"revenue": 8.5}},
+                "sequential_bs_pct": {"2026H1_vs_2025FY_BS": {"total_assets": 3.2}},
+            },
+            "market_valuation": {
+                "fetched_at_utc": "2026-12-23T10:00:00Z",
+                "peer_comparison": {
+                    "target_symbol": "0005.HK",
+                    "peer_symbols": ["0011.HK", "2388.HK"],
+                    "metrics": {"pb": {"target_value": 1.0, "peer_median": 0.95, "target_percentile": 66.7}},
+                },
+            },
+        }
+        sample_report_metrics = {
+            "as_of_date": "2026-12-22",
+            "note": "滙豐控股 0005.HK 2026H1 補充指標",
+            "rotce_pct": 15.2,
+        }
+        blinded = bm.blind_payload(sample_verified, sample_report_metrics)
+        dumped = json.dumps(blinded, ensure_ascii=False)
+
+        # No identifying company name, stock code, yahoo ticker, or calendar years leaked
+        for forbidden in ("00005", "0005.HK", "滙豐控股", "0011.HK", "2388.HK", "2024", "2025", "2026", "HKEX"):
+            self.assertNotIn(forbidden, dumped, f"Leaked token: {forbidden}")
+
+        # Chronological period mapping preserved
+        pids = [p["period_id"] for p in blinded["periods_verified"]]
+        self.assertEqual(pids, ["Period T-2", "Period T-1", "Period T"])
+        self.assertEqual(blinded["ttm_verified"][0]["period_id"], "Period T_TTM")
+        self.assertIn("Period T-1_vs_Period T-2", blinded["cross_period_deltas"]["yoy_flow_pct"])
+        self.assertIn("Period T_vs_Period T-1_BS", blinded["cross_period_deltas"]["sequential_bs_pct"])
+
+        # Numeric values & industry metadata intact
+        self.assertEqual(blinded["meta"]["company_name"], "Company X")
+        self.assertEqual(blinded["meta"]["industry"], "銀行業")
+        self.assertEqual(blinded["periods_verified"][2]["ratios"]["gross_margin_pct"], 43.0)
+        self.assertEqual(blinded["report_metrics_blinded"]["rotce_pct"], 15.2)
+        self.assertEqual(blinded["market_valuation"]["peer_comparison"]["peer_symbols"], ["Peer 1", "Peer 2"])
+        self.assertTrue(blinded["blinding_manifest"]["calendar_dates_stripped"])
+
+
 class TestSyncGdrive(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
