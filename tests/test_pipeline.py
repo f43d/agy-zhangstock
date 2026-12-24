@@ -349,5 +349,39 @@ class TestUpgradePackDeterministic(unittest.TestCase):
         self.assertTrue(blinded["blinding_manifest"]["calendar_dates_stripped"])
 
 
+class TestSyncGdrive(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sg = load_mod("sync_gdrive", SCRIPTS / "sync_gdrive.py")
+
+    def test_detect_company_and_period_and_collect_files(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "companies" / "00005_匯豐控股" / "reports").mkdir(parents=True)
+            (root / "companies" / "00005_匯豐控股" / "reports" / "00005_FY2025.pdf").write_bytes(b"%PDF")
+            (root / "workspace" / "00005").mkdir(parents=True)
+            (root / "workspace" / "00005" / "00005_FY2025_ocr.md").write_text("ok", encoding="utf-8")
+            (root / "output").mkdir(parents=True)
+            (root / "output" / "00005_2026Q3_zhang_report.pdf").write_bytes(b"%PDF")
+            (root / "output" / "00005_2026Q3_zhang_report.html").write_text("<html/>", encoding="utf-8")
+            (root / "output" / "00005_滙豐控股_2026Q3_持有觀察_80分.md").write_text("# report", encoding="utf-8")
+
+            self.assertEqual(self.sg.detect_company_name(root, "00005"), "滙豐控股")
+            self.assertEqual(self.sg.detect_period(root, "00005"), "2026Q3")
+            self.assertEqual(len(self.sg.collect_local_pdfs(root, "00005")), 1)
+            self.assertEqual(len(self.sg.collect_local_ocr_files(root, "00005")), 1)
+            self.assertEqual(len(self.sg.collect_local_deliverables(root, "00005", "2026Q3")), 3)
+
+    def test_graceful_degradation_without_gdrive(self):
+        parser = self.sg.build_parser()
+        args = parser.parse_args(["--pull", "00005"])
+        args.code = "00005"
+        self.assertEqual(self.sg.cmd_pull(args, None), 0)
+        args_strict = parser.parse_args(["--pull", "00005", "--strict"])
+        args_strict.graceful = False
+        args_strict.code = "00005"
+        self.assertEqual(self.sg.cmd_pull(args_strict, None), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -37,5 +37,5 @@ description: 張氏法證財務分析常駐鐵律、一句話觸發規則、樣�
   - 查閱財報 OCR 檔（`*_ocr.md`）一律先用 `python3 scripts/slice_ocr.py index/search/pages` 精準抽頁，嚴禁把整本數百 KB 財報直接讀進 LLM 上下文。
   - 撰寫長檔（如 `report_v1.md`）採分段寫入（每次 ≤2,500 tokens，配合 `Append: true`），避免單次長串流逾時斷線。
 - 絕不在 repo、報告或對話中輸出任何 API key、OAuth token 或帳號密鑰（DashScope、Mistral、MinerU 等）。
-- 原始財報 PDF（`companies/*/reports/*.pdf`）、分卷 PDF（`workspace/*.pdf`、`workspace/**/*.pdf`）、OCR 斷點快取（`*.cache.jsonl`）與 OCR 圖片不入 git；文字與 JSON 底稿入倉保留法證軌跡。
+- 原始財報 PDF（`companies/*/reports/*.pdf`）、分卷 PDF（`workspace/**/*.pdf`）、重型 OCR 原始轉錄（`workspace/**/*_ocr.md`、`workspace/mineru_*/`）、OCR 斷點快取（`*.cache.jsonl`）、OCR 圖片與渲染成品（`output/*.pdf`、`output/*.html`）不入 git，統一歸檔於 Google Drive `Zhang-Stocks/<code>_<公司名>/`；輕量結構化 JSON、已消化法證底稿、內容契約與 NotebookLM `.md` 入倉保留跨平台可攜式記憶。
 - 教育性研究用途，非投資建議。

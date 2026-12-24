@@ -43,3 +43,12 @@
   - 引入 `SCAFFOLD-VERSION`、`CLAUDE.md`、`.agents/agents/{planner,executor,reviewer}.md`、`.agents/skills/{bootstrap,call-it-a-day,new-project,resume,review-change}/`、`scripts/{end-of-day.py,check_rules_sync.py,sync_scaffold.py}` 及 `docs/{HANDOFF.md,AI-WORKFLOW.md,CODE-COMMENTS.md,PERMANENCE.md,sessions/}`，並於 `AGENTS.md` 補齊跨專案共享規則段。
   - 為相容本倉 `scripts -> .agents/skills/zhang-financial-analysis/scripts` 相對符號連結，於 `check_rules_sync.py` 與 `end-of-day.py` 加入符號連結安全之專案根目錄回退（`Path.cwd()`／`os.getcwd()`）。
 - **理由**：與 `f43d` 旗下所有 Antigravity 專案對齊統一的規則檢查、版本追蹤（`sync_scaffold.py`）與每日收工快照（`/call-it-a-day`）流程，同時保留本倉既有的張氏法證結構與符號連結設計。
+
+## ADR-006：混合儲存架構（GitHub 輕量可攜式記憶 ＋ Google Drive 長期重型快取與歸檔）
+- **日期**：2026-12-23
+- **狀態**：已採納
+- **決策**：
+  - **GitHub（`f43d/agy-zhangstock`）— 可攜式純文字記憶**：僅追蹤程式碼、技能、樣式資產、`companies/<code>_<公司>/stance.md`、輕量結構化 JSON 與已消化法證底稿（`workspace/<code>/`）以及 NotebookLM 專用 `.md`（`output/`）。以 `.gitignore` 排除重型原始 PDF、OCR 轉錄檔（`workspace/**/*_ocr.md`、`workspace/mineru_*/`）與渲染成品（`output/*.pdf`、`output/*.html`）。
+  - **Google Drive（`Zhang-Stocks/`）— 長期重型快取與歸檔**：建立並掛載專案資源 `Zhang-Stocks/`，採 `<code>_<公司名>/{raw_pdfs/, ocr_cache/, reports/<period>/}` 分層結構。
+  - **標準庫同步腳本與增量差異模式**：新增 `scripts/sync_gdrive.py`（`--status`、`--pull <code>`、`--push <code> --period <period>`），支援 `<code>_` 前綴匹配（防 `匯`/`滙` 異體字重複建夾）、冪等 `update`/`upload` 與未連線時優雅降級（退出碼 0）；更新 `SKILL.md` Phase 0／1／5 導入增量差異模式（Incremental Delta Mode）與審計後自動歸檔。
+- **理由**：保持 Git 倉庫輕量且跨 AI harness 100% 可攜，同時避免未來季度／中期重跑時重複下載 PDF 或重複支付 OCR 費用，且對 Google Drive 零硬依賴。
