@@ -26,7 +26,7 @@ commandExecutionPolicy: auto
        python3 scripts/ocr_qwen.py --input <pdf> --output workspace/<輸出>.md --workers 8
      ```
      - 憑證由腳本自動讀 `DASHSCOPE_API_KEY`／`~/.secrets/dashscope_api_key` 與 `DASHSCOPE_BASE_URL`（**嚴禁印出或讀取 key 內容**）。
-     - 無 50MB／頁數限制，自動逐頁轉圖並行解析，每頁帶 `<!-- page N -->` 標記與標準 Markdown 表格；必要時可用 `--pages 1-10,173-185` 先抽核心頁。
+     - **提速優先（兩段式精準 `--pages` OCR）**：凡超過 80 頁之大型年報／中報，**優先**先用 `--pages 1-6` 解析目錄頁，鎖定合併三表、母公司三表與核心附註（存貨、應收賬齡、有息負債與到期結構、受限資產、關聯方、分部／銀行專項附註）所在頁碼區間（通常僅 40–60 頁），再用 `--pages` 精準解析核心頁，避免全本 250+ 頁 OCR 耗時（後續若法證深挖缺頁再補抽該頁區間）；80 頁以下小型業績公告可直接全本解析。每頁帶 `<!-- page N -->` 標記與標準 Markdown 表格。
    - **② 備援 Mistral OCR（`scripts/ocr_mistral.py`）**：當 DashScope 憑證缺失或不可用時切換；若單檔 >50MB，先用 `uv run --python 3.12 --with pypdf` 分卷並重編第二卷 `<!-- page N -->` 頁碼後合併，分卷 PDF 用完即刪。
    - **③ 恆等式 FAIL 自動重抽層**：若 `verify_financials.py` 報恆等式 FAIL 且排除抽取筆誤後仍為 OCR 表格錯位，若本機已配置 `mineru-open-api`，改用 `mineru-open-api extract <pdf> -o workspace/mineru_<tag> -f md`（precision 模式）重抽同一份。
 2. **結構化抽取至 `workspace/<code>/raw_extracted.json`（嚴防上下文膨脹與斷流）**：

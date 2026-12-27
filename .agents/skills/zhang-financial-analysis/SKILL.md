@@ -50,32 +50,29 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
    python3 .agents/skills/fetch-financial-reports/scripts/fetch_reports.py --code <5位代碼> --lab-root .
    ```
 3. **行業與準則識別**：依主營業務強制讀取 `references/industry-matrix.md`，鎖定對應行業模組、HKFRS/CAS 校準規則與第 8 模組補充法證透鏡（含 8K 觸發式選配：科技／高股份支付→稀釋調整；長壽命公用→fade／現行成本；收入或準備異常→預設 checklist；命中與否皆於報告附錄註明）。
-4. **派遣 `zhang-extractor` 子代理**（`invoke_subagent`, `TypeName: "zhang-extractor"`, `Model: "flash"`）：
-   - 嚴禁對本地或 Google Drive `ocr_cache/` 已有之歷史期 `*_ocr.md` 重複執行 OCR；僅對尚未 OCR 之新財報依 D7 三級 OCR 鏈（**① 首選 `scripts/ocr_qwen.py`（`qwen3.5-ocr`，無 50MB/頁數限制、直出 Markdown 表格與 `<!-- page N -->`，支援 `--pages` 抽頁或全本）** → ② 備援 `scripts/ocr_mistral.py`（Mistral OCR，>50MB 用 `pypdf` 分卷並重編第二卷頁碼）→ ③ 恆等式 FAIL 自動重抽 `mineru-open-api extract` precision）產出 `workspace/<code>/<代碼>_<期間>_ocr.md`。
-   - 抽取三表與附註至 `workspace/<code>/raw_extracted.json`（增量模式時保留既有多期數據並追加最新期）。
-   - 執行 `python3 scripts/verify_financials.py --input workspace/<code>/raw_extracted.json --output workspace/<code>/verified_metrics.json`，直到全部會計恆等式 `PASS`（退出碼 0）。
+4. **並行派遣 `zhang-extractor` 與 `zhang-market` 子代理（同一回合啟動，縮短關鍵路徑）**：
+   - **`zhang-extractor`**（`invoke_subagent`, `TypeName: "zhang-extractor"`, `Model: "flash"`）：
+     - 嚴禁對本地或 Google Drive `ocr_cache/` 已有之歷史期 `*_ocr.md` 重複執行 OCR；僅對尚未 OCR 之新財報依 D7 三級 OCR 鏈（**① 首選 `scripts/ocr_qwen.py`（`qwen3.5-ocr`，>80 頁大型財報優先採兩段式精準抽頁 `--pages`：先 OCR 目錄頁 1–6 → 再僅針對三表、母公司報表與關鍵附註頁碼執行 OCR，避免全本 250+ 頁耗時）** → ② 備援 `scripts/ocr_mistral.py` → ③ 恆等式 FAIL 自動重抽 `mineru-open-api extract` precision）產出 `workspace/<code>/<代碼>_<期間>_ocr.md`。
+     - 抽取三表與附註至 `workspace/<code>/raw_extracted.json`（增量模式時保留既有多期數據並追加最新期）。
+   - **`zhang-market`**（`invoke_subagent`, `TypeName: "zhang-market"`, `Model: "flash"`）：
+     - 同步並行呼叫 `scripts/fetch_market.py --symbols <標的> --peers <同業1>,<同業2>,<同業3> --sector <auto|bank|general> --output workspace/<code>/market_quotes.json`（免帳號公開 `$0` 行情＋`^TNX` 10Y 美債無風險利率＋確定性同業中位數／百分位排名；銀行業自動停用 `EV/EBITDA`），再以 `google_search` 補齊 3–5 年歷史基準、行業專屬指標（如銀行 `P/TBV`、`ROTCE`、`NIM`、`CET1`）與期後重大公告，輸出 `workspace/<code>/market_context.md`。
+5. **單次確定性恆等式核驗與盲評脫敏（強制）**：
+   - 待兩子代理返回後，**一次執行** `verify_financials.py` 同時完成會計恆等式驗證與市場估值快照（同業中位數、標的百分位、`Dividend Yield − 10Y Rf` 利差）併入，直到全部恆等式 `PASS`（退出碼 0）：
+     ```bash
+     python3 scripts/verify_financials.py --input workspace/<code>/raw_extracted.json --output workspace/<code>/verified_metrics.json --market-quotes workspace/<code>/market_quotes.json
+     python3 scripts/blind_metrics.py --code <code>
+     ```
    - 如需公司特有衍生指標（如 TTM 營運資金天數、全稀釋 EPS／估值、情景價），以確定性腳本寫入 `workspace/<code>/report_metrics.json`。
-5. **產生 Chicago Booth 盲評脫敏底稿（強制）**：
-   ```bash
-   python3 scripts/blind_metrics.py --code <code>
-   ```
-   自動剝離股票代碼、公司名稱與日曆年份／日期（替換為 `Company X` 與 `Period T-k..Period T`），輸出 `workspace/<code>/blinded_metrics.json` 供 Phase 2 `zhang-forensic` 執行盲評。
+   - `blind_metrics.py` 自動剝離股票代碼、公司名稱與日曆年份／日期（替換為 `Company X` 與 `Period T-k..Period T`），輸出 `workspace/<code>/blinded_metrics.json` 供 Phase 2 `zhang-forensic` 執行盲評。
 
 ---
 
-### Phase 2：盲評法證深挖與外部同業對標（雙子代理並行）
+### Phase 2：盲評法證深挖
 
-確認 `workspace/<code>/verified_metrics.json` 全部恆等式 `PASS` 且 `workspace/<code>/blinded_metrics.json` 已生成後，**同一回合並行派遣**：
+確認 `workspace/<code>/verified_metrics.json` 全部恆等式 `PASS` 且 `workspace/<code>/blinded_metrics.json` 已生成後，派遣：
 1. **`zhang-forensic`**（`invoke_subagent`, `TypeName: "zhang-forensic"`, `Model: "pro"`）：
    - **Step 0（強制盲評）**：先只讀取 `workspace/<code>/blinded_metrics.json`，於看見公司名稱與管理層敘事之前，對純核心利潤品質、獲現率、營運資金與槓桿軌跡給出盲評初判並固定寫入 `workspace/<code>/forensic_findings.md` 頂端。
    - **Step 1–2（解盲穿透）**：再讀取 `verified_metrics.json`、`references/industry-matrix.md` 與 OCR 附註（透過 `scripts/slice_ocr.py` 抽頁），完成資產重構、母子公司雙表對比、附註穿透、行業排雷與治理核查，於 `forensic_findings.md` 補上「解盲校正說明」。若為增量差異模式，重點對照上期 `forensic_findings.md` 與 `stance.md` 逐項檢驗差異與預警觸發器。
-2. **`zhang-market`**（`invoke_subagent`, `TypeName: "zhang-market"`, `Model: "flash"`）：
-   - 呼叫 `scripts/fetch_market.py --symbols <標的> --peers <同業1>,<同業2>,<同業3> --sector <auto|bank|general> --output workspace/<code>/market_quotes.json`（免帳號公開 `$0` 行情＋`^TNX` 10Y 美債無風險利率＋確定性同業中位數／百分位排名；銀行業自動停用 `EV/EBITDA`），再以 `google_search` 補齊 3–5 年歷史基準、行業專屬指標（如銀行 `P/TBV`、`ROTCE`、`NIM`、`CET1`）與期後重大公告，輸出 `workspace/<code>/market_context.md`。
-3. **併入確定性市場估值快照**：Phase 2 返回後，若 `workspace/<code>/market_quotes.json` 已產出，主代理補跑一次：
-   ```bash
-   python3 scripts/verify_financials.py --input workspace/<code>/raw_extracted.json --output workspace/<code>/verified_metrics.json --market-quotes workspace/<code>/market_quotes.json
-   ```
-   使第 7 章（「現在貴不貴？」）所需的同業中位數、標的百分位與 `Dividend Yield − 10Y Rf` 利差全部進駐 `verified_metrics.json`，達成全程零心算。
 
 ---
 
@@ -88,32 +85,29 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
 
 ---
 
-### Phase 3：主編（Risk Manager）裁決、內容契約、圖表配置與統一渲染
+### Phase 3：主編（Risk Manager）裁決、並行產出內容契約與圖表配置
 
 1. **讀取規範與全部底稿**：讀取 `references/report-blueprint.md`、`references/style-standard.md`、`workspace/<code>/verified_metrics.json`、`workspace/<code>/report_metrics.json`（若有）、`workspace/<code>/forensic_findings.md`、`workspace/<code>/market_context.md`、`workspace/<code>/debate_transcript.md` 與 `companies/<code>_<名稱>/stance.md`（若有）。
 2. **Risk Manager 裁決整合（不更動既有 9 章骨架與 v1.1 樣式元件）**：
    - 綜合盲評初判與 `debate_transcript.md` 兩回合攻防，將多空核心分歧與風險定價直接收斂至 **Hero `> [!VERDICT]`**（五級建議：強烈買入／買入／持有觀察／減持／賣出 ＋ 三要素：核心理由／與上次相比／什麼會改變看法）。
    - 將多空交鋒中成立的關鍵下行／上行條件轉化為 **第 9 章（「綜合建議與下期修正表」）**的具體量化破位／升級觸發指標（精確至比率、天數、百分位或利差閾值）。
    - **第 7 章（「現在貴不貴？」）**必須直接引用 `verified_metrics.json`（`market_valuation`）與 `market_quotes.json` 中的確定性同業中位數、標的百分位與 `Dividend Yield − 10Y Rf` 利差，嚴禁心算。
-3. **撰寫 v1 內容契約 `workspace/<code>/report_v1.md`**：
-   - Front matter 必含：`code`、`period`、`title`、`subtitle`、`rating`、`rating_level`、`score`、`score_note`、`valuation`、`chips`。
-   - 正文嚴格遵循 9 章骨架與元件契約：`> [!VERDICT]`（五級建議三要素）、`[[kpi]]`（6 格 3×2）、每章 `> [!TLDR]`、`[[fig:ID]]`、`[[cards]]`、`[[terms]]`，附錄前用 `[[appendix]]`（或緊鄰 `## 附錄` 的 `---`）自動收為可折疊技術附錄。
-   - **技術附錄強制加入 D4 降級聲明**：
-     > 本期審計為「同廠異模型 + 確定性腳本」降級版，非跨廠家交叉核驗。
-   - 表格欄頭與圖軸標籤一律使用中文年月（禁用 `FY`/`H1`/`Q3` 欄頭）；首次出現術語先給白話解釋。
-4. **撰寫圖表配置 `workspace/<code>/charts_v1.json`**：
-   - 僅寫 ECharts `option`（`title`、`grid`、`xAxis`、`yAxis`、`series`、`tooltip`、`legend`）及 `height`、`title`、`tell`（「這張圖告訴你什麼」）、`source`。
-   - 字體、色序、關動畫與 SVG renderer 由 `build_report.py` 自動注入；圖高只准 `200 / 240 / 300`，每個 `grid` 單一 Y 軸，禁止雙軸、雷達、柱線混搭。
-5. **執行統一渲染**：
-   ```bash
-   python3 scripts/build_report.py --code <code>
-   ```
-   自動輸出 `output/<code>_<period>_zhang_report.html`、`output/<code>_<period>_zhang_report.pdf`，以及供 Gemini Notebook（NotebookLM）專用的純淨 Markdown `output/<code>_<公司>_<period>_<rating>_<score>分.md`（自動展開全部圖表數據表與圖說、移除私有標籤）。
-6. **密度與視覺驗收**：使用 `uv run --python 3.12 --with pypdfium2 --with pillow` 將 PDF 逐頁轉圖並量測底部空白率，確認平均空白 ≤18%、單頁 ≤35%、無豆腐塊與截斷。
+3. **並行撰寫 `workspace/<code>/report_v1.md` 與 `workspace/<code>/charts_v1.json`（提速）**：
+   - 先約定各章圖表槽位 ID（`[[fig:ID]]`），隨即**並行**產出：
+     - **主編撰寫 `workspace/<code>/report_v1.md`**（分段寫入，每次 ≤2,500 tokens）：
+       - Front matter 必含：`code`、`period`、`title`、`subtitle`、`rating`、`rating_level`、`score`、`score_note`、`valuation`、`chips`。
+       - 正文嚴格遵循 9 章骨架與元件契約：`> [!VERDICT]`（五級建議三要素）、`[[kpi]]`（6 格 3×2）、每章 `> [!TLDR]`、`[[fig:ID]]`、`[[cards]]`、`[[terms]]`，附錄前用 `[[appendix]]`（或緊鄰 `## 附錄` 的 `---`）自動收為可折疊技術附錄。
+       - **技術附錄強制加入 D4 降級聲明**：
+         > 本期審計為「同廠異模型 + 確定性腳本」降級版，非跨廠家交叉核驗。
+       - 表格欄頭與圖軸標籤一律使用中文年月（禁用 `FY`/`H1`/`Q3` 欄頭）；首次出現術語先給白話解釋。
+     - **並行派遣輕量 `flash` 子代理撰寫 `workspace/<code>/charts_v1.json`**：
+       - 僅寫 ECharts `option`（`title`、`grid`、`xAxis`、`yAxis`、`series`、`tooltip`、`legend`）及 `height`、`title`、`tell`（「這張圖告訴你什麼」）、`source`。
+       - 字體、色序、關動畫與 SVG renderer 由 `build_report.py` 自動注入；圖高只准 `200 / 240 / 300`，每個 `grid` 單一 Y 軸，禁止雙軸、雷達、柱線混搭。
+   - 核對 `report_v1.md` 內所有 `[[fig:ID]]` 皆已對齊 `charts_v1.json` 後，**先進入 Phase 4 審計，通過後再一次渲染 PDF**（避免審計修訂前重複跑 Chromium 渲染與轉圖）。
 
 ---
 
-### Phase 4：D4 三層降級獨立審計門禁（強制）
+### Phase 4：先跑 D4 三層降級獨立審計門禁 → 通過後單次統一渲染與視覺驗收（強制）
 
 1. **第一層（確定性腳本閘門，不依賴模型）**：
    ```bash
@@ -124,8 +118,14 @@ description: 運用張新民「張氏財務分析框架」（底子／面子／�
    - 派遣 **`zhang-auditor`**（`invoke_subagent`, `TypeName: "zhang-auditor"`, `Model: "flash"`）。
    - 子代理讀取 `workspace/<code>/` 下的 `report_v1.md`、`charts_v1.json`、`number_check.md` 及底稿 JSON，以結構化格式回傳完整審計報告（`結論 PASS/FAIL` → `BLOCKER 清單` → `WARNING` → `NOTE` → `數值核對表 ≥30 行`）。
    - 主代理將子代理回傳內容原樣寫入 `workspace/<code>/audit_report.md`。
-3. **退回修正閉環（最多 2 輪）**：
-   - 若出現任何 `BLOCKER`（含 `check_numbers.py` 發現的實質數值錯誤），主代理必須修正 `workspace/<code>/report_v1.md`／`charts_v1.json`，重跑 `python3 scripts/build_report.py --code <code>` 與 `python3 scripts/check_numbers.py --code <code>`，再派遣全新 `zhang-auditor` 複審直至 `AUDIT_VERDICT: PASS`。
+3. **退回修正閉環（最多 2 輪，於 PDF 渲染前完成）**：
+   - 若出現任何 `BLOCKER`（含 `check_numbers.py` 發現的實質數值錯誤），主代理必須修正 `workspace/<code>/report_v1.md`／`charts_v1.json`，重跑 `python3 scripts/check_numbers.py --code <code>`，再派遣全新 `zhang-auditor` 複審直至 `AUDIT_VERDICT: PASS`。
+4. **單次統一渲染與密度視覺驗收**（確認 `AUDIT_VERDICT: PASS` 後執行）：
+   ```bash
+   python3 scripts/build_report.py --code <code>
+   ```
+   - 自動輸出 `output/<code>_<period>_zhang_report.html`、`output/<code>_<period>_zhang_report.pdf`，以及供 Gemini Notebook（NotebookLM）專用的純淨 Markdown `output/<code>_<公司>_<period>_<rating>_<score>分.md`（自動展開全部圖表數據表與圖說、移除私有標籤）。
+   - 使用 `uv run --python 3.12 --with pypdfium2 --with pillow` 將 PDF 逐頁轉圖並量測底部空白率，確認平均空白 ≤18%、單頁 ≤35%、無豆腐塊與截斷；若發現排版空白超標，調整圖高或段落後重跑 `build_report.py`。
 
 ---
 
