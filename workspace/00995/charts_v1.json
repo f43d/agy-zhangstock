@@ -1,0 +1,503 @@
+{
+  "fig1": {
+    "height": 300,
+    "title": "圖 1｜核心路產到期分佈與 2026 年第三季車流分化",
+    "tell": "上半圖：2026 年到期或暫續（30.98%）與 2028–2029 年到期或重評（28.89%）合計佔 2025 全年路費近六成（59.87%），特許經營期續期壓力集中在中短期；下半圖：2026 年第三季受施工封閉與平行路網分流影響，高界（-29.17%）、安慶大橋（-20.30%）及泗許（-18.46%）承壓最重，僅寧宣杭承接繞行錄得 +15.41% 增長。",
+    "source": "資料來源：2025 年報第 284–285 頁、2026 年第三季度報告第 12–14 頁；workspace/00995/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["2025 全年路費佔比（%）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["2026 年第三季單季通行費同比（%）"], "top": "51%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 52, "right": 18, "top": 26, "height": "33%" },
+        { "left": 52, "right": 18, "top": "62%", "height": "28%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["2026 年到期或暫續", "2028–2029 年到期或重評", "2032–2033 年到期", "2039–2047 年長尾路產"],
+          "axisLabel": { "fontSize": 9, "interval": 0 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "axisLine": { "onZero": false },
+          "data": ["高界高速", "安慶大橋", "泗許高速", "廣宣高速", "寧宣杭高速"],
+          "axisLabel": { "fontSize": 9.5, "interval": 0 }
+        }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 40 },
+        { "type": "value", "gridIndex": 1, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": -40, "max": 26 }
+      ],
+      "series": [
+        {
+          "name": "2025 全年路費佔比（%）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "barMaxWidth": 38,
+          "data": [
+            { "value": 30.98, "itemStyle": { "color": "#D93025" } },
+            { "value": 28.89, "itemStyle": { "color": "#FA903E" } },
+            { "value": 14.24, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 25.89, "itemStyle": { "color": "#1E8E3E" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 }
+        },
+        {
+          "name": "2026 年第三季單季通行費同比（%）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 34,
+          "data": [
+            { "value": -29.17, "itemStyle": { "color": "#D93025" }, "label": { "position": "bottom" } },
+            { "value": -20.30, "itemStyle": { "color": "#D93025" }, "label": { "position": "bottom" } },
+            { "value": -18.46, "itemStyle": { "color": "#D93025" }, "label": { "position": "bottom" } },
+            { "value": -12.35, "itemStyle": { "color": "#FA903E" }, "label": { "position": "bottom" } },
+            { "value": 15.41, "itemStyle": { "color": "#1E8E3E" }, "label": { "position": "top" } }
+          ],
+          "label": { "show": true, "formatter": "{c}%", "fontSize": 8.5 }
+        }
+      ]
+    }
+  },
+  "fig2": {
+    "height": 300,
+    "title": "圖 2｜剝除建造服務噪音後，主業毛利率其實有多穩？",
+    "tell": "上半圖：表觀營業收入下滑主要源自零毛利建造服務收入大幅收縮，剔除建造噪音後的核心營收 2025 全年實為增長 +13.41%（45.65 億升至 51.76 億元）；下半圖：表觀毛利率受建造佔比影響在 35.6%–44.0% 間劇烈擺動，但剔除建造後的真實主業毛利率始終穩守 54.5%–60.1% 高位。",
+    "source": "資料來源：2025 年報第 217 頁、2026 中期報告第 22 頁、2026 年第三季度報告第 11 頁；workspace/00995/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["表觀營業收入（億元）", "剔除建造核心營收（億元）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["表觀毛利率（%）", "剔除建造真實毛利率（%）"], "top": "52%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 52, "right": 18, "top": 26, "height": "34%" },
+        { "left": 52, "right": 18, "top": "63%", "height": "26%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["2024 全年", "2025 上半年", "2025 全年", "2026 上半年", "2026 首九個月"],
+          "axisLabel": { "fontSize": 9.5, "interval": 0 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "data": ["2024 全年", "2025 上半年", "2025 全年", "2026 上半年", "2026 首九個月"],
+          "axisLabel": { "fontSize": 9.5, "interval": 0 }
+        }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "億元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 95 },
+        { "type": "value", "gridIndex": 1, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": 25, "max": 72 }
+      ],
+      "series": [
+        {
+          "name": "表觀營業收入（億元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "itemStyle": { "color": "#1A73E8" },
+          "data": [76.98, 37.41, 67.22, 32.27, 50.61],
+          "label": { "show": true, "position": "top", "fontSize": 8.5 }
+        },
+        {
+          "name": "剔除建造核心營收（億元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "itemStyle": { "color": "#12B5CB" },
+          "data": [45.65, 25.18, 51.76, 25.37, 38.05],
+          "label": { "show": true, "position": "top", "fontSize": 8.5 }
+        },
+        {
+          "name": "表觀毛利率（%）",
+          "type": "line",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "smooth": false,
+          "symbolSize": 6,
+          "itemStyle": { "color": "#FA903E" },
+          "data": [35.63, 36.71, 43.82, 43.97, 42.66],
+          "label": { "show": true, "position": "bottom", "formatter": "{c}%", "fontSize": 8.5 }
+        },
+        {
+          "name": "剔除建造真實毛利率（%）",
+          "type": "line",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "smooth": false,
+          "symbolSize": 6,
+          "itemStyle": { "color": "#1E8E3E" },
+          "data": [60.09, 54.53, 56.90, 55.92, 56.74],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8.5 }
+        }
+      ]
+    }
+  },
+  "fig3": {
+    "height": 240,
+    "title": "圖 3｜帳面利潤高增背後：長鑫科技紙面浮盈與扣非主業背離",
+    "tell": "2026 年第三季單季表觀歸母淨利按中國準則錄得 7.40 億元（同比 +43.21%），但其中無現金流入的公允價值變動稅前浮盈高達 3.01 億元（首九個月累計 4.20 億元），扣除非經常性損益後的歸母淨利實際僅為 5.10 億元（首九個月累計 14.21 億元，同比僅 +3.48%）。",
+    "source": "資料來源：2025 年報、2026 中期報告、2026 年第三季度報告第 5、11–12 頁；workspace/00995/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": {
+        "data": ["表觀歸母淨利（億元）", "扣非歸母淨利（億元）", "公允價值變動稅前收益（億元）"],
+        "top": 0,
+        "textStyle": { "fontSize": 10 }
+      },
+      "grid": { "left": 52, "right": 18, "top": 32, "bottom": 28 },
+      "xAxis": {
+        "type": "category",
+        "data": ["2025 全年", "2026 上半年", "2026 首九個月", "2026 第三季單季"],
+        "axisLabel": { "fontSize": 9.5, "interval": 0 }
+      },
+      "yAxis": { "type": "value", "name": "億元人民幣", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 23 },
+      "series": [
+        {
+          "name": "表觀歸母淨利（億元）",
+          "type": "bar",
+          "itemStyle": { "color": "#1A73E8" },
+          "data": [18.77, 10.08, 17.47, 7.40],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "扣非歸母淨利（億元）",
+          "type": "bar",
+          "itemStyle": { "color": "#12B5CB" },
+          "data": [17.89, 9.11, 14.21, 5.10],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "公允價值變動稅前收益（億元）",
+          "type": "bar",
+          "itemStyle": { "color": "#FA903E" },
+          "data": [0.11, 1.18, 4.20, 3.01],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "fig4": {
+    "height": 300,
+    "title": "圖 4｜資產結構金融化與有息負債台階式跳升",
+    "tell": "上半圖：隨 2026 年初大手筆參股山東高速及增持深高速，投資資產佔總資產比重由 2024 年底的 3.34% 急升至 2026 年 9 月底的 18.04%；下半圖：真實有息負債自 2024 年底的 82.18 億元暴增 86.44% 至 153.20 億元，貨幣資金則逐步消耗回落至 34.79 億元。",
+    "source": "資料來源：2025 年報、2026 中期報告、2026 年第三季度報告；workspace/00995/verified_metrics.json 與 report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["廣義經營資產佔比（%）", "投資資產佔比（%）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["真實有息負債（億元）", "貨幣資金（億元）"], "top": "52%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 52, "right": 18, "top": 26, "height": "34%" },
+        { "left": 52, "right": 18, "top": "63%", "height": "27%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["2024 年底", "2025 年底", "2026 年 6 月底", "2026 年 9 月底"],
+          "axisLabel": { "fontSize": 9.5, "interval": 0 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "data": ["2024 年底", "2025 年底", "2026 年 6 月底", "2026 年 9 月底"],
+          "axisLabel": { "fontSize": 9.5, "interval": 0 }
+        }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 115, "interval": 25 },
+        { "type": "value", "gridIndex": 1, "name": "億元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 190 }
+      ],
+      "series": [
+        {
+          "name": "廣義經營資產佔比（%）",
+          "type": "bar",
+          "stack": "asset",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "barMaxWidth": 38,
+          "itemStyle": { "color": "#1A73E8" },
+          "data": [96.66, 94.68, 83.31, 81.96],
+          "label": { "show": true, "position": "inside", "formatter": "{c}%", "fontSize": 8.5, "color": "#FFFFFF" }
+        },
+        {
+          "name": "投資資產佔比（%）",
+          "type": "bar",
+          "stack": "asset",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "barMaxWidth": 38,
+          "itemStyle": { "color": "#FA903E" },
+          "data": [3.34, 5.32, 16.69, 18.04],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8.5 }
+        },
+        {
+          "name": "真實有息負債（億元）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "itemStyle": { "color": "#D93025" },
+          "data": [82.18, 145.57, 153.66, 153.20],
+          "label": { "show": true, "position": "top", "fontSize": 8.5 }
+        },
+        {
+          "name": "貨幣資金（億元）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "itemStyle": { "color": "#12B5CB" },
+          "data": [46.45, 52.47, 42.03, 34.79],
+          "label": { "show": true, "position": "top", "fontSize": 8.5 }
+        }
+      ]
+    }
+  },
+  "fig5": {
+    "height": 300,
+    "title": "圖 5｜資產負債率逼近六成中樞與 2027 資本開支高峰倍數",
+    "tell": "上半圖：合併資產負債率由 2024 年底的 34.89% 急升至 2026 年 6 月底 56.85%（9 月底為 54.18%），明顯逼近高速公路行業 60% 負債中樞；下半圖：2027 年計劃資本開支高達 43.92 億元，推動資本開支對折舊攤銷倍數從近 12 個月的 1.00 倍驟躍至 3.28 倍高峰。",
+    "source": "資料來源：2025 年報、2026 中期報告、2026 年第三季度報告及 2026 年 12 月 17 日 H 股增發通函；workspace/00995/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["資產負債率（%）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["資本開支對折舊攤銷（倍）"], "top": "52%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 52, "right": 84, "top": 26, "height": "34%" },
+        { "left": 52, "right": 84, "top": "63%", "height": "27%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["2024 年底", "2025 年底", "2026 年 6 月底", "2026 年 9 月底"],
+          "axisLabel": { "fontSize": 9.5, "interval": 0 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "data": ["2024 全年", "2025 全年", "2026 上半年", "近 12 個月", "2027 計劃壓力測試"],
+          "axisLabel": { "fontSize": 9, "interval": 0 }
+        }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 72 },
+        { "type": "value", "gridIndex": 1, "name": "倍", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 4.0 }
+      ],
+      "series": [
+        {
+          "name": "資產負債率（%）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "barMaxWidth": 38,
+          "data": [
+            { "value": 34.89, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 53.25, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 56.85, "itemStyle": { "color": "#FA903E" } },
+            { "value": 54.18, "itemStyle": { "color": "#1A73E8" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8.5 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#D93025" },
+            "label": { "formatter": "行業中樞 60%", "position": "end", "fontSize": 8.5, "color": "#D93025" },
+            "data": [{ "yAxis": 60 }]
+          }
+        },
+        {
+          "name": "資本開支對折舊攤銷（倍）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 34,
+          "data": [
+            { "value": 2.30, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 1.65, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 0.86, "itemStyle": { "color": "#1E8E3E" } },
+            { "value": 1.00, "itemStyle": { "color": "#1E8E3E" } },
+            { "value": 3.28, "itemStyle": { "color": "#D93025" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c} 倍", "fontSize": 8.5 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#1E8E3E" },
+            "label": { "formatter": "1.0 倍維持線", "position": "end", "fontSize": 8.5, "color": "#1E8E3E" },
+            "data": [{ "yAxis": 1.0 }]
+          }
+        }
+      ]
+    }
+  },
+  "fig6": {
+    "height": 300,
+    "title": "圖 6｜現金造血強勁，但 2027 擴建高峰令自由現金流轉負",
+    "tell": "上半圖：統一還原至中國準則口徑後，核心利潤獲現倍數由 1.28 倍連升至 1.52 倍，穩定高於 1.2 倍健康線；下半圖：近 12 個月模擬港準則自由現金流雖回升至 17.28 億元，但 2027 年面對 43.92 億元改擴建支出將轉負 13.26 億元，須靠外部融資填補。",
+    "source": "資料來源：2025 年報、2026 中期報告、2026 年第三季度報告及 H 股增發通函；workspace/00995/verified_metrics.json 與 report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["統一中國準則核心利潤獲現倍數（倍）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["自由現金流（億元人民幣）"], "top": "52%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 52, "right": 84, "top": 26, "height": "33%" },
+        { "left": 52, "right": 84, "top": "62%", "height": "28%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["2024 全年", "2025 上半年", "2025 全年", "2026 上半年", "2026 首九個月"],
+          "axisLabel": { "fontSize": 9.5, "interval": 0 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "axisLine": { "onZero": false },
+          "data": ["2024 全年", "2025 全年", "近 12 個月（模擬港準則）", "2027 計劃壓力測試"],
+          "axisLabel": { "fontSize": 9, "interval": 0 }
+        }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "倍", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": 1.0, "max": 1.75 },
+        { "type": "value", "gridIndex": 1, "name": "億元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": -20, "max": 24 }
+      ],
+      "series": [
+        {
+          "name": "統一中國準則核心利潤獲現倍數（倍）",
+          "type": "line",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "smooth": false,
+          "symbolSize": 6,
+          "itemStyle": { "color": "#1E8E3E" },
+          "data": [1.28, 1.33, 1.45, 1.49, 1.52],
+          "label": { "show": true, "position": "top", "formatter": "{c} 倍", "fontSize": 8.5 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#1A73E8" },
+            "label": { "formatter": "1.2 倍健康線", "position": "end", "fontSize": 8.5, "color": "#1A73E8" },
+            "data": [{ "yAxis": 1.2 }]
+          }
+        },
+        {
+          "name": "自由現金流（億元人民幣）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 38,
+          "data": [
+            { "value": 4.29, "itemStyle": { "color": "#12B5CB" }, "label": { "position": "top" } },
+            { "value": 10.60, "itemStyle": { "color": "#1A73E8" }, "label": { "position": "top" } },
+            { "value": 17.28, "itemStyle": { "color": "#1E8E3E" }, "label": { "position": "top" } },
+            { "value": -13.26, "itemStyle": { "color": "#D93025" }, "label": { "position": "bottom" } }
+          ],
+          "label": { "show": true, "fontSize": 8.5 }
+        }
+      ]
+    }
+  },
+  "fig7": {
+    "height": 300,
+    "title": "圖 7｜港股高速同業對標：市賬率居冠、股息率偏低",
+    "tell": "上半圖：皖通高速市賬率高達 1.623 倍，居六家港股同業之首（較同業中位數 0.631 倍溢價 157.2%）；下半圖：按現價 14.78 港元計，股息率僅 5.24%（列第 20 百分位，低於同業中位數 7.13%），對比美國 10 年國債（5.03%）利差僅剩 21 個基點，但相對中國 10 年國債（1.56%）仍有 368 個基點息差。",
+    "source": "資料來源：Yahoo Finance（截至 2026 年 12 月 24 日收市）；workspace/00995/market_quotes.json 與 report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["市賬率（倍）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["股息率（%）"], "top": "52%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 48, "right": 112, "top": 26, "height": "34%" },
+        { "left": 48, "right": 112, "top": "63%", "height": "27%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["皖通高速", "江蘇寧滬", "浙江滬杭甬", "深圳高速", "四川成渝", "越秀交通"],
+          "axisLabel": { "fontSize": 9, "interval": 0 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "data": ["皖通高速", "江蘇寧滬", "浙江滬杭甬", "深圳高速", "四川成渝", "越秀交通"],
+          "axisLabel": { "fontSize": 9, "interval": 0 }
+        }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "倍", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 2.0 },
+        { "type": "value", "gridIndex": 1, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 9.5 }
+      ],
+      "series": [
+        {
+          "name": "市賬率（倍）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "barMaxWidth": 32,
+          "data": [
+            { "value": 1.623, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 1.108, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 0.631, "itemStyle": { "color": "#9AA0A6" } },
+            { "value": 0.631, "itemStyle": { "color": "#9AA0A6" } },
+            { "value": 0.695, "itemStyle": { "color": "#9AA0A6" } },
+            { "value": 0.382, "itemStyle": { "color": "#9AA0A6" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c} 倍", "fontSize": 8.5 }
+        },
+        {
+          "name": "股息率（%）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 32,
+          "data": [
+            { "value": 5.24, "itemStyle": { "color": "#FA903E" } },
+            { "value": 7.64, "itemStyle": { "color": "#1E8E3E" } },
+            { "value": 7.13, "itemStyle": { "color": "#1E8E3E" } },
+            { "value": 4.12, "itemStyle": { "color": "#9AA0A6" } },
+            { "value": 6.66, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 7.82, "itemStyle": { "color": "#1E8E3E" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8.5 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed" },
+            "data": [
+              {
+                "yAxis": 5.03,
+                "lineStyle": { "color": "#D93025" },
+                "label": { "formatter": "美國 10 年國債 5.03%", "position": "end", "fontSize": 8, "color": "#D93025" }
+              },
+              {
+                "yAxis": 1.56,
+                "lineStyle": { "color": "#1A73E8" },
+                "label": { "formatter": "中國 10 年國債 1.56%", "position": "end", "fontSize": 8, "color": "#1A73E8" }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
