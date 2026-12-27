@@ -2,6 +2,14 @@
 
 All notable changes to `agy-zhangstock` are documented in this file.
 
+## [2026-12-27]
+
+### Added
+- **選配分段模式（草擬／完成）**：新增 `DRAFT_SOP.md`（Gemini Tasks Web 觸發「草擬 `<代碼>`」／`Draft <代碼>`）與 `.agents/skills/finalize-report/SKILL.md`（Antigravity 觸發「完成 `<代碼>`」／`Finalize <代碼>`），並於 `AGENTS.md` 註冊。
+
+### Changed
+- **管線並行提速與精準 OCR**：Phase 1 改為並行派遣 `zhang-extractor` ＋ `zhang-market` 並單次合併 `verify_financials.py --market-quotes`；`zhang-extractor.md` 針對 >80 頁財報預設採兩段式 `--pages` 目錄定位 OCR；Phase 3 並行產出 `charts_v1.json` 與 `report_v1.md`；Phase 4 先完成 D4 審計通過後再單次執行 `build_report.py` 與空白率驗收。
+
 ## [2026-12-23] — `$0 Upgrade Pack (HKEX / A-Share Edition)`
 
 ### Added

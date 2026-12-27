@@ -52,3 +52,11 @@
   - **Google Drive（`Zhang-Stocks/`）— 長期重型快取與歸檔**：建立並掛載專案資源 `Zhang-Stocks/`，採 `<code>_<公司名>/{raw_pdfs/, ocr_cache/, reports/<period>/}` 分層結構。
   - **標準庫同步腳本與增量差異模式**：新增 `scripts/sync_gdrive.py`（`--status`、`--pull <code>`、`--push <code> --period <period>`），支援 `<code>_` 前綴匹配（防 `匯`/`滙` 異體字重複建夾）、冪等 `update`/`upload` 與未連線時優雅降級（退出碼 0）；更新 `SKILL.md` Phase 0／1／5 導入增量差異模式（Incremental Delta Mode）與審計後自動歸檔。
 - **理由**：保持 Git 倉庫輕量且跨 AI harness 100% 可攜，同時避免未來季度／中期重跑時重複下載 PDF 或重複支付 OCR 費用，且對 Google Drive 零硬依賴。
+
+## ADR-007：選配跨平台分段流程（草擬／完成）與零折損並行提速
+- **日期**：2026-12-27
+- **狀態**：已採納
+- **決策**：
+  - 保留預設一句話全流程（「用張氏框架分析 `<代碼>`」）為單標的最高品質路徑；另增設選配兩段式流程（`DRAFT_SOP.md`「草擬 `<代碼>`」於 Gemini Tasks 獨立配額池產出底稿 → `finalize-report`「完成 `<代碼>`」回 Antigravity 執行 D4 唯讀審計、Chrome A4 PDF 渲染與 Drive 歸檔）。
+  - 流水線改為 Phase 1 並行抽取＋行情、>80 頁財報兩段式 `--pages` 精準 OCR、Phase 3 並行產出圖表與正文，並於 Phase 4 審計通過後再單次渲染 PDF。
+- **理由**：在不犧牲 D4 獨立審計、確定性恆等式門禁與 A4 排版品質的前提下，將單份報告耗時由 ~30 分鐘壓縮至 ~12–16 分鐘，並於 Antigravity 配額吃緊時可無縫借用 Gemini Web 獨立配額池。
