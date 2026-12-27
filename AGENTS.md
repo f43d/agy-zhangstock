@@ -6,6 +6,10 @@
 
 直接輸入：**「用張氏框架分析 00992」**（或任何港股／A 股代碼或公司名），亦可用 `/zhang-financial-analysis` 觸發完整 Phase 0–5 流水線。詳細 SOP 見 `.agents/skills/zhang-financial-analysis/SKILL.md`。
 
+- **選配分段模式（省配額）：**
+  - 於 Gemini Tasks（Web）輸入 **「草擬 `<代碼>`」**（或 **`Draft <代碼>`**）→ 自動依 `DRAFT_SOP.md` 執行 Phase 1–3 底稿並推送至 `draft/<code>`。
+  - 回到 Antigravity 輸入 **「完成 `<代碼>`」**（或 **`Finalize <代碼>`**／`/finalize-report <代碼>`）→ 依 `.agents/skills/finalize-report/SKILL.md` 執行 Phase 4 獨立審計＋Phase 5 A4 PDF 與 Google Drive 歸檔。
+
 ## 專案結構
 
 - `.agents/rules/zhang-iron-rules.md` — 常駐六條法證鐵律、一句話觸發與 D4 審計降級規範

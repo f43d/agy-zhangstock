@@ -10,7 +10,7 @@ description: 選配分段流程 Stage 2 — 拉取由 Gemini Tasks（或外部�
 
 ## 一句話觸發
 
-- **`Finalize <代碼>`** ／ **`/finalize-report <代碼>`** ／ **`Finalize draft/<代碼>`**
+- **「完成 `<代碼>`」** ／ **`Finalize <代碼>`** ／ **`/finalize-report <代碼>`**
 
 ---
 

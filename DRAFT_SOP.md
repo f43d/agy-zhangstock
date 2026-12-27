@@ -5,7 +5,7 @@
 
 ## 啟動指令（於 Gemini Tasks Web 連接 `f43d/agy-zhangstock` 後輸入）
 
-> **`Follow DRAFT_SOP.md for <代碼>`** *(例如：`Follow DRAFT_SOP.md for 00700`)*
+> **「草擬 `<代碼>`」** 或 **`Draft <代碼>`** *(例如：`草擬 00700` 或 `Draft 00700`)*
 
 ---
 
