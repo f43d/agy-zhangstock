@@ -1,0 +1,376 @@
+{
+  "fig1": {
+    "height": 240,
+    "title": "圖 1｜境內外誰更會賺？地區分部除稅前利潤結構（億元人民幣）",
+    "tell": "中國內地仍是規模主體（2026 上半年佔 72.86%），但中銀香港與海外板塊穩定貢獻 27%–28% 除稅前利潤，是中行在境內低息週期裡獨有的高息對沖引擎。",
+    "source": "資料來源：2025 年報附註五、44 第 253 頁；2026 中期報告附註三、32 第 132 頁；workspace/03988/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": { "data": ["2025 全年（億元）", "2026 上半年（億元）"], "top": 0, "textStyle": { "fontSize": 10 } },
+      "grid": { "left": 58, "right": 18, "top": 30, "bottom": 28 },
+      "xAxis": {
+        "type": "category",
+        "data": ["中國內地", "中銀香港集團", "港澳台其他", "其他國家和地區"],
+        "axisLabel": { "fontSize": 10 }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "億元人民幣",
+        "nameTextStyle": { "fontSize": 9 },
+        "axisLabel": { "fontSize": 9 },
+        "max": 2500
+      },
+      "series": [
+        {
+          "name": "2025 全年（億元）",
+          "type": "bar",
+          "data": [2173.8, 456.9, 181.0, 207.1],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "2026 上半年（億元）",
+          "type": "bar",
+          "data": [1187.1, 251.9, 86.7, 105.0],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "fig2": {
+    "height": 300,
+    "title": "圖 2｜淨息差企穩了嗎？營業收入、歸母淨利與淨息差走勢",
+    "tell": "上半圖：2026 首九個月營收增 7.05% 至 5,268.0 億元、歸母淨利增 5.53% 至 1,874.8 億元；下半圖：靠負債降本與外幣息差托底，淨息差率先止跌企穩於 1.27%。",
+    "source": "資料來源：2025 年報第 155 頁；2026 中期報告第 80 頁；2026 第三季度報告第 2、8 頁；workspace/03988/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis" },
+      "legend": [
+        { "data": ["營業收入（億元）", "歸屬本行股東淨利潤（億元）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["淨息差 NIM（%）"], "top": "53%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 58, "right": 18, "top": 28, "height": "34%" },
+        { "left": 58, "right": 18, "top": "63%", "height": "26%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["2024 全年", "2025 全年", "2025 首九個月", "2026 首九個月"],
+          "axisLabel": { "fontSize": 10 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "data": ["2024 全年", "2025 全年", "2026 上半年", "2026 首九個月"],
+          "axisLabel": { "fontSize": 10 }
+        }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "億元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 7800 },
+        { "type": "value", "gridIndex": 1, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": 1.15, "max": 1.50 }
+      ],
+      "series": [
+        {
+          "name": "營業收入（億元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [6327.7, 6598.7, 4921.2, 5268.0],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "歸屬本行股東淨利潤（億元）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [2378.4, 2430.2, 1776.6, 1874.8],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "淨息差 NIM（%）",
+          "type": "line",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "symbolSize": 7,
+          "lineStyle": { "width": 2.5, "color": "#1E8E3E" },
+          "itemStyle": { "color": "#1E8E3E" },
+          "data": [1.40, 1.26, 1.27, 1.27],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "fig3": {
+    "height": 300,
+    "title": "圖 3｜表觀不良 1.22% 的背後：境內個人貸款不良率急升與六大行撥備覆蓋率對比",
+    "tell": "上半圖：2026 上半年境內個人住房貸款不良率由 0.60% 跳升至 0.96%（不良餘額半年暴增 56.24%）；下半圖：中行 2026 年 9 月底撥備覆蓋率跌至 198.30%，在國有六大行中墊底。",
+    "source": "資料來源：2026 中期報告附註四、1.1 第 146 頁；六大行 2026 第三季度報告；workspace/03988/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["2024 年末（%）", "2025 年末（%）", "2026 年 6 月底（%）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["2026 年 9 月底撥備覆蓋率（%）"], "top": "52%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 54, "right": 18, "top": 28, "height": "34%" },
+        { "left": 54, "right": 18, "top": "62%", "height": "28%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["個人住房貸款", "個人消費貸款", "個人經營貸款", "信用卡"],
+          "axisLabel": { "fontSize": 10 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "data": ["農業銀行", "建設銀行", "工商銀行", "郵儲銀行", "交通銀行", "中國銀行"],
+          "axisLabel": { "fontSize": 10 }
+        }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 3.0 },
+        { "type": "value", "gridIndex": 1, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": 150, "max": 320 }
+      ],
+      "series": [
+        {
+          "name": "2024 年末（%）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [0.61, 1.60, 1.78, 1.73],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8.5 }
+        },
+        {
+          "name": "2025 年末（%）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [0.60, 2.18, 1.95, 2.18],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8.5 }
+        },
+        {
+          "name": "2026 年 6 月底（%）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [0.96, 2.11, 2.04, 2.37],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8.5 }
+        },
+        {
+          "name": "2026 年 9 月底撥備覆蓋率（%）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 34,
+          "data": [
+            { "value": 289.13, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 233.21, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 211.64, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 204.74, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 200.11, "itemStyle": { "color": "#FA903E" } },
+            { "value": 198.30, "itemStyle": { "color": "#D93025" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#D93025", "width": 1.2 },
+            "label": { "formatter": "200% 心理線", "position": "insideEndTop", "fontSize": 9, "color": "#D93025" },
+            "data": [{ "yAxis": 200 }]
+          }
+        }
+      ]
+    }
+  },
+  "fig4": {
+    "height": 300,
+    "title": "圖 4｜1,650 億注資後本錢還夠嗎？核心一級資本與累計 OCI 儲備走勢",
+    "tell": "上半圖：財政部 1,650 億元定增將核心資本推升至 12.53% 後，一年內已回吐 49 個基點至 12.04%；下半圖：累計其他綜合收益儲備 21 個月內由 952.7 億元大縮水至 170.8 億元，持續侵蝕資本分子。",
+    "source": "資料來源：2025 年報第 93、239 頁；2026 中期報告第 54、123 頁；2026 第三季度報告第 6、11 頁；workspace/03988/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["核心一級資本充足率 CET1（%）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["歸母累計其他綜合收益 OCI 儲備（億元人民幣）"], "top": "52%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 56, "right": 18, "top": 28, "height": "34%" },
+        { "left": 56, "right": 18, "top": "62%", "height": "28%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["2024 年末", "2025 年末（定增後）", "2026 年 6 月底", "2026 年 9 月底"],
+          "axisLabel": { "fontSize": 10 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "data": ["2024 年末", "2025 年末（定增後）", "2026 年 6 月底", "2026 年 9 月底"],
+          "axisLabel": { "fontSize": 10 }
+        }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "%", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": 11.2, "max": 13.0 },
+        { "type": "value", "gridIndex": 1, "name": "億元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "max": 1150 }
+      ],
+      "series": [
+        {
+          "name": "核心一級資本充足率 CET1（%）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "barMaxWidth": 40,
+          "data": [12.20, 12.53, 12.04, 12.04],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#B45309", "width": 1.2 },
+            "label": { "formatter": "11.75% 預警線", "position": "insideEndBottom", "fontSize": 9, "color": "#B45309" },
+            "data": [{ "yAxis": 11.75 }]
+          }
+        },
+        {
+          "name": "歸母累計其他綜合收益 OCI 儲備（億元人民幣）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 40,
+          "itemStyle": { "color": "#FA903E" },
+          "data": [952.7, 598.3, 386.5, 170.8],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "fig5": {
+    "height": 240,
+    "title": "圖 5｜存款增速追不上放貸：批發性負債佔總負債比重連升（%）",
+    "tell": "2026 首九個月出現 1.92 萬億元存款缺口，迫使批發性負債佔總負債比重在 21 個月內由 20.90% 升至 25.18%，突破 24% 警戒回落線，也解釋了為何經營現金流受同業存入拉動暴增。",
+    "source": "資料來源：2025 年報第 157 頁；2026 中期報告第 82 頁；2026 第三季度報告第 11 頁；workspace/03988/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": { "data": ["批發性負債佔總負債比（%）"], "top": 0, "textStyle": { "fontSize": 10 } },
+      "grid": { "left": 54, "right": 18, "top": 30, "bottom": 28 },
+      "xAxis": {
+        "type": "category",
+        "data": ["2024 年末", "2025 年末", "2026 年 6 月底", "2026 年 9 月底"],
+        "axisLabel": { "fontSize": 10 }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "%",
+        "nameTextStyle": { "fontSize": 9 },
+        "axisLabel": { "fontSize": 9 },
+        "min": 18,
+        "max": 28
+      },
+      "series": [
+        {
+          "name": "批發性負債佔總負債比（%）",
+          "type": "bar",
+          "barMaxWidth": 44,
+          "data": [
+            { "value": 20.90, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 22.10, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 23.98, "itemStyle": { "color": "#FA903E" } },
+            { "value": 25.18, "itemStyle": { "color": "#D93025" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9.5 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#B45309", "width": 1.2 },
+            "label": { "formatter": "24.0% 回落觀察線", "position": "insideEndTop", "fontSize": 9, "color": "#B45309" },
+            "data": [{ "yAxis": 24.0 }]
+          }
+        }
+      ]
+    }
+  },
+  "fig6": {
+    "height": 300,
+    "title": "圖 6｜現在貴不貴？國有六大行市賬率對比與三情景目標價（港元）",
+    "tell": "上半圖：中行市賬率 0.595 倍略低於同業中位數 0.603 倍（但股本回報率亦排同業偏低位置）；下半圖：基準情景目標價 HK$5.89 略低於現價 HK$6.055，悲觀下行風險（-24.49%）大於樂觀上行（+17.46%）。",
+    "source": "資料來源：Yahoo Finance（2026-12-28 收市）；workspace/03988/market_quotes.json；workspace/03988/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["H 股市賬率 P/B（倍）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["目標價／現價（港元）"], "top": "52%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 54, "right": 18, "top": 28, "height": "34%" },
+        { "left": 54, "right": 18, "top": "62%", "height": "28%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["農業銀行", "建設銀行", "工商銀行", "中國銀行", "交通銀行", "郵儲銀行"],
+          "axisLabel": { "fontSize": 10 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "data": ["悲觀情景（0.45倍）", "基準情景（0.58倍）", "現價（0.595倍）", "樂觀情景（0.70倍）"],
+          "axisLabel": { "fontSize": 10 }
+        }
+      ],
+      "yAxis": [
+        { "type": "value", "gridIndex": 0, "name": "倍", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": 0.4, "max": 0.8 },
+        { "type": "value", "gridIndex": 1, "name": "港元", "nameTextStyle": { "fontSize": 9 }, "axisLabel": { "fontSize": 9 }, "min": 3.5, "max": 8.0 }
+      ],
+      "series": [
+        {
+          "name": "H 股市賬率 P/B（倍）",
+          "type": "bar",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "barMaxWidth": 34,
+          "data": [
+            { "value": 0.705, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 0.632, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 0.603, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 0.595, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 0.547, "itemStyle": { "color": "#CCCCCC" } },
+            { "value": 0.523, "itemStyle": { "color": "#CCCCCC" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}x", "fontSize": 9 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#6B7280", "width": 1.2 },
+            "label": { "formatter": "中位數 0.603x", "position": "insideEndTop", "fontSize": 9, "color": "#6B7280" },
+            "data": [{ "yAxis": 0.603 }]
+          }
+        },
+        {
+          "name": "目標價／現價（港元）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 40,
+          "data": [
+            { "value": 4.57, "itemStyle": { "color": "#D93025" } },
+            { "value": 5.89, "itemStyle": { "color": "#FA903E" } },
+            { "value": 6.055, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 7.11, "itemStyle": { "color": "#1E8E3E" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "HK${c}", "fontSize": 9 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#1A73E8", "width": 1.2 },
+            "label": { "formatter": "現價 HK$6.055", "position": "insideEndTop", "fontSize": 9, "color": "#1A73E8" },
+            "data": [{ "yAxis": 6.055 }]
+          }
+        }
+      ]
+    }
+  }
+}
