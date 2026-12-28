@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "code": "03618",
+    "company": "重慶農村商業銀行",
+    "period": "2026Q3",
+    "price_date": "2026-12-28",
+    "hkd_per_rmb": 1.1728,
+    "rmb_per_hkd": 0.8527
+  },
+  "valuation_and_dividend": {
+    "price_hkd": 6.72,
+    "price_rmb": 5.7298,
+    "a_price_rmb": 7.19,
+    "ah_premium_pct": 25.48,
+    "market_cap_hkd_billion": 763.19,
+    "shares_yi": 113.57,
+    "bvps_rmb": 12.72,
+    "tbvps_rmb": 12.65,
+    "bvps_hkd": 14.92,
+    "tbvps_hkd": 14.84,
+    "pb_yahoo": 0.45,
+    "pb_calc": 0.45,
+    "ptbv_calc": 0.453,
+    "pe_trailing": 5.51,
+    "pe_forward": 4.57,
+    "dps_2025_final_rmb": 0.11755,
+    "dps_2026_interim_rmb": 0.21575,
+    "dps_full_cycle_rmb": 0.3333,
+    "dps_full_cycle_hkd": 0.3909,
+    "yahoo_ttm_div_yield_pct": 2.02,
+    "yahoo_div_spread_bps": -300.8,
+    "true_div_yield_pct": 5.82,
+    "rf_10y_pct": 5.028,
+    "true_div_spread_bps": 79.2,
+    "buy_trigger_pb": 0.38,
+    "buy_trigger_hkd": 5.67,
+    "buy_trigger_yield_pct": 6.89
+  },
+  "economic_profit_anchor": {
+    "roae_26q3_ann_pct": 10.94,
+    "roe_ttm_yahoo_pct": 9.2,
+    "cost_of_equity_pct": 10.5,
+    "fair_pb_roae_zero_growth": 1.04,
+    "fair_pb_ttm_zero_growth": 0.88,
+    "market_pb_to_fair_pb_ratio": 0.43,
+    "implied_cost_of_equity_pct": 24.31
+  },
+  "stress_and_capital": {
+    "cet1_26q3_pct": 12.53,
+    "cet1_26h1_pct": 12.33,
+    "oci_shock_100bp_rmb_billion": -123.21,
+    "cet1_shock_100bp_bps": -107.8,
+    "cet1_after_100bp_h1_pct": 11.26,
+    "cet1_after_100bp_q3_pct": 11.45
+  },
+  "scenarios": {
+    "bear": {
+      "pb": 0.35,
+      "price_hkd": 5.22,
+      "upside_pct": -22.3,
+      "implied_div_yield_pct": 7.49,
+      "assumption": "零售不良與關注遷徙率惡化、撥備覆蓋率跌破 330% 或證監會整改受阻，估值回撤至區域同業下沿（0.35 倍市賬率）"
+    },
+    "base": {
+      "pb": 0.48,
+      "price_hkd": 7.16,
+      "upside_pct": 6.6,
+      "implied_div_yield_pct": 5.46,
+      "assumption": "董事會如期換屆整改驗收通過、NIM 穩守 1.60% 以上、關注遷徙率回落至 <25%，估值溫和修復至 0.48 倍市賬率"
+    },
+    "bull": {
+      "pb": 0.56,
+      "price_hkd": 8.36,
+      "upside_pct": 24.3,
+      "implied_div_yield_pct": 4.68,
+      "assumption": "消費貸不良見頂、化債落地帶動區域風險溢價收窄，H 股向 A 股估值（0.565 倍）靠攏"
+    }
+  },
+  "scorecard": {
+    "total_score": 70,
+    "blinded_band": "65–72（中樞 67）",
+    "grade": "B+",
+    "dimensions": [
+      {
+        "name": "生息資產與負債格局",
+        "score": 16,
+        "max": 20,
+        "pct": 80
+      },
+      {
+        "name": "信貸資產質量五維",
+        "score": 16,
+        "max": 25,
+        "pct": 64
+      },
+      {
+        "name": "撥備厚實度與排雷",
+        "score": 14,
+        "max": 20,
+        "pct": 70
+      },
+      {
+        "name": "盈利結構與 NIM 質量",
+        "score": 11,
+        "max": 15,
+        "pct": 73
+      },
+      {
+        "name": "資本質量、8A 與治理",
+        "score": 13,
+        "max": 20,
+        "pct": 65
+      }
+    ]
+  }
+}
