@@ -1,0 +1,1548 @@
+{
+  "meta": {
+    "stock_code": "03988.HK",
+    "company_name": "中國銀行股份有限公司",
+    "generated_by": "workspace/03988/compute_report_metrics.py",
+    "currency": "RMB (millions unless noted)",
+    "as_of_date": "2026-12-28"
+  },
+  "yoy_income_statement": {
+    "2025FY_vs_2024FY": {
+      "interest_income": {
+        "curr": 1000907,
+        "prev": 1071539,
+        "diff": -70632,
+        "yoy_pct": -6.59
+      },
+      "interest_expense": {
+        "curr": -560202,
+        "prev": -622605,
+        "abs_diff": 62403,
+        "mag_yoy_pct": -10.02
+      },
+      "net_interest_income": {
+        "curr": 440705,
+        "prev": 448934,
+        "diff": -8229,
+        "yoy_pct": -1.83
+      },
+      "fee_income": {
+        "curr": 95449,
+        "prev": 88587,
+        "diff": 6862,
+        "yoy_pct": 7.75
+      },
+      "fee_expense": {
+        "curr": -13212,
+        "prev": -11997,
+        "abs_diff": -1215,
+        "mag_yoy_pct": 10.13
+      },
+      "net_fee_income": {
+        "curr": 82237,
+        "prev": 76590,
+        "diff": 5647,
+        "yoy_pct": 7.37
+      },
+      "net_trading_gains": {
+        "curr": 52054,
+        "prev": 36491,
+        "diff": 15563,
+        "yoy_pct": 42.65
+      },
+      "net_gains_financial_investments": {
+        "curr": 14667,
+        "prev": 11399,
+        "diff": 3268,
+        "yoy_pct": 28.67
+      },
+      "other_operating_income": {
+        "curr": 70203,
+        "prev": 59357,
+        "diff": 10846,
+        "yoy_pct": 18.27
+      },
+      "non_interest_income": {
+        "curr": 219161,
+        "prev": 183837,
+        "diff": 35324,
+        "yoy_pct": 19.21
+      },
+      "revenue": {
+        "curr": 659866,
+        "prev": 632771,
+        "diff": 27095,
+        "yoy_pct": 4.28
+      },
+      "operating_expenses": {
+        "curr": -256623,
+        "prev": -235770,
+        "abs_diff": -20853,
+        "mag_yoy_pct": 8.84
+      },
+      "ecl_charge": {
+        "curr": -102004,
+        "prev": -102463,
+        "abs_diff": 459,
+        "mag_yoy_pct": -0.45
+      },
+      "other_asset_impairment": {
+        "curr": -1083,
+        "prev": -259,
+        "abs_diff": -824,
+        "mag_yoy_pct": 318.15
+      },
+      "total_impairment_losses": {
+        "curr": -103087,
+        "prev": -102722,
+        "abs_diff": -365,
+        "mag_yoy_pct": 0.36
+      },
+      "operating_profit": {
+        "curr": 300156,
+        "prev": 294279,
+        "diff": 5877,
+        "yoy_pct": 2.0
+      },
+      "investment_income": {
+        "curr": 1132,
+        "prev": 675,
+        "diff": 457,
+        "yoy_pct": 67.7
+      },
+      "profit_before_tax": {
+        "curr": 301288,
+        "prev": 294954,
+        "diff": 6334,
+        "yoy_pct": 2.15
+      },
+      "tax_expense": {
+        "curr": -43352,
+        "prev": -42235,
+        "abs_diff": -1117,
+        "mag_yoy_pct": 2.64
+      },
+      "net_profit": {
+        "curr": 257936,
+        "prev": 252719,
+        "diff": 5217,
+        "yoy_pct": 2.06
+      },
+      "net_profit_parent": {
+        "curr": 243021,
+        "prev": 237841,
+        "diff": 5180,
+        "yoy_pct": 2.18
+      },
+      "minority_profit": {
+        "curr": 14915,
+        "prev": 14878,
+        "diff": 37,
+        "yoy_pct": 0.25
+      }
+    },
+    "2026H1_vs_2025H1": {
+      "interest_income": {
+        "curr": 496135,
+        "prev": 503331,
+        "diff": -7196,
+        "yoy_pct": -1.43
+      },
+      "interest_expense": {
+        "curr": -259402,
+        "prev": -288515,
+        "abs_diff": 29113,
+        "mag_yoy_pct": -10.09
+      },
+      "net_interest_income": {
+        "curr": 236733,
+        "prev": 214816,
+        "diff": 21917,
+        "yoy_pct": 10.2
+      },
+      "fee_income": {
+        "curr": 54074,
+        "prev": 53109,
+        "diff": 965,
+        "yoy_pct": 1.82
+      },
+      "fee_expense": {
+        "curr": -6865,
+        "prev": -6318,
+        "abs_diff": -547,
+        "mag_yoy_pct": 8.66
+      },
+      "net_fee_income": {
+        "curr": 47209,
+        "prev": 46791,
+        "diff": 418,
+        "yoy_pct": 0.89
+      },
+      "net_trading_gains": {
+        "curr": 16545,
+        "prev": 28188,
+        "diff": -11643,
+        "yoy_pct": -41.3
+      },
+      "net_gains_financial_investments": {
+        "curr": 13550,
+        "prev": 4841,
+        "diff": 8709,
+        "yoy_pct": 179.9
+      },
+      "other_operating_income": {
+        "curr": 43076,
+        "prev": 34782,
+        "diff": 8294,
+        "yoy_pct": 23.85
+      },
+      "non_interest_income": {
+        "curr": 120380,
+        "prev": 114602,
+        "diff": 5778,
+        "yoy_pct": 5.04
+      },
+      "revenue": {
+        "curr": 357113,
+        "prev": 329418,
+        "diff": 27695,
+        "yoy_pct": 8.41
+      },
+      "operating_expenses": {
+        "curr": -126678,
+        "prev": -119496,
+        "abs_diff": -7182,
+        "mag_yoy_pct": 6.01
+      },
+      "ecl_charge": {
+        "curr": -68107,
+        "prev": -56517,
+        "abs_diff": -11590,
+        "mag_yoy_pct": 20.51
+      },
+      "other_asset_impairment": {
+        "curr": 31,
+        "prev": -985,
+        "diff": 1016,
+        "yoy_pct": 103.15
+      },
+      "total_impairment_losses": {
+        "curr": -68076,
+        "prev": -57502,
+        "abs_diff": -10574,
+        "mag_yoy_pct": 18.39
+      },
+      "operating_profit": {
+        "curr": 162359,
+        "prev": 152420,
+        "diff": 9939,
+        "yoy_pct": 6.52
+      },
+      "investment_income": {
+        "curr": 560,
+        "prev": 598,
+        "diff": -38,
+        "yoy_pct": -6.35
+      },
+      "profit_before_tax": {
+        "curr": 162919,
+        "prev": 153018,
+        "diff": 9901,
+        "yoy_pct": 6.47
+      },
+      "tax_expense": {
+        "curr": -30888,
+        "prev": -26880,
+        "abs_diff": -4008,
+        "mag_yoy_pct": 14.91
+      },
+      "net_profit": {
+        "curr": 132031,
+        "prev": 126138,
+        "diff": 5893,
+        "yoy_pct": 4.67
+      },
+      "net_profit_parent": {
+        "curr": 123594,
+        "prev": 117591,
+        "diff": 6003,
+        "yoy_pct": 5.1
+      },
+      "minority_profit": {
+        "curr": 8437,
+        "prev": 8547,
+        "diff": -110,
+        "yoy_pct": -1.29
+      }
+    },
+    "9M2026_vs_9M2025": {
+      "interest_income": {
+        "curr": 748399,
+        "prev": 750898,
+        "diff": -2499,
+        "yoy_pct": -0.33
+      },
+      "interest_expense": {
+        "curr": -388793,
+        "prev": -425106,
+        "abs_diff": 36313,
+        "mag_yoy_pct": -8.54
+      },
+      "net_interest_income": {
+        "curr": 359606,
+        "prev": 325792,
+        "diff": 33814,
+        "yoy_pct": 10.38
+      },
+      "fee_income": {
+        "curr": 75833,
+        "prev": 75176,
+        "diff": 657,
+        "yoy_pct": 0.87
+      },
+      "fee_expense": {
+        "curr": -10194,
+        "prev": -9585,
+        "abs_diff": -609,
+        "mag_yoy_pct": 6.35
+      },
+      "net_fee_income": {
+        "curr": 65639,
+        "prev": 65591,
+        "diff": 48,
+        "yoy_pct": 0.07
+      },
+      "net_trading_gains": {
+        "curr": 22254,
+        "prev": 40711,
+        "diff": -18457,
+        "yoy_pct": -45.34
+      },
+      "net_gains_financial_investments": {
+        "curr": 20517,
+        "prev": 10561,
+        "diff": 9956,
+        "yoy_pct": 94.27
+      },
+      "other_operating_income": {
+        "curr": 58786,
+        "prev": 49460,
+        "diff": 9326,
+        "yoy_pct": 18.86
+      },
+      "non_interest_income": {
+        "curr": 167196,
+        "prev": 166323,
+        "diff": 873,
+        "yoy_pct": 0.52
+      },
+      "revenue": {
+        "curr": 526802,
+        "prev": 492115,
+        "diff": 34687,
+        "yoy_pct": 7.05
+      },
+      "operating_expenses": {
+        "curr": -185799,
+        "prev": -186575,
+        "abs_diff": 776,
+        "mag_yoy_pct": -0.42
+      },
+      "ecl_charge": {
+        "curr": -95831,
+        "prev": -79507,
+        "abs_diff": -16324,
+        "mag_yoy_pct": 20.53
+      },
+      "other_asset_impairment": {
+        "curr": -9,
+        "prev": -1011,
+        "abs_diff": 1002,
+        "mag_yoy_pct": -99.11
+      },
+      "total_impairment_losses": {
+        "curr": -95840,
+        "prev": -80518,
+        "abs_diff": -15322,
+        "mag_yoy_pct": 19.03
+      },
+      "operating_profit": {
+        "curr": 245163,
+        "prev": 225022,
+        "diff": 20141,
+        "yoy_pct": 8.95
+      },
+      "investment_income": {
+        "curr": 797,
+        "prev": 945,
+        "diff": -148,
+        "yoy_pct": -15.66
+      },
+      "profit_before_tax": {
+        "curr": 245960,
+        "prev": 225967,
+        "diff": 19993,
+        "yoy_pct": 8.85
+      },
+      "tax_expense": {
+        "curr": -46728,
+        "prev": -36378,
+        "abs_diff": -10350,
+        "mag_yoy_pct": 28.45
+      },
+      "net_profit": {
+        "curr": 199232,
+        "prev": 189589,
+        "diff": 9643,
+        "yoy_pct": 5.09
+      },
+      "net_profit_parent": {
+        "curr": 187482,
+        "prev": 177660,
+        "diff": 9822,
+        "yoy_pct": 5.53
+      },
+      "minority_profit": {
+        "curr": 11750,
+        "prev": 11929,
+        "diff": -179,
+        "yoy_pct": -1.5
+      }
+    },
+    "Q3_2026_vs_Q3_2025": {
+      "interest_income": {
+        "curr": 252264,
+        "prev": 247567,
+        "diff": 4697,
+        "yoy_pct": 1.9
+      },
+      "interest_expense": {
+        "curr": -129391,
+        "prev": -136591,
+        "abs_diff": 7200,
+        "mag_yoy_pct": -5.27
+      },
+      "net_interest_income": {
+        "curr": 122873,
+        "prev": 110976,
+        "diff": 11897,
+        "yoy_pct": 10.72
+      },
+      "fee_income": {
+        "curr": 21759,
+        "prev": 22067,
+        "diff": -308,
+        "yoy_pct": -1.4
+      },
+      "fee_expense": {
+        "curr": -3329,
+        "prev": -3267,
+        "abs_diff": -62,
+        "mag_yoy_pct": 1.9
+      },
+      "net_fee_income": {
+        "curr": 18430,
+        "prev": 18800,
+        "diff": -370,
+        "yoy_pct": -1.97
+      },
+      "net_trading_gains": {
+        "curr": 5709,
+        "prev": 12523,
+        "diff": -6814,
+        "yoy_pct": -54.41
+      },
+      "net_gains_financial_investments": {
+        "curr": 6967,
+        "prev": 5720,
+        "diff": 1247,
+        "yoy_pct": 21.8
+      },
+      "other_operating_income": {
+        "curr": 15710,
+        "prev": 14678,
+        "diff": 1032,
+        "yoy_pct": 7.03
+      },
+      "non_interest_income": {
+        "curr": 46816,
+        "prev": 51721,
+        "diff": -4905,
+        "yoy_pct": -9.48
+      },
+      "revenue": {
+        "curr": 169689,
+        "prev": 162697,
+        "diff": 6992,
+        "yoy_pct": 4.3
+      },
+      "operating_expenses": {
+        "curr": -59121,
+        "prev": -67079,
+        "abs_diff": 7958,
+        "mag_yoy_pct": -11.86
+      },
+      "ecl_charge": {
+        "curr": -27724,
+        "prev": -22990,
+        "abs_diff": -4734,
+        "mag_yoy_pct": 20.59
+      },
+      "other_asset_impairment": {
+        "curr": -40,
+        "prev": -26,
+        "abs_diff": -14,
+        "mag_yoy_pct": 53.85
+      },
+      "total_impairment_losses": {
+        "curr": -27764,
+        "prev": -23016,
+        "abs_diff": -4748,
+        "mag_yoy_pct": 20.63
+      },
+      "operating_profit": {
+        "curr": 82804,
+        "prev": 72602,
+        "diff": 10202,
+        "yoy_pct": 14.05
+      },
+      "investment_income": {
+        "curr": 237,
+        "prev": 347,
+        "diff": -110,
+        "yoy_pct": -31.7
+      },
+      "profit_before_tax": {
+        "curr": 83041,
+        "prev": 72949,
+        "diff": 10092,
+        "yoy_pct": 13.83
+      },
+      "tax_expense": {
+        "curr": -15840,
+        "prev": -9498,
+        "abs_diff": -6342,
+        "mag_yoy_pct": 66.77
+      },
+      "net_profit": {
+        "curr": 67201,
+        "prev": 63451,
+        "diff": 3750,
+        "yoy_pct": 5.91
+      },
+      "net_profit_parent": {
+        "curr": 63888,
+        "prev": 60069,
+        "diff": 3819,
+        "yoy_pct": 6.36
+      },
+      "minority_profit": {
+        "curr": 3313,
+        "prev": 3382,
+        "diff": -69,
+        "yoy_pct": -2.04
+      }
+    }
+  },
+  "effective_tax_rate_and_wedge": {
+    "2024FY": {
+      "pbt": 294954,
+      "tax_expense": -42235,
+      "etr_pct": 14.32,
+      "minority_share_of_np_pct": 5.89
+    },
+    "2025FY": {
+      "pbt": 301288,
+      "tax_expense": -43352,
+      "etr_pct": 14.39,
+      "minority_share_of_np_pct": 5.78
+    },
+    "2025H1": {
+      "pbt": 153018,
+      "tax_expense": -26880,
+      "etr_pct": 17.57,
+      "minority_share_of_np_pct": 6.78
+    },
+    "2026H1": {
+      "pbt": 162919,
+      "tax_expense": -30888,
+      "etr_pct": 18.96,
+      "minority_share_of_np_pct": 6.39
+    },
+    "9M2025": {
+      "pbt": 225967,
+      "tax_expense": -36378,
+      "etr_pct": 16.1,
+      "minority_share_of_np_pct": 6.29
+    },
+    "9M2026": {
+      "pbt": 245960,
+      "tax_expense": -46728,
+      "etr_pct": 19.0,
+      "minority_share_of_np_pct": 5.9
+    },
+    "Q3_2025": {
+      "pbt": 72949,
+      "tax_expense": -9498,
+      "etr_pct": 13.02,
+      "minority_share_of_np_pct": 5.33
+    },
+    "Q3_2026": {
+      "pbt": 83041,
+      "tax_expense": -15840,
+      "etr_pct": 19.07,
+      "minority_share_of_np_pct": 4.93
+    },
+    "q3_2026_tax_headwind_rmb_m": 6342,
+    "q3_2026_etr_change_pp": 6.05,
+    "9m2026_etr_change_pp": 2.9
+  },
+  "tax_reconciliation_exempt": {
+    "2024FY_exempt_benefit": 35737,
+    "2025FY_exempt_benefit": 41395,
+    "2025FY_vs_2024FY_exempt_yoy_pct": 15.83,
+    "2025H1_exempt_benefit": 24463,
+    "2026H1_exempt_benefit": 19779,
+    "2026H1_vs_2025H1_exempt_diff": -4684,
+    "2026H1_vs_2025H1_exempt_yoy_pct": -19.15,
+    "2025H1_exempt_pct_of_pbt": 15.99,
+    "2026H1_exempt_pct_of_pbt": 12.14
+  },
+  "revenue_quality": {
+    "2024FY": {
+      "revenue": 632771,
+      "nii_share_pct": 70.95,
+      "non_ii_share_pct": 29.05,
+      "net_fee_share_pct": 12.1,
+      "trading_share_pct": 5.77,
+      "transfer_share_pct": 1.8,
+      "trading_plus_transfer_rmb_m": 47890,
+      "trading_plus_transfer_share_pct": 7.57,
+      "trading_plus_transfer_pct_of_pbt": 16.24,
+      "other_op_share_pct": 9.38
+    },
+    "2025FY": {
+      "revenue": 659866,
+      "nii_share_pct": 66.79,
+      "non_ii_share_pct": 33.21,
+      "net_fee_share_pct": 12.46,
+      "trading_share_pct": 7.89,
+      "transfer_share_pct": 2.22,
+      "trading_plus_transfer_rmb_m": 66721,
+      "trading_plus_transfer_share_pct": 10.11,
+      "trading_plus_transfer_pct_of_pbt": 22.15,
+      "other_op_share_pct": 10.64
+    },
+    "2025H1": {
+      "revenue": 329418,
+      "nii_share_pct": 65.21,
+      "non_ii_share_pct": 34.79,
+      "net_fee_share_pct": 14.2,
+      "trading_share_pct": 8.56,
+      "transfer_share_pct": 1.47,
+      "trading_plus_transfer_rmb_m": 33029,
+      "trading_plus_transfer_share_pct": 10.03,
+      "trading_plus_transfer_pct_of_pbt": 21.59,
+      "other_op_share_pct": 10.56
+    },
+    "2026H1": {
+      "revenue": 357113,
+      "nii_share_pct": 66.29,
+      "non_ii_share_pct": 33.71,
+      "net_fee_share_pct": 13.22,
+      "trading_share_pct": 4.63,
+      "transfer_share_pct": 3.79,
+      "trading_plus_transfer_rmb_m": 30095,
+      "trading_plus_transfer_share_pct": 8.43,
+      "trading_plus_transfer_pct_of_pbt": 18.47,
+      "other_op_share_pct": 12.06
+    },
+    "9M2025": {
+      "revenue": 492115,
+      "nii_share_pct": 66.2,
+      "non_ii_share_pct": 33.8,
+      "net_fee_share_pct": 13.33,
+      "trading_share_pct": 8.27,
+      "transfer_share_pct": 2.15,
+      "trading_plus_transfer_rmb_m": 51272,
+      "trading_plus_transfer_share_pct": 10.42,
+      "trading_plus_transfer_pct_of_pbt": 22.69,
+      "other_op_share_pct": 10.05
+    },
+    "9M2026": {
+      "revenue": 526802,
+      "nii_share_pct": 68.26,
+      "non_ii_share_pct": 31.74,
+      "net_fee_share_pct": 12.46,
+      "trading_share_pct": 4.22,
+      "transfer_share_pct": 3.89,
+      "trading_plus_transfer_rmb_m": 42771,
+      "trading_plus_transfer_share_pct": 8.12,
+      "trading_plus_transfer_pct_of_pbt": 17.39,
+      "other_op_share_pct": 11.16
+    },
+    "Q3_2025": {
+      "revenue": 162697,
+      "nii_share_pct": 68.21,
+      "non_ii_share_pct": 31.79,
+      "net_fee_share_pct": 11.56,
+      "trading_share_pct": 7.7,
+      "transfer_share_pct": 3.52,
+      "trading_plus_transfer_rmb_m": 18243,
+      "trading_plus_transfer_share_pct": 11.21,
+      "trading_plus_transfer_pct_of_pbt": 25.01,
+      "other_op_share_pct": 9.02
+    },
+    "Q3_2026": {
+      "revenue": 169689,
+      "nii_share_pct": 72.41,
+      "non_ii_share_pct": 27.59,
+      "net_fee_share_pct": 10.86,
+      "trading_share_pct": 3.36,
+      "transfer_share_pct": 4.11,
+      "trading_plus_transfer_rmb_m": 12676,
+      "trading_plus_transfer_share_pct": 7.47,
+      "trading_plus_transfer_pct_of_pbt": 15.26,
+      "other_op_share_pct": 9.26
+    },
+    "precious_metals_passthrough": {
+      "2024FY": {
+        "sales": 20115,
+        "cost": 19739,
+        "net_spread": 376,
+        "margin_pct": 1.87,
+        "sales_pct_of_rev": 3.18
+      },
+      "2025FY": {
+        "sales": 30589,
+        "cost": 30115,
+        "net_spread": 474,
+        "margin_pct": 1.55,
+        "sales_pct_of_rev": 4.64
+      },
+      "2025H1": {
+        "sales": 16118,
+        "cost": 15784,
+        "net_spread": 334,
+        "margin_pct": 2.07,
+        "sales_pct_of_rev": 4.89
+      },
+      "2026H1": {
+        "sales": 22729,
+        "cost": 22303,
+        "net_spread": 426,
+        "margin_pct": 1.87,
+        "sales_pct_of_rev": 6.36
+      }
+    },
+    "trading_breakdown_2026H1_vs_2025H1": {
+      "fx_products": {
+        "2026H1": 2265,
+        "2025H1": 16259,
+        "yoy_pct": -86.07
+      },
+      "interest_rate_products": {
+        "2026H1": 7329,
+        "2025H1": 7846,
+        "yoy_pct": -6.59
+      },
+      "funds_and_equity": {
+        "2026H1": 4285,
+        "2025H1": 2923,
+        "yoy_pct": 46.6
+      },
+      "commodities": {
+        "2026H1": 2666,
+        "2025H1": 1160,
+        "yoy_pct": 129.83
+      }
+    },
+    "transfer_gains_breakdown": {
+      "2024FY": {
+        "fvoci": 8771,
+        "ac": 2628,
+        "total": 11399,
+        "ac_share_pct": 23.05
+      },
+      "2025FY": {
+        "fvoci": 10002,
+        "ac": 4665,
+        "total": 14667,
+        "ac_share_pct": 31.81,
+        "ac_yoy_pct": 77.51
+      },
+      "2025H1": {
+        "fvoci": 3639,
+        "ac": 1202,
+        "total": 4841,
+        "ac_share_pct": 24.83
+      },
+      "2026H1": {
+        "fvoci": 7574,
+        "ac": 5976,
+        "total": 13550,
+        "ac_share_pct": 44.1,
+        "ac_yoy_pct": 397.17,
+        "fvoci_yoy_pct": 108.13
+      }
+    },
+    "insurance_net_result": {
+      "2024FY": {
+        "income": 13675,
+        "service_exp": 11015,
+        "finance_exp": 7078,
+        "net_ex_inv": -4418
+      },
+      "2025FY": {
+        "income": 14683,
+        "service_exp": 10861,
+        "finance_exp": 15511,
+        "net_ex_inv": -11689
+      },
+      "2025H1": {
+        "income": 7219,
+        "service_exp": 5069,
+        "finance_exp": 7861,
+        "net_ex_inv": -5711
+      },
+      "2026H1": {
+        "income": 7808,
+        "service_exp": 5426,
+        "finance_exp": 6551,
+        "net_ex_inv": -4169
+      }
+    },
+    "hkfrs_ip_fv_ex_underlying_pbt": {
+      "2024FY": {
+        "ip_fv": -950,
+        "reported_pbt": 294954,
+        "underlying_pbt": 295904
+      },
+      "2025FY": {
+        "ip_fv": -1252,
+        "reported_pbt": 301288,
+        "underlying_pbt": 302540
+      },
+      "2025H1": {
+        "ip_fv": -647,
+        "reported_pbt": 153018,
+        "underlying_pbt": 153665
+      },
+      "2026H1": {
+        "ip_fv": -99,
+        "reported_pbt": 162919,
+        "underlying_pbt": 163018
+      }
+    },
+    "govt_grants_pct_of_pbt": {
+      "2024FY": 0.151,
+      "2025FY": 0.271,
+      "2025H1": 0.236,
+      "2026H1": 0.182
+    },
+    "cir_ex_precious_metals_est": {
+      "2025FY_adj_rev": 629751,
+      "2025FY_adj_opex": 226508,
+      "2026H1_adj_rev": 334810,
+      "2026H1_adj_opex": 104375
+    }
+  },
+  "balance_sheet_and_funding": {
+    "2024FY": {
+      "total_assets": 35061299,
+      "loans_net_pct_of_assets": 60.05,
+      "fin_inv_pct_of_assets": 23.84,
+      "fvtpl_pct_of_inv": 7.18,
+      "fvoci_pct_of_inv": 52.5,
+      "ac_pct_of_inv": 40.32,
+      "deposits_pct_of_liab": 75.38,
+      "interbank_liab_rmb_m": 3540953,
+      "interbank_liab_pct_of_liab": 11.03,
+      "due_to_cb_pct_of_liab": 3.46,
+      "bonds_payable_pct_of_liab": 6.41,
+      "wholesale_liab_rmb_m": 6709518,
+      "wholesale_liab_pct_of_liab": 20.9,
+      "oci_parent_rmb_m": 95268,
+      "oci_parent_pct_of_cet1_or_eq": 3.96,
+      "dta_rmb_m": 62691,
+      "dta_pct_of_ordinary_equity": 2.6
+    },
+    "2025FY": {
+      "total_assets": 38358076,
+      "loans_net_pct_of_assets": 59.64,
+      "fin_inv_pct_of_assets": 25.18,
+      "fvtpl_pct_of_inv": 7.84,
+      "fvoci_pct_of_inv": 47.94,
+      "ac_pct_of_inv": 44.22,
+      "deposits_pct_of_liab": 74.49,
+      "interbank_liab_rmb_m": 3740989,
+      "interbank_liab_pct_of_liab": 10.64,
+      "due_to_cb_pct_of_liab": 4.93,
+      "bonds_payable_pct_of_liab": 6.53,
+      "wholesale_liab_rmb_m": 7769732,
+      "wholesale_liab_pct_of_liab": 22.1,
+      "oci_parent_rmb_m": 59834,
+      "oci_parent_pct_of_cet1_or_eq": 2.22,
+      "dta_rmb_m": 82107,
+      "dta_pct_of_ordinary_equity": 3.05
+    },
+    "2026H1": {
+      "total_assets": 40186351,
+      "loans_net_pct_of_assets": 60.06,
+      "fin_inv_pct_of_assets": 26.08,
+      "fvtpl_pct_of_inv": 7.97,
+      "fvoci_pct_of_inv": 45.87,
+      "ac_pct_of_inv": 46.16,
+      "deposits_pct_of_liab": 72.61,
+      "interbank_liab_rmb_m": 4910255,
+      "interbank_liab_pct_of_liab": 13.29,
+      "due_to_cb_pct_of_liab": 4.57,
+      "bonds_payable_pct_of_liab": 6.12,
+      "wholesale_liab_rmb_m": 8859657,
+      "wholesale_liab_pct_of_liab": 23.98,
+      "oci_parent_rmb_m": 38645,
+      "oci_parent_pct_of_cet1_or_eq": 1.4,
+      "dta_rmb_m": 74186,
+      "dta_pct_of_ordinary_equity": 2.7
+    },
+    "2026Q3": {
+      "total_assets": 41108449,
+      "loans_net_pct_of_assets": 59.4,
+      "fin_inv_pct_of_assets": 26.51,
+      "fvtpl_pct_of_inv": 6.78,
+      "fvoci_pct_of_inv": 46.12,
+      "ac_pct_of_inv": 47.1,
+      "deposits_pct_of_liab": 71.63,
+      "interbank_liab_rmb_m": 4881568,
+      "interbank_liab_pct_of_liab": 12.92,
+      "due_to_cb_pct_of_liab": 5.83,
+      "bonds_payable_pct_of_liab": 6.42,
+      "wholesale_liab_rmb_m": 9511629,
+      "wholesale_liab_pct_of_liab": 25.18,
+      "oci_parent_rmb_m": 17075,
+      "oci_parent_pct_of_cet1_or_eq": 0.61,
+      "dta_rmb_m": 83498,
+      "dta_pct_of_ordinary_equity": 2.99
+    }
+  },
+  "ytd_9m2026_bs_changes": {
+    "total_assets": {
+      "2025FY": 38358076,
+      "2026Q3": 41108449,
+      "diff": 2750373,
+      "ytd_pct": 7.17
+    },
+    "customer_loans_net": {
+      "2025FY": 22876769,
+      "2026Q3": 24417464,
+      "diff": 1540695,
+      "ytd_pct": 6.73
+    },
+    "trading_financial_assets": {
+      "2025FY": 757713,
+      "2026Q3": 738648,
+      "diff": -19065,
+      "ytd_pct": -2.52
+    },
+    "other_debt_investments": {
+      "2025FY": 4630814,
+      "2026Q3": 5026276,
+      "diff": 395462,
+      "ytd_pct": 8.54
+    },
+    "debt_investments": {
+      "2025FY": 4271083,
+      "2026Q3": 5132861,
+      "diff": 861778,
+      "ytd_pct": 20.18
+    },
+    "total_liabilities": {
+      "2025FY": 35149952,
+      "2026Q3": 37780244,
+      "diff": 2630292,
+      "ytd_pct": 7.48
+    },
+    "customer_deposits": {
+      "2025FY": 26182431,
+      "2026Q3": 27063863,
+      "diff": 881432,
+      "ytd_pct": 3.37
+    },
+    "interbank_deposits": {
+      "2025FY": 3187303,
+      "2026Q3": 4091340,
+      "diff": 904037,
+      "ytd_pct": 28.36
+    },
+    "due_to_central_banks": {
+      "2025FY": 1734055,
+      "2026Q3": 2203934,
+      "diff": 469879,
+      "ytd_pct": 27.1
+    },
+    "interbank_borrowings": {
+      "2025FY": 553686,
+      "2026Q3": 790228,
+      "diff": 236542,
+      "ytd_pct": 42.72
+    },
+    "bonds_payable": {
+      "2025FY": 2294688,
+      "2026Q3": 2426127,
+      "diff": 131439,
+      "ytd_pct": 5.73
+    },
+    "other_equity_instruments": {
+      "2025FY": 369953,
+      "2026Q3": 399964,
+      "diff": 30011,
+      "ytd_pct": 8.11
+    },
+    "other_comprehensive_income": {
+      "2025FY": 59834,
+      "2026Q3": 17075,
+      "diff": -42759,
+      "ytd_pct": -71.46
+    },
+    "equity_parent": {
+      "2025FY": 3064044,
+      "2026Q3": 3190791,
+      "diff": 126747,
+      "ytd_pct": 4.14
+    },
+    "minority_equity": {
+      "2025FY": 144080,
+      "2026Q3": 137414,
+      "diff": -6666,
+      "ytd_pct": -4.63
+    },
+    "total_equity": {
+      "2025FY": 3208124,
+      "2026Q3": 3328205,
+      "diff": 120081,
+      "ytd_pct": 3.74
+    },
+    "financial_investments_total": {
+      "2025FY": 9659610,
+      "2026Q3": 10897785,
+      "diff": 1238175,
+      "ytd_pct": 12.82
+    },
+    "gross_loans_incl_accrued": {
+      "2025FY": 23453492,
+      "2026Q3": 25020222,
+      "diff": 1566730,
+      "ytd_pct": 6.68
+    },
+    "loan_to_deposit_change_check": {
+      "2025FY_gross_ldr_pct": 89.58,
+      "2026Q3_gross_ldr_pct": 92.45,
+      "deposit_gap_vs_loan_plus_inv_ytd_rmb_m": 1923473
+    }
+  },
+  "ac_bond_fair_value_buffer_2025FY": {
+    "2024FY_carrying": 3065772,
+    "2024FY_market_value": 3299027,
+    "2024FY_unrealized_gain": 233255,
+    "2025FY_carrying": 3934679,
+    "2025FY_market_value": 4099009,
+    "2025FY_unrealized_gain": 164330,
+    "surplus_change_yoy": -68925,
+    "oriental_amc_bond_pct_of_ac": 3.57
+  },
+  "asset_quality_5d": {
+    "npl_and_buffers": {
+      "2024FY": {
+        "npl": 268781,
+        "npl_ratio": 1.25,
+        "allowance": 539177,
+        "pcr": 200.6,
+        "llr": 2.5,
+        "sm_ratio": 1.47,
+        "overdue_90_to_npl": 66.34,
+        "stage2": 459510,
+        "stage2_pct": 2.13
+      },
+      "2025FY": {
+        "npl": 288036,
+        "npl_ratio": 1.23,
+        "allowance": 577144,
+        "pcr": 200.37,
+        "llr": 2.47,
+        "sm_ratio": 1.47,
+        "overdue_90_to_npl": 71.78,
+        "stage2": 512762,
+        "stage2_pct": 2.19
+      },
+      "2026H1": {
+        "npl": 301804,
+        "npl_ratio": 1.22,
+        "allowance": 606174,
+        "pcr": 200.85,
+        "llr": 2.45,
+        "sm_ratio": 1.44,
+        "overdue_90_to_npl": 72.16,
+        "stage2": 552207,
+        "stage2_pct": 2.24
+      },
+      "2026Q3": {
+        "npl": 304110,
+        "npl_ratio": 1.22,
+        "allowance_implied": 602758,
+        "pcr": 198.3,
+        "llr_implied_incl_accrued": 2.41
+      }
+    },
+    "overdue_1_to_90d": {
+      "2024FY": 77785,
+      "2025FY": 89183,
+      "2026H1": 117169,
+      "2025FY_vs_2024FY_pct": 14.65,
+      "2026H1_vs_2025FY_6m_pct": 31.38
+    },
+    "domestic_personal_npl_surge": {
+      "mortgage": {
+        "2024FY": 25141,
+        "2024FY_ratio": 0.61,
+        "2025FY": 23882,
+        "2025FY_ratio": 0.6,
+        "2026H1": 37313,
+        "2026H1_ratio": 0.96,
+        "6m_diff": 13431,
+        "6m_pct": 56.24
+      },
+      "consumer": {
+        "2024FY": 6419,
+        "2024FY_ratio": 1.6,
+        "2025FY": 11225,
+        "2025FY_ratio": 2.18,
+        "2026H1": 12247,
+        "2026H1_ratio": 2.11,
+        "6m_pct": 9.1,
+        "18m_pct": 90.79
+      },
+      "personal_operating": {
+        "2024FY": 16863,
+        "2024FY_ratio": 1.78,
+        "2025FY": 20237,
+        "2025FY_ratio": 1.95,
+        "2026H1": 22078,
+        "2026H1_ratio": 2.04,
+        "6m_pct": 9.1,
+        "18m_pct": 30.93
+      },
+      "credit_card": {
+        "2024FY": 10272,
+        "2024FY_ratio": 1.73,
+        "2025FY": 10611,
+        "2025FY_ratio": 2.18,
+        "2026H1": 10636,
+        "2026H1_ratio": 2.37,
+        "6m_pct": 0.24
+      },
+      "personal_total": {
+        "2024FY": 58695,
+        "2024FY_ratio": 0.97,
+        "2025FY": 65955,
+        "2025FY_ratio": 1.1,
+        "2026H1": 82274,
+        "2026H1_ratio": 1.37,
+        "6m_diff": 16319,
+        "6m_pct": 24.74,
+        "share_of_group_npl_2025FY_pct": 22.89,
+        "share_of_group_npl_2026H1_pct": 27.26
+      }
+    },
+    "domestic_corp_re_npl": {
+      "2024FY": {
+        "loans": 967297,
+        "npl": 47799,
+        "ratio": 4.94
+      },
+      "2025FY": {
+        "loans": 966833,
+        "npl": 60519,
+        "ratio": 6.26
+      },
+      "2026H1": {
+        "loans": 948470,
+        "npl": 57866,
+        "ratio": 6.1
+      },
+      "npl_2025_vs_2024_pct": 26.61,
+      "npl_2026H1_vs_2025FY_pct": -4.38,
+      "re_share_of_group_npl_2026H1_pct": 19.17,
+      "re_share_of_total_loans_2026H1_pct": 3.84
+    },
+    "writeoff_and_recovery_dynamics": {
+      "2024FY": {
+        "writeoff_transfer_out": 84611,
+        "recoveries": 19344,
+        "net_writeoff": 65267,
+        "loan_impairment_loss_is": 120861,
+        "ecl_total_is": 102463,
+        "writeoff_to_opening_npl_pct": 33.42,
+        "writeoff_to_loan_impairment_pct": 70.01,
+        "ending_allowance_ac": 538786
+      },
+      "2025FY": {
+        "writeoff_transfer_out": 85275,
+        "recoveries": 19834,
+        "net_writeoff": 65441,
+        "loan_impairment_loss_is": 107185,
+        "ecl_total_is": 102004,
+        "writeoff_to_opening_npl_pct": 31.73,
+        "writeoff_to_loan_impairment_pct": 79.56,
+        "ending_allowance_ac": 576723
+      },
+      "2026H1": {
+        "writeoff_transfer_out": 42638,
+        "writeoff_annualized": 85276,
+        "recoveries": 7625,
+        "net_writeoff": 35013,
+        "loan_impairment_loss_is": 69702,
+        "ecl_total_is": 68107,
+        "writeoff_to_loan_impairment_pct": 61.17,
+        "ending_allowance_ac": 605903
+      },
+      "q3_2026_allowance_change_note": {
+        "h1_net_loans": 24135224,
+        "q3_net_loans": 24417464,
+        "q3_implied_allowance_excl_fvoci_note": 602758,
+        "h1_allowance_total_incl_fvoci": 606174,
+        "implied_diff_h1_to_q3": -3416,
+        "q3_standalone_ecl_is": 27724,
+        "q3_standalone_npl_change": 2306,
+        "estimated_q3_writeoff_and_fx_drain": 31140
+      },
+      "npl_stage_coverage_2026H1": {
+        "stage1_cov_pct": 1.11,
+        "stage2_cov_pct": 23.16,
+        "stage3_cov_pct": 71.2,
+        "stage1_cov_2025FY_pct": 1.11,
+        "stage2_cov_2025FY_pct": 23.14,
+        "stage3_cov_2025FY_pct": 71.87
+      },
+      "note_is_ecl_vs_loan_ecl": {
+        "2024FY_non_loan_ecl_reversal_diff": 18398,
+        "2025FY_non_loan_ecl_reversal_diff": 5181,
+        "2026H1_non_loan_ecl_reversal_diff": 1595
+      },
+      "pcr_sensitivity_to_250pct": {
+        "required_allowance_at_250pct_q3": 760275.0,
+        "gap_vs_q3_implied_allowance": 157517.0,
+        "gap_pct_of_2025fy_pbt": 52.28
+      }
+    }
+  },
+  "capital_quality_8a": {
+    "2024FY": {
+      "cet1_net": 2344261,
+      "tier1_net": 2763286,
+      "total_cap_net": 3605572,
+      "rwa": 19217559,
+      "rwa_density_pct": 54.81,
+      "cet1_ratio_pct": 12.2,
+      "tier1_ratio_pct": 14.38,
+      "total_car_pct": 18.76,
+      "at1_share_of_total_cap_pct": 11.62,
+      "t2_share_of_total_cap_pct": 23.36,
+      "at1_plus_t2_share_of_total_cap_pct": 34.98,
+      "cet1_share_of_total_cap_pct": 65.02,
+      "goodwill_plus_intangibles": 25824,
+      "goodwill_intang_pct_of_ord_eq": 1.07,
+      "dta_pct_of_cet1_net": 2.67,
+      "oci_in_cet1_pct": 4.06
+    },
+    "2025FY": {
+      "cet1_net": 2622071,
+      "tier1_net": 3002708,
+      "total_cap_net": 3945867,
+      "rwa": 20932851,
+      "rwa_density_pct": 54.57,
+      "cet1_ratio_pct": 12.53,
+      "tier1_ratio_pct": 14.34,
+      "total_car_pct": 18.85,
+      "at1_share_of_total_cap_pct": 9.65,
+      "t2_share_of_total_cap_pct": 23.9,
+      "at1_plus_t2_share_of_total_cap_pct": 33.55,
+      "cet1_share_of_total_cap_pct": 66.45,
+      "goodwill_plus_intangibles": 29174,
+      "goodwill_intang_pct_of_ord_eq": 1.08,
+      "dta_pct_of_cet1_net": 3.13,
+      "oci_in_cet1_pct": 2.28
+    },
+    "2026H1": {
+      "cet1_net": 2681031,
+      "tier1_net": 3040754,
+      "total_cap_net": 4078843,
+      "rwa": 22276506,
+      "rwa_density_pct": 55.43,
+      "cet1_ratio_pct": 12.04,
+      "tier1_ratio_pct": 13.65,
+      "total_car_pct": 18.31,
+      "at1_share_of_total_cap_pct": 8.82,
+      "t2_share_of_total_cap_pct": 25.45,
+      "at1_plus_t2_share_of_total_cap_pct": 34.27,
+      "cet1_share_of_total_cap_pct": 65.73,
+      "goodwill_plus_intangibles": 29546,
+      "goodwill_intang_pct_of_ord_eq": 1.07,
+      "dta_pct_of_cet1_net": 2.77,
+      "oci_in_cet1_pct": 1.44
+    },
+    "rwa_growth_2025_vs_2024_pct": 8.93,
+    "rwa_growth_2026H1_vs_2025_6m_pct": 6.42,
+    "rwa_growth_2026H1_annualized_pct": 12.84,
+    "assets_growth_2026H1_vs_2025_6m_pct": 4.77,
+    "cet1_2026Q3_pct": 12.04,
+    "tier1_2026Q3_pct": 13.86,
+    "total_car_2026Q3_pct": 18.45,
+    "oci_drain_2024_to_2026Q3": -78193,
+    "oci_drain_2025_to_2026Q3": -42759,
+    "sustainable_rwa_growth_2025_est_pct": 6.26,
+    "sustainable_rwa_growth_9m26_est_pct": 6.0,
+    "mof_dilution": {
+      "old_shares_m": 294387.79,
+      "new_shares_m": 27824.62,
+      "end_shares_m": 322212.41,
+      "share_count_increase_pct": 9.45,
+      "mof_ownership_pct_post": 8.64,
+      "issue_price_rmb": 5.93,
+      "gross_proceeds_rmb_m": 165000,
+      "net_proceeds_rmb_m": 164952.66,
+      "issue_pb_vs_2024_bvps_8_18": 0.725,
+      "cet1_boost_bps_on_2025_rwa_approx": 78.8,
+      "dps_2024_rmb": 0.2424,
+      "dps_2025_rmb": 0.2263,
+      "dps_yoy_pct": -6.64,
+      "total_ord_div_2024_rmb_m": 71360,
+      "total_ord_div_2025_rmb_m": 72917,
+      "total_ord_div_yoy_pct": 2.18
+    }
+  },
+  "dupont_roe": {
+    "2025FY": {
+      "avg_assets": 36709688.0,
+      "roa_parent_pct": 0.662,
+      "equity_multiplier_x": 12.49,
+      "roe_parent_implied_pct": 8.27,
+      "check_roa_x_lev": 8.27,
+      "avg_ordinary_equity": 2550404.0,
+      "roa_ordinary_pct": 0.624,
+      "ordinary_equity_multiplier_x": 14.39,
+      "roe_ordinary_pct": 8.99
+    },
+    "2026H1_annualized": {
+      "avg_assets": 39272214.0,
+      "roa_parent_pct": 0.629,
+      "equity_multiplier_x": 12.74,
+      "roe_parent_implied_pct": 8.02,
+      "check_roa_x_lev": 8.01,
+      "avg_ordinary_equity": 2722391.0,
+      "roa_ordinary_pct": 0.587,
+      "ordinary_equity_multiplier_x": 14.43,
+      "roe_ordinary_pct": 8.47
+    },
+    "2025FY_reported_roaa": 0.7,
+    "2025FY_reported_roe_ord": 8.94,
+    "2026H1_reported_roaa": 0.67,
+    "2026H1_reported_roe_ord": 8.66,
+    "9M2026_reported_roaa": 0.67,
+    "9M2026_reported_roe_ord": 8.7,
+    "2025FY_at1_div_drag_pct_of_parent_np": 5.69,
+    "2026H1_at1_div_drag_pct_of_parent_np": 6.69
+  },
+  "segments_and_parent_sub": {
+    "2025FY": {
+      "domestic_pbt": 217380,
+      "domestic_pbt_share_pct": 72.15,
+      "bochk_pbt": 45686,
+      "bochk_pbt_share_pct": 15.16,
+      "hkmt_other_pbt": 18104,
+      "hkmt_total_pbt": 63790,
+      "hkmt_pbt_share_pct": 21.17,
+      "other_overseas_pbt": 20712,
+      "other_overseas_pbt_share_pct": 6.87,
+      "total_overseas_pbt": 84502,
+      "total_overseas_pbt_share_pct": 28.05,
+      "bochk_trading_gains": 27889,
+      "domestic_trading_gains": 15735,
+      "bochk_share_of_group_trading_pct": 53.58,
+      "overseas_assets_gross_pct": 23.3,
+      "elim_pbt": -594
+    },
+    "2026H1": {
+      "domestic_pbt": 118709,
+      "domestic_pbt_share_pct": 72.86,
+      "bochk_pbt": 25193,
+      "bochk_pbt_share_pct": 15.46,
+      "hkmt_other_pbt": 8674,
+      "hkmt_total_pbt": 33867,
+      "hkmt_pbt_share_pct": 20.79,
+      "other_overseas_pbt": 10500,
+      "other_overseas_pbt_share_pct": 6.44,
+      "total_overseas_pbt": 44367,
+      "total_overseas_pbt_share_pct": 27.23,
+      "bochk_trading_gains": 10164,
+      "domestic_trading_gains": 4236,
+      "bochk_share_of_group_trading_pct": 61.43,
+      "domestic_share_of_transfer_gains_pct": 93.08,
+      "domestic_share_of_impairment_pct": 94.03,
+      "elim_pbt": -157
+    },
+    "parent_vs_group_2025FY": {
+      "parent_assets": 33522122,
+      "group_assets": 38358076,
+      "group_to_parent_assets_x": 1.14,
+      "parent_equity": 2724756,
+      "group_equity_parent": 3064044,
+      "parent_equity_pct_of_group": 88.93,
+      "parent_retained_earnings": 975755,
+      "annual_ord_div_2025": 72917,
+      "parent_re_to_ord_div_x": 13.38,
+      "parent_net_profit": 215270,
+      "group_net_profit_parent": 243021,
+      "parent_np_pct_of_group_np": 88.58,
+      "parent_inv_in_subs": 152531,
+      "parent_div_paid_2025": 84882,
+      "sub_funding_2026H1_lent": 307510,
+      "sub_funding_2026H1_borrowed": 252642,
+      "sub_funding_2026H1_net_outflow": 54868
+    }
+  },
+  "valuation_and_scenarios": {
+    "h_share_price_hkd": 6.055,
+    "cny_per_hkd": 0.85249,
+    "hkd_per_cny": 1.17303,
+    "h_share_price_rmb": 5.1618,
+    "bvps_2026Q3_rmb": 8.6615,
+    "bvps_2026Q3_hkd": 10.1602,
+    "pb_2026Q3_calc": 0.596,
+    "pb_yahoo": 0.595,
+    "tbv_2026Q3_est_rmb_m": 2761281,
+    "gw_intang_2026H1_rmb_m": 29546,
+    "gw_intang_pct_of_ord_eq_q3": 1.06,
+    "tbvps_2026Q3_est_rmb": 8.5698,
+    "tbvps_2026Q3_est_hkd": 10.0526,
+    "p_tbv_2026Q3_est": 0.602,
+    "rotce_2025FY_est_pct": 9.08,
+    "rotce_2026H1_ann_est_pct": 8.56,
+    "pe_ttm_yahoo": 7.21,
+    "pe_forward_yahoo": 6.42,
+    "dividend_yield_pct": 4.57,
+    "rf_10y_pct": 5.028,
+    "div_spread_bps": -45.8,
+    "implied_coe_at_pb_0595_roe_870_g_30_pct": 12.58,
+    "ggm_pb_at_roe870_coe11_g3": 0.712,
+    "ggm_pb_at_roe815_coe11_g3": 0.644,
+    "ggm_pb_at_roe870_coe12_g3": 0.633,
+    "scenarios": {
+      "bear": {
+        "label": "悲觀情景（國內降息超預期＋零售按揭不良抬升＋撥備補提）",
+        "target_pb": 0.45,
+        "target_bvps_rmb": 8.66,
+        "target_price_hkd": 4.57,
+        "upside_downside_pct": -24.49,
+        "ggm_check_pb": 0.455,
+        "assumptions": "COE=13.5%, 永續ROE=7.5%, g=2.5% → GGM合理P/B=0.455x（取0.45x，回歸2024年末估值水平）"
+      },
+      "base": {
+        "label": "基準情景（NIM企穩1.25%–1.27%＋撥備維持~200%＋派息率31%）",
+        "target_pb": 0.58,
+        "target_bvps_rmb": 8.66,
+        "target_price_hkd": 5.89,
+        "upside_downside_pct": -2.68,
+        "ggm_check_pb": 0.582,
+        "assumptions": "COE=12.1%（反映10Y美債5.03%＋約7.1%風險溢價及撥備偏薄折價），永續ROE=8.3%, g=3.0% → GGM合理P/B=0.582x（取0.58x）"
+      },
+      "bull": {
+        "label": "樂觀情景（境內LPR企穩＋境外高息延續＋紅利估值重塑）",
+        "target_pb": 0.7,
+        "target_bvps_rmb": 8.66,
+        "target_price_hkd": 7.11,
+        "upside_downside_pct": 17.46,
+        "ggm_check_pb": 0.8,
+        "assumptions": "COE=10.5%, ROE修復至9.0%, g=3.0% → GGM=0.800x，扣除撥備偏薄折讓12.5%後取0.70x（對標農行當前0.705x）"
+      }
+    }
+  },
+  "peer_comparison_snapshot": {
+    "target_symbol": "3988.HK",
+    "peer_symbols": [
+      "1398.HK",
+      "0939.HK",
+      "1288.HK",
+      "3328.HK",
+      "1658.HK"
+    ],
+    "is_bank": true,
+    "percentile_method": "inclusive_midrank_over_target_plus_peers",
+    "metrics": {
+      "pe_ttm": {
+        "disabled": false,
+        "target_value": 7.21,
+        "peer_median": 6.91,
+        "peer_count": 5,
+        "target_vs_median_pct": 4.34,
+        "target_percentile": 80.0
+      },
+      "pe_forward": {
+        "disabled": false,
+        "target_value": 6.42,
+        "peer_median": 6.34,
+        "peer_count": 5,
+        "target_vs_median_pct": 1.26,
+        "target_percentile": 60.0
+      },
+      "pb": {
+        "disabled": false,
+        "target_value": 0.595,
+        "peer_median": 0.603,
+        "peer_count": 5,
+        "target_vs_median_pct": -1.33,
+        "target_percentile": 40.0
+      },
+      "ev_ebitda": {
+        "disabled": true,
+        "disabled_reason": "銀行業禁用 EV/EBITDA（依 industry-matrix.md 改用 P/TBV、ROTCE、NIM、CET1）",
+        "target_value": null,
+        "peer_median": null,
+        "peer_count": 0,
+        "target_vs_median_pct": null,
+        "target_percentile": null
+      },
+      "dividend_yield_pct": {
+        "disabled": false,
+        "target_value": 4.57,
+        "peer_median": 4.56,
+        "peer_count": 5,
+        "target_vs_median_pct": 0.22,
+        "target_percentile": 60.0
+      },
+      "operating_margin_pct": {
+        "disabled": false,
+        "target_value": 55.68,
+        "peer_median": 55.67,
+        "peer_count": 5,
+        "target_vs_median_pct": 0.02,
+        "target_percentile": 60.0
+      },
+      "roe_pct": {
+        "disabled": false,
+        "target_value": 8.15,
+        "peer_median": 9.01,
+        "peer_count": 5,
+        "target_vs_median_pct": -9.54,
+        "target_percentile": 40.0
+      },
+      "ret_1y_pct": {
+        "disabled": false,
+        "target_value": 36.37,
+        "peer_median": 27.77,
+        "peer_count": 5,
+        "target_vs_median_pct": 30.97,
+        "target_percentile": 80.0
+      }
+    }
+  }
+}
