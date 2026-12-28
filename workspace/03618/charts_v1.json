@@ -1,0 +1,300 @@
+{
+  "fig1": {
+    "id": "fig1",
+    "height": 240,
+    "title": "圖 1｜淨息差（NIM）在降息週期中逆勢企穩了嗎？",
+    "tell": "受 LPR 下調拖累，重慶農商行淨息差自 2021 年的 2.17% 一路收窄至 2025 年的 1.60%；2026 年憑藉定期存款重定價把負債成本壓至 1.24%，淨息差逆勢回穩至 1.66%（上半年）與 1.63%（首九個月），較同城重慶銀行（1.46%）高出 17 個基點。",
+    "source": "資料來源：2025 年報第 13 頁、2026 中報第 7 頁、2026 三季報第 6 頁；同業對標見 market_context.md。",
+    "option": {
+      "tooltip": { "trigger": "axis" },
+      "grid": { "left": 48, "right": 24, "top": 28, "bottom": 28 },
+      "xAxis": {
+        "type": "category",
+        "data": ["2021 全年", "2022 全年", "2023 全年", "2024 全年", "2025 全年", "2026 上半年", "2026 首九個月"],
+        "axisLabel": { "fontSize": 9, "interval": 0 }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "%",
+        "min": 1.35,
+        "max": 2.30,
+        "nameTextStyle": { "fontSize": 9 },
+        "axisLabel": { "fontSize": 9 }
+      },
+      "series": [
+        {
+          "name": "淨息差（%）",
+          "type": "line",
+          "smooth": false,
+          "symbolSize": 7,
+          "itemStyle": { "color": "#1A73E8" },
+          "data": [2.17, 1.97, 1.73, 1.61, 1.60, 1.66, 1.63],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9, "fontWeight": "bold" },
+          "markLine": {
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#FA903E", "width": 1.5 },
+            "label": { "formatter": "重慶銀行參考 1.46%", "position": "insideEndTop", "fontSize": 9, "color": "#FA903E" },
+            "data": [{ "yAxis": 1.46 }]
+          }
+        }
+      ]
+    }
+  },
+  "fig2": {
+    "id": "fig2",
+    "height": 240,
+    "title": "圖 2｜營業收入與歸母淨利潤是否重新同向增長？",
+    "tell": "2021 至 2023 年營業收入由 308.50 億元連降至 279.57 億元，歸母淨利潤卻靠壓降減值計提逆勢連增；2024 年起營收觸底回升，截至 2026 年 9 月底的近 12 個月營收重返 304.48 億元、歸母淨利潤達 129.68 億元，正式重回同向增長軌道。",
+    "source": "資料來源：2025 年報第 13 頁、2026 三季報第 11 頁；workspace/03618/verified_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": { "data": ["營業收入（億元）", "歸母淨利潤（億元）"], "top": 0, "textStyle": { "fontSize": 10 } },
+      "grid": { "left": 54, "right": 20, "top": 32, "bottom": 28 },
+      "xAxis": {
+        "type": "category",
+        "data": ["2021 全年", "2022 全年", "2023 全年", "2024 全年", "2025 全年", "近 12 個月"],
+        "axisLabel": { "fontSize": 10, "interval": 0 }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "億元人民幣",
+        "min": 0,
+        "max": 360,
+        "nameTextStyle": { "fontSize": 9 },
+        "axisLabel": { "fontSize": 9 }
+      },
+      "series": [
+        {
+          "name": "營業收入（億元）",
+          "type": "bar",
+          "barMaxWidth": 26,
+          "itemStyle": { "color": "#1A73E8" },
+          "data": [308.50, 289.41, 279.57, 282.31, 286.20, 304.48],
+          "label": { "show": true, "position": "top", "fontSize": 8.5 }
+        },
+        {
+          "name": "歸母淨利潤（億元）",
+          "type": "bar",
+          "barMaxWidth": 26,
+          "itemStyle": { "color": "#12B5CB" },
+          "data": [95.60, 102.76, 109.02, 115.13, 121.28, 129.68],
+          "label": { "show": true, "position": "top", "fontSize": 8.5 }
+        }
+      ]
+    }
+  },
+  "fig3": {
+    "id": "fig3",
+    "height": 240,
+    "title": "圖 3｜不良率穩住的背後，撥備防線是否仍在收縮？",
+    "tell": "上半圖：不良貸款率自 2021 年 1.25% 連續走低並穩於 1.05%；下半圖：撥備覆蓋率雖仍處 353.00% 的區域頂尖高位（遠高於監管線），但較 2025 年底的 367.26% 連降兩季共 14.26 個百分點，反映核銷加速與輕度撥備反哺。",
+    "source": "資料來源：2025 年報第 14 頁、2026 中報第 8 頁、2026 三季報第 4 頁；workspace/03618/raw_extracted.json。",
+    "option": {
+      "tooltip": { "trigger": "axis" },
+      "legend": [
+        { "data": ["不良貸款率（%）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["撥備覆蓋率（%）"], "top": "49%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 52, "right": 20, "top": 24, "height": "28%" },
+        { "left": 52, "right": 20, "top": "60%", "height": "28%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["2021 全年", "2022 全年", "2023 全年", "2024 全年", "2025 全年", "2026 上半年", "2026 首九個月"],
+          "axisLabel": { "show": false }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "data": ["2021 全年", "2022 全年", "2023 全年", "2024 全年", "2025 全年", "2026 上半年", "2026 首九個月"],
+          "axisLabel": { "fontSize": 9, "interval": 0 }
+        }
+      ],
+      "yAxis": [
+        {
+          "type": "value",
+          "gridIndex": 0,
+          "name": "%",
+          "min": 0.90,
+          "max": 1.40,
+          "nameTextStyle": { "fontSize": 9 },
+          "axisLabel": { "fontSize": 9 }
+        },
+        {
+          "type": "value",
+          "gridIndex": 1,
+          "name": "%",
+          "min": 300,
+          "max": 395,
+          "nameTextStyle": { "fontSize": 9 },
+          "axisLabel": { "fontSize": 9 }
+        }
+      ],
+      "series": [
+        {
+          "name": "不良貸款率（%）",
+          "type": "line",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "smooth": false,
+          "symbolSize": 6,
+          "itemStyle": { "color": "#1E8E3E" },
+          "data": [1.25, 1.22, 1.19, 1.18, 1.08, 1.05, 1.05],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8.5 }
+        },
+        {
+          "name": "撥備覆蓋率（%）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "barMaxWidth": 28,
+          "data": [
+            { "value": 340.25, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 357.74, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 366.70, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 363.44, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 367.26, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 357.47, "itemStyle": { "color": "#FA903E" } },
+            { "value": 353.00, "itemStyle": { "color": "#FA903E" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8.5 }
+        }
+      ]
+    }
+  },
+  "fig4": {
+    "id": "fig4",
+    "height": 240,
+    "title": "圖 4｜銀行的應急本錢（核心一級資本比率）夠厚嗎？",
+    "tell": "儘管風險加權資產擴張使核心一級資本充足率由 2024 年高峰 14.24% 降至 2026 年 9 月底的 12.53%，且 8 月已全額贖回 40 億元永續債，但現有緩衝仍高出監管底線（7.5%）達 5.03 個百分點；即使面對 +100 基點利率衝擊壓力測試，資本比率仍守在 11.45% 安全區。",
+    "source": "資料來源：2025 年報第 14 頁、2026 中報第 188 頁、2026 三季報第 4 頁；workspace/03618/report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "grid": { "left": 48, "right": 24, "top": 28, "bottom": 42 },
+      "xAxis": {
+        "type": "category",
+        "data": ["2021 全年", "2022 全年", "2023 全年", "2024 全年", "2025 全年", "2026 上半年", "2026 首九個月", "+100 基點壓力測試"],
+        "axisLabel": { "fontSize": 8.5, "interval": 0, "rotate": 12 }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "%",
+        "min": 6.0,
+        "max": 16.0,
+        "nameTextStyle": { "fontSize": 9 },
+        "axisLabel": { "fontSize": 9 }
+      },
+      "series": [
+        {
+          "name": "核心一級資本比率（%）",
+          "type": "bar",
+          "barMaxWidth": 30,
+          "data": [
+            { "value": 12.47, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 13.10, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 13.53, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 14.24, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 12.67, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 12.33, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 12.53, "itemStyle": { "color": "#1E8E3E" } },
+            { "value": 11.45, "itemStyle": { "color": "#FA903E" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8.5, "fontWeight": "bold" },
+          "markLine": {
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#D93025", "width": 1.5 },
+            "label": { "formatter": "監管底線 7.5%", "position": "insideEndTop", "fontSize": 9, "color": "#D93025" },
+            "data": [{ "yAxis": 7.5 }]
+          }
+        }
+      ]
+    }
+  },
+  "fig5": {
+    "id": "fig5",
+    "height": 200,
+    "title": "圖 5｜每年實際能分到手的現金股息穩不穩？",
+    "tell": "近三年重慶農商行嚴守約 30.05% 的穩定現金分紅率，每股現金股息由 2023 全年 0.2885 元穩步遞增至 2025 全年 0.32091 元；計入 2026 年中期息（0.21575 元）後，完整近 12 個月派息週期達 0.3333 元，對應現價實質現金息率約 5.82%。",
+    "source": "資料來源：2025 年報、2026 半年度權益分派實施公告；workspace/03618/raw_extracted.json、report_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "grid": { "left": 56, "right": 20, "top": 26, "bottom": 28 },
+      "xAxis": {
+        "type": "category",
+        "data": ["2023 全年", "2024 全年", "2025 全年", "完整近 12 個月週期"],
+        "axisLabel": { "fontSize": 9, "interval": 0 }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "元人民幣／股",
+        "min": 0,
+        "max": 0.40,
+        "nameTextStyle": { "fontSize": 9 },
+        "axisLabel": { "fontSize": 9 }
+      },
+      "series": [
+        {
+          "name": "每股現金股息（元人民幣）",
+          "type": "bar",
+          "barMaxWidth": 40,
+          "data": [
+            { "value": 0.2885, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 0.3046, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 0.32091, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 0.3333, "itemStyle": { "color": "#1E8E3E" } }
+          ],
+          "label": { "show": true, "position": "top", "formatter": "{c}", "fontSize": 9, "fontWeight": "bold" }
+        }
+      ]
+    }
+  },
+  "fig6": {
+    "id": "fig6",
+    "height": 240,
+    "title": "圖 6｜跟港股上市同業比，重慶農商行現在貴不貴？",
+    "tell": "經過近一年上漲 11.81% 後，重慶農商行最新市賬率修復至 0.450 倍，高出可比港股同業中位數（0.404 倍）約 11.4%（居第 60 百分位），明顯貴於同城重慶銀行（0.404 倍）與徽商銀行（0.357 倍），但仍較郵儲銀行（0.522 倍）及建設銀行（0.629 倍）折價。",
+    "source": "資料來源：Yahoo Finance 即時報價（2026-12-28）；workspace/03618/market_quotes.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "grid": { "left": 88, "right": 44, "top": 24, "bottom": 26 },
+      "xAxis": {
+        "type": "value",
+        "name": "倍",
+        "min": 0,
+        "max": 0.72,
+        "nameTextStyle": { "fontSize": 9 },
+        "axisLabel": { "fontSize": 9 }
+      },
+      "yAxis": {
+        "type": "category",
+        "data": ["廣州農商行", "徽商銀行", "重慶銀行", "重慶農商行", "郵儲銀行", "建設銀行"],
+        "axisLabel": { "fontSize": 10 }
+      },
+      "series": [
+        {
+          "name": "市賬率（倍）",
+          "type": "bar",
+          "barMaxWidth": 20,
+          "data": [
+            { "value": 0.178, "itemStyle": { "color": "#9AA0A6" } },
+            { "value": 0.357, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 0.404, "itemStyle": { "color": "#12B5CB" } },
+            { "value": 0.450, "itemStyle": { "color": "#FA903E" } },
+            { "value": 0.522, "itemStyle": { "color": "#1A73E8" } },
+            { "value": 0.629, "itemStyle": { "color": "#1A73E8" } }
+          ],
+          "label": { "show": true, "position": "right", "formatter": "{c} 倍", "fontSize": 9.5 },
+          "markLine": {
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#D93025", "width": 1.5 },
+            "label": { "formatter": "同業中位數 0.404 倍", "position": "insideEndTop", "fontSize": 9, "color": "#D93025" },
+            "data": [{ "xAxis": 0.404 }]
+          }
+        }
+      ]
+    }
+  }
+}
