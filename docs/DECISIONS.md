@@ -60,3 +60,72 @@
   - 保留預設一句話全流程（「用張氏框架分析 `<代碼>`」）為單標的最高品質路徑；另增設選配兩段式流程（`DRAFT_SOP.md`「草擬 `<代碼>`」於 Gemini Tasks 獨立配額池產出底稿 → `finalize-report`「完成 `<代碼>`」回 Antigravity 執行 D4 唯讀審計、Chrome A4 PDF 渲染與 Drive 歸檔）。
   - 流水線改為 Phase 1 並行抽取＋行情、>80 頁財報兩段式 `--pages` 精準 OCR、Phase 3 並行產出圖表與正文，並於 Phase 4 審計通過後再單次渲染 PDF。
 - **理由**：在不犧牲 D4 獨立審計、確定性恆等式門禁與 A4 排版品質的前提下，將單份報告耗時由 ~30 分鐘壓縮至 ~12–16 分鐘，並於 Antigravity 配額吃緊時可無縫借用 Gemini Web 獨立配額池。
+
+## ADR-008：美股完全分叉至 `f43d/agy-usstock`（不硬塞張氏框架）
+- **日期**：2026-12-23（`agy-usstock` commit `402582f`）
+- **狀態**：已採納
+- **背景**：美股 US GAAP 無常規母子公司雙表、SBC 推高 OCF、回購可致負淨資產，且 SEC EDGAR 免費提供結構化 XBRL。
+- **決策**：保留 `agy-zhangstock` 專攻中港股（A 股／HKEX），另建隔離兄弟倉庫 `f43d/agy-usstock`（僅繼承視覺樣式與多代理審計紀律，底層數學全為原生 US GAAP）。
+
+## ADR-009：延後實作 `vals-ai/finance-agent` 風格基準評測套件
+- **日期**：2026-12-24
+- **狀態**：延後（Deferred）
+- **決策**：先於 `docs/HANDOFF.md` 留檔（`tests/eval_zhang_benchmark.py`），待需要 A/B 比較不同 LLM 或 OCR 引擎時，直接從已審計之 15 隻港股報告庫抽取 10–15 題黃金考題實作。
+
+## ADR-010：徹底跳過 OpenBB（與 Dexter / FinRobot），維持 `$0` 輕量直連架構
+- **日期**：2026-12-24
+- **狀態**：已採納
+- **背景**：評估免費層 OpenBB 發現其底層仍只路由回 `yfinance`、`SEC`、`FRED`；商業數據須另購月費 API（FMP / Massive）；且 OpenBB Inc. 於 2026 年 8 月宣布逐步結束運作並將 `openbb 5.0.0` 移交 `OpenBQ`（精簡 16 個擴充）。
+- **決策**：兩套倉庫均不導入 `openbb`；美股採 `edgartools`＋`yfinance`＋FRED/`^TNX`，中港股維持 `fetch_reports.py`＋`yfinance`＋`^TNX` 零訂閱成本方案。
+
+---
+
+## 歷史基礎決策回溯（2026-11-29 至 2026-12-21，含 `cheungstock@271e0ff` 移植期）
+
+> 更多細節請參照各歷史專檔：`docs/DESIGN.md`、`docs/DESIGN-fetch-reports.md`、`docs/ADAPTATIONS.md`、`docs/PORTING.md`、`docs/PORTING-REGRESSION.md`、`docs/SESSION-LOG.md` 與 `docs/PROJECT_STORY.md`。
+
+## ADR-011：確立張氏「預設報表存疑＋確定性 Python」雙層防線
+- **日期**：2026-11-29（`5c387fa`、`1287677`、`d30c7c2`）
+- **狀態**：已採納
+- **背景**：海康威視（`002415`）2026H1 網傳報告核驗揭露五大盲區（存貨產成品漏穿透、缺母公司雙表、PE 基金浮盈與政府補助誤判、利息保障倍數因匯兌分母算錯逾四倍、隱藏關聯低息與籌碼減持）。
+- **決策**：嚴格執行五條法證鐵律——禁止大模型心算（一律經 `verify_financials.py`＋`compute_report_metrics.py` 計算並通過退出碼 `0` 之恆等式硬門禁）、數字必溯頁碼、風險≠造假（四段論）、強制鑽取附註與母公司報表、禁雙 Y 軸／柱線混搭／雷達圖。
+- **代價與取捨**：流程較慢、腳本維護要求更高，但徹底切斷幻覺算錯與武斷指控風險。
+
+## ADR-012：通俗化雙層寫作規範 v2＋重大事件專章
+- **日期**：2026-12-19（`7e53a3e`、`094591f`）
+- **狀態**：已採納
+- **背景**：初版報告（`00992` `v0_legacy.pdf`）塞滿縮寫與濃縮結論，無財經基礎讀者無法看懂公司本質。
+- **決策**：正文改採「一頁看懂＋一句話結論＋6 白話 KPI＋關鍵詞速查＋每章一句話＋每圖一句解讀」，強制增設重大事件章（第 8 章）與下期量化觸發表（第 9 章），所有原始附表與技術日誌收進文末可折疊附錄。
+- **代價與取捨**：報告篇幅拉長至 10–18 頁、Token 消耗提高，但顯著改善零基礎可讀性。
+
+## ADR-013：吸收 *Company Valuation Under IFRS 2e.*（`CVUFR 2e`）與港股多行業徹底重構
+- **日期**：2026-12-19（`05e89c4`）
+- **狀態**：已採納
+- **背景**：原版 A 股框架直接套用於香港銀行、保險、零售（HKFRS 16）、電訊信託（SSU）或高速公路（IFRIC 12 / A+H）會導致嚴重失真。
+- **決策**：整合 `CVUFR 2e`（Nick Antill & Kenneth Lee）法證透鏡（P0+P1＋觸發式 P2 選配 `A13/A14/A15`），並強制依 `references/industry-matrix.md` 徹底重構指標（如銀行禁存貨／毛利率／EV/EBITDA、小米修復 WVR A+B 總股本）。
+- **代價與取捨**：行業配置複雜度上升，須以多行業真實標的（截至 2026-12-29 共 15 隻港股）持續回歸校驗。
+
+## ADR-014：PDF 解析鏈演進：MinerU → Mistral → 阿里雲 `qwen3.5-ocr` 主力＋切片防卡死
+- **日期**：2026-11-29（`d82c478`、`db878a0`）→ 2026-12-20~21（`409c212`、`c03dbc8`）
+- **狀態**：已採納
+- **背景**：百頁財報長期追蹤下 Mistral API 費用高昂；且大檔在 PDFium 上曾出現 `SIGSEGV` 與逾時掛起。
+- **決策**：確立三層 OCR 鏈——第一順位改為阿里雲百煉 **`ocr_qwen.py`（`qwen3.5-ocr`）**，備援 `ocr_mistral.py` 與本地 `mineru`，並以 `slice_ocr.py` 分批切片防崩潰。
+- **結果與教訓**：據專案使用紀錄節省近九成費用；但滙豐（`00005`）實戰仍抓出 3 宗 `qwen3.5-ocr` 數字誤讀（均靠恆等式硬門禁與原文對帳攔截），證明「低價 OCR＋硬門禁」優於盲信單一引擎。開源版須保留可切換 Provider 設計。
+
+## ADR-015：移植為原生 Google Antigravity 倉庫並解耦個人綁定
+- **日期**：2026-12-20~21（`f73e66d`、`816b112`、`31764b4`、`a647e3b`）
+- **狀態**：已採納
+- **背景**：由早期 OpenCode 專案 `cheungstock@271e0ff` 遷移至支援雲端 Remote Agents 的 Antigravity 環境。
+- **決策**：建立獨立 `.agents/` 原生骨架，解耦個人券商與 Notebook 綁定，並補入 `tests/test_pipeline.py` 單元測試套件。
+
+## ADR-016：統一視覺排版規範與雙軌輸出（PDF/HTML＋NotebookLM `.md`）
+- **日期**：2026-12-20（`094591f`、`36e8ebd`、`8fb7a96`）→ 2026-12-23 起加入頁尾生成日期（見 ADR-004）
+- **狀態**：已採納
+- **決策**：所有報告必須由 `scripts/build_report.py` 強制注入 `assets/theme.css`（禁個別 HTML 另寫 `<style>`），採低彩度機構研報風、`tabular-nums` 等寬數字對齊與 `@page` 頁尾「報告生成日期＋第 X / Y 頁」，並同步輸出自動展開圖表數據的 NotebookLM 專用 `.md` 檔。
+- **待整理備註**：`references/style-standard.md` 標示 v1.1，內嵌 HTML `<style>` 註解仍留 `zhang-theme.css (v1.0)`，下次樣式調整時統一。
+
+## ADR-017：D4 三層補償獨立審計與同廠異模型降級透明聲明
+- **日期**：2026-12-20（`f73e66d`、`816b112`）
+- **狀態**：已採納
+- **背景**：並非所有執行環境都同時具備跨廠家付費 API 金鑰。
+- **決策**：採用「`check_numbers.py` 確定性核數（容差 `0.01`）＋嚴格唯讀 `zhang-auditor`＋跨廠核驗或明示 **D4 同廠異模型降級聲明**」，絕不虛稱已完成跨廠家異構審計。

@@ -1,6 +1,25 @@
 # Changelog
 
-All notable changes to `agy-zhangstock` are documented in this file.
+All notable changes to `f43d/agy-zhangstock` (including preserved upstream history from `cheungstock@271e0ff`) are documented in this file.
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased] — 2026-12-29
+
+### Added
+- **Open-source documentation bundle**: Added `docs/PROJECT_STORY.md`, `docs/REFERENCES.md`, `.env.example`, `CONTRIBUTING.md`, and `SECURITY.md`; merged historical ADRs (`ADR-008`–`ADR-017`) into `docs/DECISIONS.md` and updated `docs/HANDOFF.md` (including deferred `vals-ai/finance-agent` rubric item `tests/eval_zhang_benchmark.py`).
+- **15-stock HKEX live validation archive (Google Drive `Zhang-Stocks`)**:
+  - `2026-12-23`: `01810` Xiaomi-W (70/100, WVR A+B share fix), `00005` HSBC (80/100, Bank module + 3 `qwen3.5-ocr` errata caught & corrected).
+  - `2026-12-24`: `02318` Ping An (77/100, 買入, `8B`+Bank dual lens), `02328` PICC P&C (84/100, 買入, `8B`), `02628` China Life (70/100, `8B`).
+  - `2026-12-25`: `00900` AEON Credit (68/100, Consumer Finance), `01373` IH Retail (64/100, HKFRS 16 Retail), `00293` Cathay Pacific (74/100, Aviation + associate look-through).
+  - `2026-12-26`: `00939` CCB (73/100, Bank), `06823` HKT-SS (61/100, Telecom Trust/SSU).
+  - `2026-12-27`: `00995` Anhui Expressway (76/100, Expressway A+H).
+  - `2026-12-28`: `03618` CQRC Bank (70/100, Rural Commercial Bank), `03988` Bank of China (70/100, Global Bank).
+  - `2026-12-29`: `01398` ICBC (69/100, Mega Bank).
+
+### Changed
+- **Repository split (2026-12-23)**: US equities separated into isolated sibling repo `f43d/agy-usstock` (commit `402582f`); `OpenBB` explicitly skipped after 2026 governance/OpenBQ review (see `docs/DECISIONS.md` ADR-010).
+
+---
 
 ## [2026-12-27]
 
@@ -9,6 +28,8 @@ All notable changes to `agy-zhangstock` are documented in this file.
 
 ### Changed
 - **管線並行提速與精準 OCR**：Phase 1 改為並行派遣 `zhang-extractor` ＋ `zhang-market` 並單次合併 `verify_financials.py --market-quotes`；`zhang-extractor.md` 針對 >80 頁財報預設採兩段式 `--pages` 目錄定位 OCR；Phase 3 並行產出 `charts_v1.json` 與 `report_v1.md`；Phase 4 先完成 D4 審計通過後再單次執行 `build_report.py` 與空白率驗收。
+
+---
 
 ## [2026-12-23] — `$0 Upgrade Pack (HKEX / A-Share Edition)`
 
@@ -34,3 +55,39 @@ All notable changes to `agy-zhangstock` are documented in this file.
 ### Changed
 - 強化 `scripts/blind_metrics.py`：新增長文敘述欄位脫敏（`PROSE_REDACT_KEYS`）、緊湊日期（`COMPACT_DATE_RE`）與鍵名年份替換，並保留 `benchmark_rf_10y.symbol`（`^TNX`）。
 - 更新 `.agents/agents/zhang-market.md`、`models.yaml`（v1.2）與 `AGENTS.md` 以反映新增子代理、腳本與 `$0 Upgrade Pack` 流程。
+
+---
+
+## [Antigravity Port & Hardening] — 2026-12-20 to 2026-12-21
+
+### Added
+- `f73e66d` — Phase 2–3 native Google Antigravity scaffold (`.agents/`), D4 `check_numbers.py`, and macOS adaptation.
+- `816b112` — Phase 4–5 `00992` full regression, D4 audit PASS, and Phase 5 handoff docs.
+- `409c212` — Aliyun `qwen3.5-ocr` primary OCR script (`ocr_qwen.py`) and updated D7 3-tier parsing chain (~90% reported cost reduction vs. Mistral OCR).
+- `8fb7a96` — Automatic NotebookLM-ready Markdown export in `build_report.py` wired into default Phase 5 flow.
+- `31764b4` — Decoupled personal broker/notebook bindings and added Antigravity Remote Agents setup.
+- `a647e3b` — Unit test suite (`tests/test_pipeline.py`) and hardened verification gates after cloud code review.
+
+### Fixed
+- `7b3bd0c` — Inlined Mistral OCR tables, auto-created `reports/`, and synced `compute_report_metrics.py`.
+- `36e8ebd` — Column-level table alignment, `th.num` headers, bold and negative-number formatting in `build_report.py`.
+- `c03dbc8` — Eliminated PDFium `SIGSEGV`, added `slice_ocr.py` OCR slicing and anti-hang guardrails.
+
+---
+
+## [Upstream `cheungstock` Milestones] — 2026-11-29 to 2026-12-20
+
+### Added
+- `5c387fa` → `0485ede` — Initial repo skeleton, archived 60-page Deep Research report (`docs/research-report.md`), core skill extraction (§5.2–5.4), five OpenCode subagents with machine-verified model IDs, smoke tests (`pass` + `fail-exit-2`), `install.sh`, and initial `README.md`.
+- `8aec91f` — `fetch-financial-reports` skill (HKEXnews downloader with dedup + auto-scaffold, HSBC live-tested).
+- `d82c478` → `db878a0` — Three-tier PDF parsing chain (later inverted to Mistral OCR first-choice, MinerU precision auto-retry on identity FAIL, Flash for small files).
+- `1ef7d19` — Session log documenting Mistral-first chain, HKEXnews API findings, and sync discipline.
+- `7e53a3e` — Plain-language writing standard v2 (with mandatory Major Events chapter).
+- `05e89c4` — Framework P0+P1 forensic lenses + P2 triggerable add-ons (`CVUFR 2e` absorption, synced with `stock-lab`).
+- `094591f` — Report style standard v1.1 + unified rendering pipeline; `00992` Lenovo first run.
+- `271e0ff` — `migrate_legacy.py` for legacy-to-v1.1 report migration.
+
+### Fixed
+- `9960628` — Fixed misplaced agent frontmatter closing delimiter.
+- `938c831` — Fixed `SKILL.md` metadata YAML indentation.
+- `5e691a2` — Restored MinerU adaptations, covered extractor in `install.sh` path rewrite, cleaned `__pycache__`.
