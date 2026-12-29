@@ -1,0 +1,331 @@
+{
+  "income_mix": {
+    "height": 240,
+    "title": "圖 1｜工行的錢從哪裡賺來？（營業收入結構，億元人民幣）",
+    "tell": "利息淨收入穩佔近八成（2026 年前九個月 5,190.5 億元，佔比 77.80%）；但金融投資淨收益在前九個月已飆升至 462.3 億元，超越 2025 全年，反映債市兌現收益權重顯著抬升。",
+    "source": "資料來源：工商銀行 2025 年報 p.161、2026 三季報 p.8；workspace/01398/verified_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": { "top": 0, "textStyle": { "fontSize": 10 } },
+      "grid": { "left": 56, "right": 18, "top": 34, "bottom": 28 },
+      "xAxis": {
+        "type": "category",
+        "data": ["2024 全年", "2025 全年", "2026 年前九個月"],
+        "axisLabel": { "fontSize": 10 }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "億元",
+        "nameTextStyle": { "fontSize": 9 },
+        "axisLabel": { "fontSize": 9 }
+      },
+      "series": [
+        {
+          "name": "利息淨收入",
+          "type": "bar",
+          "data": [6374.05, 6351.26, 5190.54],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "手續費及佣金淨收入",
+          "type": "bar",
+          "data": [1093.97, 1111.71, 922.80],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "金融投資淨收益",
+          "type": "bar",
+          "data": [229.61, 348.06, 462.33],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        },
+        {
+          "name": "淨交易及其他淨收入",
+          "type": "bar",
+          "data": [163.63, 202.92, 95.70],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "nim_profit": {
+    "height": 300,
+    "title": "圖 2｜息差見底了嗎？淨息差走勢與營收／歸母淨利對比",
+    "tell": "上半圖：淨息差由 2021 年 2.11% 連降四年後，2026 年前九個月終於在 1.29% 止跌回穩（同比 +1 基點）；下半圖：息差企穩疊加擴表，推動 2026 年前九個月營收重回 +9.19% 較快增長。",
+    "source": "資料來源：工商銀行 2025 年報 p.11–13、2026 三季報 p.6–8；workspace/01398/verified_metrics.json。",
+    "option": {
+      "tooltip": { "trigger": "axis" },
+      "legend": [
+        { "data": ["淨息差（%）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["營業收入（億元）", "歸母淨利潤（億元）"], "top": "50%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 56, "right": 20, "top": 28, "height": "32%" },
+        { "left": 56, "right": 20, "top": "60%", "height": "30%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["2021 全年", "2022 全年", "2023 全年", "2024 全年", "2025 全年", "2026 前九個月"],
+          "axisLabel": { "fontSize": 9 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "data": ["2021 全年", "2022 全年", "2023 全年", "2024 全年", "2025 全年", "2026 前九個月"],
+          "axisLabel": { "fontSize": 9 }
+        }
+      ],
+      "yAxis": [
+        {
+          "type": "value",
+          "gridIndex": 0,
+          "name": "%",
+          "min": 1.0,
+          "max": 2.4,
+          "nameTextStyle": { "fontSize": 9 },
+          "axisLabel": { "fontSize": 9 }
+        },
+        {
+          "type": "value",
+          "gridIndex": 1,
+          "name": "億元",
+          "nameTextStyle": { "fontSize": 9 },
+          "axisLabel": { "fontSize": 9 }
+        }
+      ],
+      "series": [
+        {
+          "name": "淨息差（%）",
+          "type": "line",
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "smooth": false,
+          "symbolSize": 6,
+          "data": [2.11, 1.92, 1.61, 1.42, 1.28, 1.29],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 }
+        },
+        {
+          "name": "營業收入（億元）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "data": [8608.80, 8423.52, 8064.58, 7861.26, 8013.95, 6671.37],
+          "label": { "show": true, "position": "top", "fontSize": 8 }
+        },
+        {
+          "name": "歸母淨利潤（億元）",
+          "type": "bar",
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "data": [3483.38, 3611.32, 3639.93, 3658.63, 3685.62, 2856.40],
+          "label": { "show": true, "position": "top", "fontSize": 8 }
+        }
+      ]
+    }
+  },
+  "asset_quality": {
+    "height": 240,
+    "title": "圖 3｜表面平穩下的結構撕裂：各類貸款不良率走勢（%）",
+    "tell": "整體不良率由 1.34% 微降至 1.29%、對公不良連降至 1.26%，但境內房地產（6.27%）、信用卡（5.37%）與個人住房（1.29%）不良率全線急升，零售尾端風險尚未出清。",
+    "source": "資料來源：工商銀行 2025 年報 p.71–85、2026 中報 p.57–67（2026 三季報未披露分類明細）。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": { "top": 0, "textStyle": { "fontSize": 10 } },
+      "grid": { "left": 46, "right": 18, "top": 34, "bottom": 28 },
+      "xAxis": {
+        "type": "category",
+        "data": ["整體不良率", "對公貸款", "個人住房", "信用卡透支", "境內房地產"],
+        "axisLabel": { "fontSize": 10 }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "%",
+        "max": 7.5,
+        "nameTextStyle": { "fontSize": 9 },
+        "axisLabel": { "fontSize": 9 }
+      },
+      "series": [
+        {
+          "name": "2024 年末",
+          "type": "bar",
+          "data": [1.34, 1.58, 0.73, 3.50, 4.99],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8 }
+        },
+        {
+          "name": "2025 年末",
+          "type": "bar",
+          "data": [1.31, 1.36, 1.06, 4.61, 5.39],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8 }
+        },
+        {
+          "name": "2026 年中",
+          "type": "bar",
+          "data": [1.29, 1.26, 1.29, 5.37, 6.27],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 8 }
+        }
+      ]
+    }
+  },
+  "capital_cet1": {
+    "height": 240,
+    "title": "圖 4｜銀行的應急本錢夠厚嗎？核心一級與總資本充足率走勢（%）",
+    "tell": "受業務擴表消耗，核心一級資本充足率由 14.10% 連降至 13.07%；2026 年 12 月千億元溢價定增落地後靜態修復至 13.40%，高出 2027 年新監管底線（9.50%）達 3.90 個百分點。",
+    "source": "資料來源：工商銀行 2025 年報 p.88、2026 三季報 p.17；2026 年 12 月 24 日定增發行公告與靜態模擬。",
+    "option": {
+      "tooltip": { "trigger": "axis" },
+      "legend": { "top": 0, "textStyle": { "fontSize": 10 } },
+      "grid": { "left": 46, "right": 26, "top": 34, "bottom": 28 },
+      "xAxis": {
+        "type": "category",
+        "data": ["2024 年末", "2025 年末", "2026 年中", "2026 三季末", "12 月定增後模擬"],
+        "axisLabel": { "fontSize": 9 }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "%",
+        "min": 8.0,
+        "max": 21.0,
+        "nameTextStyle": { "fontSize": 9 },
+        "axisLabel": { "fontSize": 9 }
+      },
+      "series": [
+        {
+          "name": "核心一級資本充足率（CET1）",
+          "type": "line",
+          "symbolSize": 6,
+          "data": [14.10, 13.57, 13.21, 13.07, 13.40],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#D93025" },
+            "data": [{ "yAxis": 9.5, "name": "2027 監管底線 9.50%" }],
+            "label": { "formatter": "2027 年監管底線 9.50%", "position": "insideEndTop", "fontSize": 9, "color": "#D93025" }
+          }
+        },
+        {
+          "name": "總資本充足率（CAR）",
+          "type": "line",
+          "symbolSize": 6,
+          "data": [19.39, 18.76, 18.57, 18.50, 18.83],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "dividend_trend": {
+    "height": 240,
+    "title": "圖 5｜派息有多穩？歷年每 10 股現金分紅（人民幣元，含稅）",
+    "tell": "2021 至 2025 全年每股現金分紅連續五年穩步增長（派息率精準鎖定 30%），2026 年中期單期再派 1.511 元並將派息指引微升至 31%，派息紀錄堪稱穩健。",
+    "source": "資料來源：工商銀行 2025 年報 p.142、2026 中報 p.85、2026 三季報 p.7。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "grid": { "left": 48, "right": 18, "top": 26, "bottom": 28 },
+      "xAxis": {
+        "type": "category",
+        "data": ["2021 全年", "2022 全年", "2023 全年", "2024 全年", "2025 全年", "2026 中期（單期）"],
+        "axisLabel": { "fontSize": 9 }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "元／10股",
+        "max": 3.6,
+        "nameTextStyle": { "fontSize": 9 },
+        "axisLabel": { "fontSize": 9 }
+      },
+      "series": [
+        {
+          "name": "每 10 股派息（元）",
+          "type": "bar",
+          "barMaxWidth": 36,
+          "data": [2.933, 3.035, 3.064, 3.080, 3.103, 1.511],
+          "label": { "show": true, "position": "top", "fontSize": 9 }
+        }
+      ]
+    }
+  },
+  "peer_valuation": {
+    "height": 300,
+    "title": "圖 6｜六大國有銀行估值對比：市賬率（倍）與股息率（%）",
+    "tell": "上半圖：工行 0.605 倍市賬率略高於同業中位數（0.602 倍），低於農行與建行；下半圖：4.71% 股息率居同業 80 分位，但已低於 10 年期美國國債殖利率（5.036%）。",
+    "source": "資料來源：Yahoo Finance 公開報價（2026 年 12 月 29 日）；workspace/01398/market_quotes.json。",
+    "option": {
+      "tooltip": { "trigger": "axis", "axisPointer": { "type": "shadow" } },
+      "legend": [
+        { "data": ["市賬率（倍）"], "top": 0, "textStyle": { "fontSize": 10 } },
+        { "data": ["股息率（%）"], "top": "50%", "textStyle": { "fontSize": 10 } }
+      ],
+      "grid": [
+        { "left": 48, "right": 24, "top": 28, "height": "32%" },
+        { "left": 48, "right": 24, "top": "60%", "height": "30%" }
+      ],
+      "xAxis": [
+        {
+          "type": "category",
+          "gridIndex": 0,
+          "data": ["工商銀行", "建設銀行", "農業銀行", "中國銀行", "交通銀行", "郵儲銀行"],
+          "axisLabel": { "fontSize": 9 }
+        },
+        {
+          "type": "category",
+          "gridIndex": 1,
+          "data": ["工商銀行", "建設銀行", "農業銀行", "中國銀行", "交通銀行", "郵儲銀行"],
+          "axisLabel": { "fontSize": 9 }
+        }
+      ],
+      "yAxis": [
+        {
+          "type": "value",
+          "gridIndex": 0,
+          "name": "倍",
+          "max": 0.85,
+          "nameTextStyle": { "fontSize": 9 },
+          "axisLabel": { "fontSize": 9 }
+        },
+        {
+          "type": "value",
+          "gridIndex": 1,
+          "name": "%",
+          "max": 5.8,
+          "nameTextStyle": { "fontSize": 9 },
+          "axisLabel": { "fontSize": 9 }
+        }
+      ],
+      "series": [
+        {
+          "name": "市賬率（倍）",
+          "type": "bar",
+          "barMaxWidth": 32,
+          "xAxisIndex": 0,
+          "yAxisIndex": 0,
+          "data": [0.605, 0.636, 0.722, 0.602, 0.553, 0.531],
+          "label": { "show": true, "position": "top", "fontSize": 9 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#6B7280" },
+            "data": [{ "yAxis": 0.602, "name": "同業中位數" }],
+            "label": { "formatter": "中位數 0.602x", "position": "insideEndTop", "fontSize": 8 }
+          }
+        },
+        {
+          "name": "股息率（%）",
+          "type": "bar",
+          "barMaxWidth": 32,
+          "xAxisIndex": 1,
+          "yAxisIndex": 1,
+          "data": [4.71, 4.52, 4.35, 4.53, 4.52, 4.80],
+          "label": { "show": true, "position": "top", "formatter": "{c}%", "fontSize": 9 },
+          "markLine": {
+            "silent": true,
+            "symbol": "none",
+            "lineStyle": { "type": "dashed", "color": "#D93025" },
+            "data": [{ "yAxis": 5.036, "name": "10Y 美債" }],
+            "label": { "formatter": "10Y 美債 5.036%", "position": "insideEndTop", "fontSize": 8, "color": "#D93025" }
+          }
+        }
+      ]
+    }
+  }
+}

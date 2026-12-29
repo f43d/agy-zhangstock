@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "stock_code": "01398.HK",
+    "company_name": "中國工商銀行",
+    "period": "2026Q3",
+    "valuation_date": "2026-12-29",
+    "currency_report": "RMB（股價及市值採 HKD，匯率 HKD/CNY = 1.1746）"
+  },
+  "scores": {
+    "blinded_midpoint": 61.0,
+    "blinded_range": "60-64",
+    "unblinded_adjustment": 8.0,
+    "final_score": 69,
+    "dimensions": {
+      "foundation_credit_quality": 13.0,
+      "defense_provision_writeoff": 13.5,
+      "earnings_nim_quality": 14.5,
+      "franchise_balance_sheet": 13.5,
+      "risk_capital_gsib": 14.5
+    },
+    "rating": "持有觀察",
+    "rating_level": "hold"
+  },
+  "market_and_placement": {
+    "price_hkd": 7.985,
+    "price_cny": 6.7981,
+    "a_share_price_cny": 8.92,
+    "ah_premium_pct": 31.21,
+    "hkd_per_cny": 1.1746,
+    "market_cap_hkd_yi": 28459.04,
+    "pe_ttm_x": 6.71,
+    "pe_forward_x": 6.25,
+    "pb_pre_x": 0.605,
+    "pb_post_x": 0.608,
+    "div_yield_pct": 4.71,
+    "div_yield_after_tax_pct": 3.77,
+    "rf_10y_pct": 5.036,
+    "div_spread_pp": -0.33,
+    "div_spread_bps": -32.6,
+    "div_spread_after_tax_bps": -126.6,
+    "div_spread_vs_cn_deposit_bps": 376.0,
+    "shares_pre_yi": 3564.0626,
+    "new_shares_yi": 105.4852,
+    "shares_post_yi": 3669.5478,
+    "dilution_pct": 2.87,
+    "placement_price_cny": 9.48,
+    "placement_proceeds_yi": 1000.0,
+    "placement_pb_x": 0.843,
+    "ordinary_eq_pre_yi": 40058.08,
+    "ordinary_eq_post_yi": 41058.08,
+    "bvps_pre_cny": 11.24,
+    "bvps_post_cny": 11.19,
+    "bvps_post_hkd": 13.14,
+    "bvps_dilution_pct": -0.44
+  },
+  "capital_and_tlac": {
+    "rwa_26q3_yi": 304782.78,
+    "rwa_yoy_pct": 8.77,
+    "cet1_pre_pct": 13.07,
+    "cet1_boost_bp": 32.8,
+    "cet1_post_pct": 13.4,
+    "tier1_post_pct": 14.6,
+    "car_post_pct": 18.83,
+    "gsib3_cet1_floor_pct": 9.5,
+    "cet1_buffer_post_pp": 3.9,
+    "tlac_pre_pct": 21.36,
+    "tlac_post_pct": 21.69,
+    "tlac_2028_floor_pct": 22.5,
+    "tlac_2028_gap_pp": -0.81,
+    "tlac_2028_gap_yi": 2468.74,
+    "organic_cet1_growth_pct": 6.44,
+    "organic_gap_pp": -2.33
+  },
+  "valuation_anchor": {
+    "roe_9m26_pct": 9.33,
+    "roe_ttm_pct": 9.01,
+    "cost_of_equity_mid_pct": 10.5,
+    "cost_of_equity_range_pct": [
+      10.0,
+      11.0
+    ],
+    "fair_pb_zero_growth_9m26_x": 0.889,
+    "fair_pb_zero_growth_high_k_x": 0.848,
+    "fair_pb_zero_growth_ttm_x": 0.858,
+    "market_pb_to_fair_pb_x": 0.68,
+    "market_discount_to_fair_pb_pct": 31.9
+  },
+  "scenarios_hkd": {
+    "bear": {
+      "pb_x": 0.5,
+      "price_hkd": 6.57,
+      "upside_pct": -17.7
+    },
+    "base": {
+      "pb_range_x": [
+        0.6,
+        0.65
+      ],
+      "pb_mid_x": 0.625,
+      "price_range_hkd": [
+        7.89,
+        8.54
+      ],
+      "price_mid_hkd": 8.21,
+      "upside_mid_pct": 2.8
+    },
+    "bull": {
+      "pb_range_x": [
+        0.7,
+        0.75
+      ],
+      "pb_mid_x": 0.72,
+      "price_range_hkd": [
+        9.2,
+        9.86
+      ],
+      "price_mid_hkd": 9.46,
+      "upside_mid_pct": 18.5
+    }
+  },
+  "forensic_key_ratios": {
+    "nii_share_of_9m26_rev_growth_pct": 81.25,
+    "nii_share_of_q3_rev_growth_pct": 94.18,
+    "ac_disposal_gain_24fy_yi": 34.46,
+    "ac_disposal_gain_25fy_yi": 190.23,
+    "ac_disposal_gain_26h1_yi": 108.08,
+    "ac_disposal_yoy_25fy_pct": 452.03,
+    "trading_plus_inv_share_of_pbt_24fy_pct": 10.05,
+    "trading_plus_inv_share_of_pbt_26h1_pct": 17.36,
+    "trading_plus_inv_share_of_pbt_9m26_pct": 16.09,
+    "q3_ecl_26_yi": 239.1,
+    "q3_ecl_25_yi": 221.33,
+    "q3_ecl_yoy_pct": 8.03,
+    "q3_coverage_qoq_pp": -5.94,
+    "q3_implied_allowance_yi": 8820.65,
+    "q3_implied_allowance_drop_yi": -139.83,
+    "q3_extra_provision_to_hold_h1_cov_yi": 247.56,
+    "writeoff_24fy_yi": 851.27,
+    "writeoff_25fy_yi": 1199.58,
+    "writeoff_26h1_yi": 819.11,
+    "writeoff_26h1_ann_yi": 1638.22,
+    "net_npl_formation_24fy_pct": 0.37,
+    "net_npl_formation_25fy_pct": 0.45,
+    "net_npl_formation_26h1_ann_pct": 0.59,
+    "cet1_purity_pct": 99.4,
+    "at1_t2_share_of_total_cap_pct": 29.36,
+    "parent_assets_share_pct": 96.23,
+    "parent_retained_earnings_div_cover_x": 17.95,
+    "parent_net_profit_div_cover_x": 2.88,
+    "std_bank_stake_pct": 19.74,
+    "std_bank_proportional_assets_share_pct": 0.54
+  }
+}
