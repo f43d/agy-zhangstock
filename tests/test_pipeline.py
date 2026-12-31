@@ -383,5 +383,264 @@ class TestSyncGdrive(unittest.TestCase):
         self.assertEqual(self.sg.cmd_pull(args_strict, None), 1)
 
 
+class _FakeHTTPResponse:
+    def __init__(self, body: bytes, status: int = 200, headers: dict | None = None):
+        self._body = body
+        self.status = status
+        self.headers = headers or {"Content-Type": "application/json"}
+
+    def read(self) -> bytes:
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        return False
+
+
+class TestPhase1DataIntegrityDrills(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.dg = load_mod("data_guard", SCRIPTS / "data_guard.py")
+        cls.fm = load_mod("fetch_market_p1", SCRIPTS / "fetch_market.py")
+
+    def _chart_payload(self, sym: str, ts_epoch: int, close_val: float, quote_override: dict | None = None) -> bytes:
+        quote_block = quote_override if quote_override is not None else {
+            "close": [close_val],
+            "high": [close_val + 1.0],
+            "low": [close_val - 1.0],
+        }
+        doc = {
+            "chart": {
+                "result": [{
+                    "meta": {
+                        "symbol": sym,
+                        "currency": "HKD",
+                        "regularMarketPrice": close_val,
+                        "regularMarketTime": ts_epoch,
+                        "shortName": "HSBC HOLDINGS",
+                    },
+                    "timestamp": [ts_epoch],
+                    "indicators": {"quote": [quote_block]},
+                }],
+                "error": None,
+            }
+        }
+        return json.dumps(doc).encode("utf-8")
+
+    def test_drill_a_stale_http_200_blocks_fetch_and_verifier(self):
+        import datetime as dt
+        from unittest import mock
+
+        # 2026-12-30 10:00 UTC (18:00 HKT) -> HKEX expected_as_of = 2026-12-30
+        # Return stale 2026-12-28 close inside an HTTP 200 payload
+        stale_ts = int(dt.datetime(2026, 12, 28, 8, 0, tzinfo=dt.timezone.utc).timestamp())
+        stale_bytes = self._chart_payload("0005.HK", stale_ts, 75.5)
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            raw_dir = td_path / "raw"
+            out_dir = td_path / "out"
+            mq_path = out_dir / "market_quotes.json"
+            argv = [
+                "fetch_market.py",
+                "--symbols", "00005",
+                "--fx", "",
+                "--rf-symbol", "",
+                "--raw-dir", str(raw_dir),
+                "--now-utc", "2026-12-30T10:00:00Z",
+                "--output", str(mq_path),
+            ]
+            with mock.patch.object(self.fm, "yf", None), \
+                 mock.patch.object(self.fm.urllib.request, "urlopen", return_value=_FakeHTTPResponse(stale_bytes)), \
+                 mock.patch.object(sys, "argv", argv):
+                with self.assertRaises(SystemExit) as ctx:
+                    self.fm.main()
+            self.assertEqual(ctx.exception.code, 2)
+
+            quality_path = out_dir / "quality.json"
+            manifest_path = out_dir / "manifest.json"
+            self.assertTrue(quality_path.exists())
+            self.assertTrue(manifest_path.exists())
+            quality = json.loads(quality_path.read_text(encoding="utf-8"))
+            self.assertEqual(quality["freshness"]["status"], "stale")
+            self.assertEqual(quality["freshness"]["actual_as_of"], "2026-12-28")
+            self.assertEqual(quality["freshness"]["expected_as_of"], "2026-12-30")
+
+            # Downstream verify_financials.py auto-checks sibling manifest.json and exits 2 without writing output
+            verified_out = out_dir / "verified_metrics.json"
+            proc = subprocess.run(
+                [
+                    sys.executable, str(SCRIPTS / "verify_financials.py"),
+                    "--input", str(ROOT / "tests/sample_raw_extracted.json"),
+                    "--output", str(verified_out),
+                    "--market-quotes", str(mq_path),
+                ],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            self.assertFalse(verified_out.exists())
+
+            # With --allow-degraded, verifier succeeds and writes output
+            proc_deg = subprocess.run(
+                [
+                    sys.executable, str(SCRIPTS / "verify_financials.py"),
+                    "--input", str(ROOT / "tests/sample_raw_extracted.json"),
+                    "--output", str(verified_out),
+                    "--market-quotes", str(mq_path),
+                    "--allow-degraded",
+                ],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(proc_deg.returncode, 0, proc_deg.stderr)
+            self.assertTrue(verified_out.exists())
+
+    def test_drill_b_renamed_close_column_and_integer_coerced_code(self):
+        import datetime as dt
+        from unittest import mock
+
+        # 1. Leading-zero string code contract: reject int 5 and truncated "5" with exit 2
+        with self.assertRaises(SystemExit) as ctx_int:
+            self.fm.validate_zero_padded_code(5)
+        self.assertEqual(ctx_int.exception.code, 2)
+
+        with self.assertRaises(SystemExit) as ctx_str:
+            self.fm.validate_zero_padded_code("5")
+        self.assertEqual(ctx_str.exception.code, 2)
+
+        self.assertEqual(self.fm.validate_zero_padded_code("00005"), "00005")
+        self.assertEqual(self.fm.validate_zero_padded_code("000001"), "000001")
+
+        # 2. Renamed 'close' column ('adjclose' instead of 'close') -> fail fast with exit 2, 0 retries
+        ts = int(dt.datetime(2026, 12, 30, 8, 0, tzinfo=dt.timezone.utc).timestamp())
+        drifted_bytes = self._chart_payload(
+            "0005.HK", ts, 76.0, quote_override={"adjclose": [76.0], "high": [77.0], "low": [75.0]}
+        )
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            mq_path = td_path / "out" / "market_quotes.json"
+            argv = [
+                "fetch_market.py",
+                "--symbols", "00005",
+                "--fx", "",
+                "--rf-symbol", "",
+                "--raw-dir", str(td_path / "raw"),
+                "--now-utc", "2026-12-30T10:00:00Z",
+                "--output", str(mq_path),
+            ]
+            mock_open = mock.MagicMock(side_effect=lambda *a, **kw: _FakeHTTPResponse(drifted_bytes))
+            with mock.patch.object(self.fm, "yf", None), \
+                 mock.patch.object(self.fm.urllib.request, "urlopen", mock_open), \
+                 mock.patch.object(sys, "argv", argv):
+                with self.assertRaises(SystemExit) as ctx:
+                    self.fm.main()
+            self.assertEqual(ctx.exception.code, 2)
+            self.assertEqual(mock_open.call_count, 1)
+
+    def test_drill_c_empty_and_html_payloads_fail_fast_zero_retries(self):
+        from unittest import mock
+
+        cases = [
+            ("empty_list", b"[]", {"Content-Type": "application/json"}),
+            ("html_page", b"<!DOCTYPE html><html><body>Rate Limited</body></html>", {"Content-Type": "text/html"}),
+        ]
+        for label, body, hdrs in cases:
+            with self.subTest(case=label), tempfile.TemporaryDirectory() as td:
+                td_path = Path(td)
+                mq_path = td_path / "out" / "market_quotes.json"
+                argv = [
+                    "fetch_market.py",
+                    "--symbols", "00005",
+                    "--fx", "",
+                    "--rf-symbol", "",
+                    "--raw-dir", str(td_path / "raw"),
+                    "--now-utc", "2026-12-30T10:00:00Z",
+                    "--output", str(mq_path),
+                ]
+                mock_open = mock.MagicMock(
+                    side_effect=lambda *a, **kw: _FakeHTTPResponse(body, status=200, headers=hdrs)
+                )
+                with mock.patch.object(self.fm, "yf", None), \
+                     mock.patch.object(self.fm.urllib.request, "urlopen", mock_open), \
+                     mock.patch.object(sys, "argv", argv):
+                    with self.assertRaises(SystemExit) as ctx:
+                        self.fm.main()
+                self.assertEqual(ctx.exception.code, 2)
+                self.assertEqual(mock_open.call_count, 1, f"{label} must fail fast with 0 retries")
+
+    def test_drill_d_concurrent_snapshot_reuse_dedup_and_calendar_routing(self):
+        import concurrent.futures
+        import datetime as dt
+
+        # 1. Concurrent snapshot reuse under lock + secret redaction
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            raw_dir = td_path / "raw"
+            lock_path = raw_dir / ".snap.lock"
+            payload = b'{"ok":true,"close":[76.5]}'
+            secret_url = "https://query1.finance.yahoo.com/v8/finance/chart/0005.HK?api_key=supersecret123"
+
+            def _worker():
+                with self.dg.acquire_snapshot_lock(lock_path, timeout_sec=10.0):
+                    return self.dg.save_immutable_snapshot(
+                        raw_dir=raw_dir,
+                        as_of="2026-12-30",
+                        source_name="yahoo_v8_0005.HK",
+                        raw_bytes=payload,
+                        http_status=200,
+                        url=secret_url,
+                        headers={"Authorization": "Bearer secret-tok", "Content-Type": "application/json"},
+                        fetched_utc="2026-12-30T10:00:00Z",
+                    )
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+                f1 = pool.submit(_worker)
+                f2 = pool.submit(_worker)
+                r1, r2 = f1.result(), f2.result()
+
+            self.assertEqual(r1["sha256"], r2["sha256"])
+            self.assertEqual(sorted([r1["reused"], r2["reused"]]), [False, True])
+            meta_text = (raw_dir / "2026-12-30" / "yahoo_v8_0005.HK.meta.json").read_text(encoding="utf-8")
+            self.assertNotIn("supersecret123", meta_text)
+            self.assertNotIn("secret-tok", meta_text)
+            self.assertIn("REDACTED", meta_text)
+
+            # 2. Dedup ledger
+            ledger = td_path / "dedup.json"
+            self.assertTrue(self.dg.check_and_record_dedup(ledger, "cli", "fetch_market", "2026-12-30", "stale"))
+            self.assertFalse(self.dg.check_and_record_dedup(ledger, "cli", "fetch_market", "2026-12-30", "stale"))
+
+        # 3. HKEX vs SSE calendar auto-routing
+        hk_venue, hk_cal = self.fm.resolve_venue_and_calendar("00005")
+        cn_venue, cn_cal = self.fm.resolve_venue_and_calendar("600519")
+        sz_venue, sz_cal = self.fm.resolve_venue_and_calendar("000001.SZ")
+        self.assertEqual(hk_venue, "HKEX")
+        self.assertEqual(cn_venue, "SSE")
+        self.assertEqual(sz_venue, "SZSE")
+        self.assertTrue(hk_cal is not None and hk_cal.name == "hkex.csv" and hk_cal.exists())
+        self.assertTrue(cn_cal is not None and cn_cal.name == "sse_szse_bse.csv" and cn_cal.exists())
+        self.assertEqual(cn_cal, sz_cal)
+
+        # On 2026-10-02 10:00 UTC (18:00 HKT/CST): HKEX is open, China A-share is closed for National Day Golden Week
+        oct2_utc = dt.datetime(2026, 10, 2, 10, 0, tzinfo=dt.timezone.utc)
+        hk_exp, hk_q = self.dg.compute_expected_as_of(oct2_utc, venue=hk_venue, calendar_path=hk_cal)
+        cn_exp, cn_q = self.dg.compute_expected_as_of(oct2_utc, venue=cn_venue, calendar_path=cn_cal)
+        self.assertEqual((hk_exp, hk_q), ("2026-10-02", "exchange_calendar"))
+        self.assertEqual((cn_exp, cn_q), ("2026-09-30", "exchange_calendar"))
+
+        # HKEX half-day check: 2026-12-24 (Christmas Eve) closes at 12:00 HKT (+10m buffer -> 12:10 HKT = 04:10 UTC)
+        before_half = dt.datetime(2026, 12, 24, 3, 55, tzinfo=dt.timezone.utc)
+        after_half = dt.datetime(2026, 12, 24, 4, 15, tzinfo=dt.timezone.utc)
+        self.assertEqual(
+            self.dg.compute_expected_as_of(before_half, venue="HKEX", calendar_path=hk_cal)[0],
+            "2026-12-23",
+        )
+        self.assertEqual(
+            self.dg.compute_expected_as_of(after_half, venue="HKEX", calendar_path=hk_cal)[0],
+            "2026-12-24",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -15,6 +15,11 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+import data_guard  # noqa: E402
+
 YI = 1e8
 
 FLOW_KEYS_INC = [
@@ -483,7 +488,39 @@ def main() -> None:
         default="",
         help="Optional path to market_quotes.json from fetch_market.py to attach deterministic peer percentiles & 10Y Rf spread",
     )
+    parser.add_argument(
+        "--manifest",
+        default="",
+        help="Optional path to upstream manifest.json (if omitted, auto-checks sibling manifest.json next to --market-quotes)",
+    )
+    parser.add_argument(
+        "--allow-degraded",
+        action="store_true",
+        help="Allow proceeding even if upstream manifest freshness gate failed",
+    )
     args = parser.parse_args()
+
+    manifest_to_check: Optional[Path] = None
+    if args.manifest:
+        manifest_to_check = Path(args.manifest)
+    elif args.market_quotes:
+        sibling = Path(args.market_quotes).parent / "manifest.json"
+        if sibling.exists():
+            manifest_to_check = sibling
+
+    if manifest_to_check is not None:
+        ok, manifest_info = data_guard.verify_upstream_manifest(
+            manifest_to_check,
+            allow_degraded=args.allow_degraded,
+        )
+        if not ok:
+            freshness = manifest_info.get("freshness") if isinstance(manifest_info, dict) else None
+            print(
+                f"[DATA_GATE_BLOCKED] 上游 manifest.json 新鮮度閘門未通過 ({manifest_to_check})，"
+                f"拒絕寫入 {args.output}: {freshness or manifest_info}",
+                file=sys.stderr,
+            )
+            sys.exit(data_guard.EXIT_DATA_GATE_BLOCKED)
 
     raw = json.loads(Path(args.input).read_text(encoding="utf-8"))
     meta = raw.get("meta", {})
