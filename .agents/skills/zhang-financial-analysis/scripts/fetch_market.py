@@ -20,11 +20,17 @@ import json
 import re
 import statistics
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+import data_guard  # noqa: E402
 
 try:
     import truststore
@@ -47,6 +53,58 @@ PEER_METRICS: Tuple[str, ...] = (
     "roe_pct",
     "ret_1y_pct",
 )
+
+
+def validate_zero_padded_code(code: Any) -> str:
+    """嚴格校驗股票代碼必須為字串且保留前導零（如 '00005'、'000001'），拒絕整數強制轉型（exit 2）。"""
+    if not isinstance(code, str):
+        print(
+            f"[DATA_GATE_BLOCKED] 股票代碼必須為字串型別並保留前導零，收到 {type(code).__name__}: {code!r}",
+            file=sys.stderr,
+        )
+        sys.exit(data_guard.EXIT_DATA_GATE_BLOCKED)
+    s = code.strip()
+    if not s:
+        print("[DATA_GATE_BLOCKED] 股票代碼不得為空字串", file=sys.stderr)
+        sys.exit(data_guard.EXIT_DATA_GATE_BLOCKED)
+    upper = s.upper()
+    # 拒絕 1-3 位純數字（典型整數轉型截斷，例如 5 取代 '00005' 或 1 取代 '000001'）
+    if re.fullmatch(r"\d{1,3}", upper):
+        print(
+            f"[DATA_GATE_BLOCKED] 偵測到前導零遺失／整數截斷代碼 {code!r}（港股須為 4–5 位、A 股須為 6 位字串）",
+            file=sys.stderr,
+        )
+        sys.exit(data_guard.EXIT_DATA_GATE_BLOCKED)
+    if re.fullmatch(r"\d{1,3}\.HK", upper):
+        print(
+            f"[DATA_GATE_BLOCKED] 港股代碼 {code!r} 前導零不完整（須至少 4 位，如 '0005.HK' 或 '00005'）",
+            file=sys.stderr,
+        )
+        sys.exit(data_guard.EXIT_DATA_GATE_BLOCKED)
+    if re.fullmatch(r"\d{1,5}\.(SS|SH|SZ|BJ)", upper):
+        print(
+            f"[DATA_GATE_BLOCKED] A 股代碼 {code!r} 前導零不完整（須為 6 位，如 '000001.SZ' 或 '600519.SS'）",
+            file=sys.stderr,
+        )
+        sys.exit(data_guard.EXIT_DATA_GATE_BLOCKED)
+    return s
+
+
+def resolve_venue_and_calendar(raw_sym: str) -> Tuple[str, Optional[Path]]:
+    """依標的代碼自動選擇交易所與交易日曆：港股 -> HKEX，A 股 -> SSE/SZSE/BSE。"""
+    s = (raw_sym or "").strip().upper()
+    cal_dir = _SCRIPT_DIR / "calendars"
+    if s.startswith("HK.") or s.endswith(".HK") or re.fullmatch(r"\d{4,5}", s):
+        return "HKEX", cal_dir / "hkex.csv"
+    if s.endswith((".SS", ".SH")) or (re.fullmatch(r"\d{6}", s) and s.startswith(("6", "9"))):
+        return "SSE", cal_dir / "sse_szse_bse.csv"
+    if s.endswith(".SZ") or (re.fullmatch(r"\d{6}", s) and s.startswith(("0", "3"))):
+        return "SZSE", cal_dir / "sse_szse_bse.csv"
+    if s.endswith(".BJ") or (re.fullmatch(r"\d{6}", s) and s.startswith(("4", "8"))):
+        return "BSE", cal_dir / "sse_szse_bse.csv"
+    if s.endswith(".L"):
+        return "LSE", None
+    return "NYSE", None
 
 
 def normalize_symbol(raw: str) -> str:
@@ -188,16 +246,82 @@ def compute_peer_stats(
     }
 
 
-def _fetch_yahoo_v8_chart(sym: str, range_str: str = "1y") -> Dict[str, Any]:
+def _fetch_yahoo_v8_chart_raw(
+    sym: str,
+    range_str: str = "1y",
+    max_retries: int = 3,
+    base_delay_sec: float = 0.5,
+    sleep_fn=time.sleep,
+) -> Tuple[Dict[str, Any], bytes, int, str, Dict[str, str]]:
+    """透過 data_guard.fetch_with_retry 抓取 Yahoo v8 Chart，快速失敗偵測 HTML/空回傳（Drill C）與 close 欄位漂移（Drill B）。"""
     enc = urllib.parse.quote(sym, safe="")
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{enc}?range={range_str}&interval=1d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=12) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    res = (data.get("chart") or {}).get("result")
-    if not res:
-        raise RuntimeError(f"Empty Yahoo v8 chart response for {sym}")
-    return res[0]
+
+    def _do_fetch() -> Tuple[Dict[str, Any], bytes, int, str, Dict[str, str]]:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            raw_bytes = resp.read()
+            http_status = int(getattr(resp, "status", None) or getattr(resp, "code", None) or 200)
+            hdrs_obj = getattr(resp, "headers", None)
+            resp_headers = dict(hdrs_obj.items()) if hdrs_obj is not None else {}
+            content_type = (
+                resp_headers.get("Content-Type")
+                or resp_headers.get("content-type")
+                or "application/json"
+            )
+
+        validation = data_guard.validate_payload_and_schema(
+            raw_bytes,
+            content_type=content_type,
+        )
+        if not validation["is_valid"]:
+            raise data_guard.NonRetryableFetchError(
+                f"Invalid payload for {sym}: {'; '.join(validation['errors'])}"
+            )
+
+        parsed = validation["parsed"]
+        if not isinstance(parsed, dict):
+            raise data_guard.NonRetryableFetchError(
+                f"Unexpected JSON root type for {sym}: {type(parsed).__name__}"
+            )
+
+        res = (parsed.get("chart") or {}).get("result")
+        if not res or not isinstance(res, list) or not isinstance(res[0], dict):
+            raise data_guard.NonRetryableFetchError(f"Empty Yahoo v8 chart response for {sym}")
+
+        chart = res[0]
+        quote_list = (chart.get("indicators") or {}).get("quote") or []
+        if not quote_list or not isinstance(quote_list[0], dict):
+            raise data_guard.NonRetryableFetchError(f"Missing indicators.quote block for {sym}")
+
+        quote_arr = quote_list[0]
+        q_val = data_guard.validate_payload_and_schema(
+            json.dumps(quote_arr).encode("utf-8"),
+            content_type="application/json",
+            required_fields=("close",),
+            forbidden_fallbacks=("adjclose", "close_price", "last", "price"),
+        )
+        if not q_val["is_valid"]:
+            raise data_guard.NonRetryableFetchError(
+                f"Schema drift for {sym} (required 'close' missing, no substitution): {'; '.join(q_val['errors'])}"
+            )
+        closes = quote_arr.get("close")
+        if not isinstance(closes, list) or not any(c is not None for c in closes):
+            raise data_guard.NonRetryableFetchError(f"Empty or null 'close' series for {sym}")
+
+        return chart, raw_bytes, http_status, url, resp_headers
+
+    return data_guard.fetch_with_retry(
+        _do_fetch,
+        max_retries=max_retries,
+        base_delay_sec=base_delay_sec,
+        sleep_fn=sleep_fn,
+    )
+
+
+def _fetch_yahoo_v8_chart(sym: str, range_str: str = "1y") -> Dict[str, Any]:
+    chart, _, _, _, _ = _fetch_yahoo_v8_chart_raw(sym, range_str=range_str)
+    return chart
 
 
 def _compute_div_yield(
@@ -228,10 +352,14 @@ def _fetch_one_v8_stdlib(
     fx_rates: Dict[str, Optional[float]],
     sector_arg: str = "auto",
     seed: Optional[Dict[str, Any]] = None,
+    raw_dir: Optional[Path] = None,
+    expected_as_of: Optional[str] = None,
+    fetched_utc: Optional[str] = None,
+    artifacts_out: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """純標準庫 Yahoo Finance v8 Chart 回退：抓取最新收市與 1 年歷史，並可依既有快照確定性重算最新倍數。"""
     sym = normalize_symbol(raw_sym)
-    chart = _fetch_yahoo_v8_chart(sym, range_str="1y")
+    chart, raw_bytes, http_status, url, resp_headers = _fetch_yahoo_v8_chart_raw(sym, range_str="1y")
     meta = chart.get("meta") or {}
     timestamps = chart.get("timestamp") or []
     quote_arr = ((chart.get("indicators") or {}).get("quote") or [{}])[0]
@@ -302,6 +430,18 @@ def _fetch_one_v8_stdlib(
     if not bank_flag and seed and seed.get("ev_ebitda") and ratio:
         ev_ebitda = safe_round(seed["ev_ebitda"] * ratio, 2)
 
+    _record_raw_snapshot(
+        raw_dir=raw_dir,
+        as_of=last_date or expected_as_of or "unknown",
+        source_name=f"yahoo_v8_{sym}",
+        raw_bytes=raw_bytes,
+        http_status=http_status,
+        url=url,
+        headers=resp_headers,
+        fetched_utc=fetched_utc,
+        artifacts_out=artifacts_out,
+    )
+
     return {
         "input": raw_sym,
         "yahoo_symbol": sym,
@@ -334,14 +474,54 @@ def _fetch_one_v8_stdlib(
     }
 
 
+def _record_raw_snapshot(
+    raw_dir: Optional[Path],
+    as_of: str,
+    source_name: str,
+    raw_bytes: bytes,
+    http_status: int,
+    url: str,
+    headers: Optional[Dict[str, str]],
+    fetched_utc: Optional[str],
+    artifacts_out: Optional[List[Dict[str, Any]]],
+) -> None:
+    if raw_dir is None:
+        return
+    snap_meta = data_guard.save_immutable_snapshot(
+        raw_dir=raw_dir,
+        as_of=as_of,
+        source_name=source_name,
+        raw_bytes=raw_bytes,
+        http_status=http_status,
+        url=url,
+        headers=headers,
+        fetched_utc=fetched_utc,
+    )
+    if artifacts_out is not None:
+        artifacts_out.append(snap_meta)
+
+
 def fetch_one(
     raw_sym: str,
     fx_rates: Dict[str, Optional[float]],
     sector_arg: str = "auto",
     seed: Optional[Dict[str, Any]] = None,
+    raw_dir: Optional[Path] = None,
+    expected_as_of: Optional[str] = None,
+    fetched_utc: Optional[str] = None,
+    artifacts_out: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     if yf is None:
-        return _fetch_one_v8_stdlib(raw_sym, fx_rates, sector_arg=sector_arg, seed=seed)
+        return _fetch_one_v8_stdlib(
+            raw_sym,
+            fx_rates,
+            sector_arg=sector_arg,
+            seed=seed,
+            raw_dir=raw_dir,
+            expected_as_of=expected_as_of,
+            fetched_utc=fetched_utc,
+            artifacts_out=artifacts_out,
+        )
 
     sym = normalize_symbol(raw_sym)
     tk = yf.Ticker(sym)
@@ -394,7 +574,7 @@ def fetch_one(
     op_margin_pct = safe_round(float(op_margin_raw) * 100.0, 2) if op_margin_raw is not None else None
     roe_pct = safe_round(float(roe_raw) * 100.0, 2) if roe_raw is not None else None
 
-    return {
+    quote_out = {
         "input": raw_sym,
         "yahoo_symbol": sym,
         "name": info.get("shortName") or info.get("longName"),
@@ -424,6 +604,18 @@ def fetch_one(
         "ret_1y_pct": ret_1y_pct,
         "beta": safe_round(info.get("beta"), 3),
     }
+    _record_raw_snapshot(
+        raw_dir=raw_dir,
+        as_of=last_date or expected_as_of or "unknown",
+        source_name=f"yfinance_{sym}",
+        raw_bytes=json.dumps(quote_out, ensure_ascii=False, sort_keys=True).encode("utf-8"),
+        http_status=200,
+        url=f"yfinance://{sym}",
+        headers={},
+        fetched_utc=fetched_utc,
+        artifacts_out=artifacts_out,
+    )
+    return quote_out
 
 
 def fetch_fx(pairs: List[str]) -> Dict[str, Optional[float]]:
@@ -471,6 +663,18 @@ def fetch_treasury_10y(symbol: str = "^TNX") -> Dict[str, Any]:
     return out
 
 
+def _parse_now_utc(raw: str) -> datetime:
+    if not raw or not raw.strip():
+        return datetime.now(timezone.utc)
+    s = raw.strip()
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    parsed = datetime.fromisoformat(s)
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="零帳號公開市場行情、10Y Rf 與同業分位快照抓取器")
     ap.add_argument("--symbols", required=True, help="逗號分隔代碼，如 00005 或 00005,02888,02388")
@@ -480,7 +684,15 @@ def main() -> None:
     ap.add_argument("--rf-symbol", default="^TNX", help="選填 10Y 無風險基準代碼（預設 ^TNX）")
     ap.add_argument("--seed-quotes", default="", help="選填：既有 market_quotes.json 路徑（無 yfinance 時供 stdlib v8 確定性重算倍數）")
     ap.add_argument("--output", default="", help="選填：輸出 JSON 檔案路徑")
+    ap.add_argument("--allow-degraded", action="store_true", help="允許在新鮮度或品質閘門失敗時繼續回傳退出碼 0（降級模式）")
+    ap.add_argument("--raw-dir", default="data/raw", help="不可變原始快照儲存目錄（預設 data/raw）")
+    ap.add_argument("--now-utc", default="", help="選填：ISO-8601 UTC 時間戳（供確定性測試覆寫當前時間）")
+    ap.add_argument("--min-duration-sec", type=float, default=0.0, help="選填：過早刷新檢查最短耗時門檻（秒，預設 0.0）")
     args = ap.parse_args()
+
+    start_mono = time.monotonic()
+    now_utc = _parse_now_utc(args.now_utc)
+    fetched_utc_str = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     seed_map: Dict[str, Dict[str, Any]] = {}
     if args.seed_quotes:
@@ -488,50 +700,115 @@ def main() -> None:
         if sp.exists():
             old_data = json.loads(sp.read_text(encoding="utf-8"))
             for q in old_data.get("quotes") or []:
+                if "input" in q and q["input"] is not None:
+                    validate_zero_padded_code(q["input"])
                 ys = q.get("yahoo_symbol")
                 if ys:
                     seed_map[ys] = q
 
-    syms = [s.strip() for s in args.symbols.split(",") if s.strip()]
-    peer_syms = [s.strip() for s in args.peers.split(",") if s.strip()]
+    raw_syms = [s.strip() for s in args.symbols.split(",") if s.strip()]
+    raw_peer_syms = [s.strip() for s in args.peers.split(",") if s.strip()]
+    syms = [validate_zero_padded_code(s) for s in raw_syms]
+    peer_syms = [validate_zero_padded_code(p) for p in raw_peer_syms]
+    if not syms:
+        print("[DATA_GATE_BLOCKED] --symbols 必須至少包含一個有效代碼", file=sys.stderr)
+        sys.exit(data_guard.EXIT_DATA_GATE_BLOCKED)
+
     fx_pairs = [p.strip() for p in args.fx.split(",") if p.strip()]
 
-    fx_rates = fetch_fx(fx_pairs)
-    rf_10y = fetch_treasury_10y(args.rf_symbol)
+    venue, cal_path = resolve_venue_and_calendar(syms[0])
+    expected_as_of, calendar_quality = data_guard.compute_expected_as_of(
+        now_utc, venue=venue, calendar_path=cal_path
+    )
 
+    raw_dir = Path(args.raw_dir)
+    lock_path = raw_dir / f".snapshot_{venue}_{expected_as_of}.lock"
+    input_artifacts: List[Dict[str, Any]] = []
+    quality_checks: List[Dict[str, Any]] = []
     results: List[Dict[str, Any]] = []
     errors: List[Dict[str, Any]] = []
+    peer_quotes: List[Dict[str, Any]] = []
     seen_norm = set()
 
-    for s in syms:
-        norm = normalize_symbol(s)
-        if norm in seen_norm:
-            continue
-        seen_norm.add(norm)
-        try:
-            results.append(fetch_one(s, fx_rates, sector_arg=args.sector, seed=seed_map.get(norm)))
-        except Exception as exc:
-            errors.append({"input": s, "error": str(exc)})
+    with data_guard.acquire_snapshot_lock(lock_path):
+        fx_rates = fetch_fx(fx_pairs)
+        rf_10y = (
+            fetch_treasury_10y(args.rf_symbol)
+            if (args.rf_symbol or "").strip()
+            else {"symbol": "", "as_of_date": None, "yield_pct": None}
+        )
 
-    peer_quotes: List[Dict[str, Any]] = []
-    target_quote = results[0] if results else None
-    target_is_bank = bool(target_quote.get("is_bank")) if target_quote else is_bank_sector(args.sector)
-    effective_peer_sector = "bank" if target_is_bank else args.sector
+        for s in syms:
+            norm = normalize_symbol(s)
+            if norm in seen_norm:
+                continue
+            seen_norm.add(norm)
+            try:
+                q = fetch_one(
+                    s,
+                    fx_rates,
+                    sector_arg=args.sector,
+                    seed=seed_map.get(norm),
+                    raw_dir=raw_dir,
+                    expected_as_of=expected_as_of,
+                    fetched_utc=fetched_utc_str,
+                    artifacts_out=input_artifacts,
+                )
+                results.append(q)
+                q_ok = q.get("close_price") is not None and q.get("as_of_date") is not None
+                quality_checks.append({
+                    "name": f"quote_required_fields:{norm}",
+                    "passed": q_ok,
+                    "as_of_date": q.get("as_of_date"),
+                    "close_price": q.get("close_price"),
+                })
+            except Exception as exc:
+                errors.append({"input": s, "error": str(exc)})
+                quality_checks.append({
+                    "name": f"quote_fetch_and_schema:{norm}",
+                    "passed": False,
+                    "detail": data_guard.redact_secrets(str(exc)),
+                })
 
-    for p in peer_syms:
-        norm = normalize_symbol(p)
-        if norm in seen_norm:
-            existing = next((q for q in results[1:] if q.get("yahoo_symbol") == norm), None)
-            if existing is not None:
-                peer_quotes.append(existing)
-            continue
-        seen_norm.add(norm)
-        try:
-            pq = fetch_one(p, fx_rates, sector_arg=effective_peer_sector, seed=seed_map.get(norm))
-            peer_quotes.append(pq)
-            results.append(pq)
-        except Exception as exc:
-            errors.append({"input": p, "error": str(exc)})
+        target_quote = results[0] if results else None
+        target_is_bank = bool(target_quote.get("is_bank")) if target_quote else is_bank_sector(args.sector)
+        effective_peer_sector = "bank" if target_is_bank else args.sector
+
+        for p in peer_syms:
+            norm = normalize_symbol(p)
+            if norm in seen_norm:
+                existing = next((q for q in results[1:] if q.get("yahoo_symbol") == norm), None)
+                if existing is not None:
+                    peer_quotes.append(existing)
+                continue
+            seen_norm.add(norm)
+            try:
+                pq = fetch_one(
+                    p,
+                    fx_rates,
+                    sector_arg=effective_peer_sector,
+                    seed=seed_map.get(norm),
+                    raw_dir=raw_dir,
+                    expected_as_of=expected_as_of,
+                    fetched_utc=fetched_utc_str,
+                    artifacts_out=input_artifacts,
+                )
+                peer_quotes.append(pq)
+                results.append(pq)
+                pq_ok = pq.get("close_price") is not None and pq.get("as_of_date") is not None
+                quality_checks.append({
+                    "name": f"quote_required_fields:{norm}",
+                    "passed": pq_ok,
+                    "as_of_date": pq.get("as_of_date"),
+                    "close_price": pq.get("close_price"),
+                })
+            except Exception as exc:
+                errors.append({"input": p, "error": str(exc)})
+                quality_checks.append({
+                    "name": f"quote_fetch_and_schema:{norm}",
+                    "passed": False,
+                    "detail": data_guard.redact_secrets(str(exc)),
+                })
 
     div_spread = None
     if target_quote is not None:
@@ -544,6 +821,49 @@ def main() -> None:
     if target_quote is not None and peer_quotes:
         peer_comparison = compute_peer_stats(target_quote, peer_quotes, is_bank=target_is_bank)
 
+    primary_dates = [
+        q.get("as_of_date")
+        for q in results
+        if q.get("as_of_date") and q.get("input") in syms
+    ]
+    actual_as_of = min(primary_dates) if primary_dates else None
+    total_requested = len(seen_norm)
+    covered = sum(
+        1 for q in results if q.get("close_price") is not None and q.get("as_of_date") is not None
+    )
+    required_field_coverage = (covered / total_requested) if total_requested > 0 else 0.0
+    quality_errors = sum(1 for c in quality_checks if not c.get("passed", False))
+    core_refresh_ok = len(results) > 0 and len(errors) == 0
+    duration_sec = round(time.monotonic() - start_mono, 4)
+
+    freshness = data_guard.evaluate_freshness(
+        actual_as_of=actual_as_of,
+        expected_as_of=expected_as_of,
+        core_refresh_ok=core_refresh_ok,
+        required_field_coverage=required_field_coverage,
+        min_coverage=0.95,
+        quality_errors=quality_errors,
+        duration_sec=duration_sec,
+        min_duration_sec=args.min_duration_sec,
+    )
+
+    out_dir = Path(args.output).parent if args.output else raw_dir
+    data_guard.write_manifest_and_quality(
+        out_dir=out_dir,
+        as_of=actual_as_of or expected_as_of,
+        input_artifacts=input_artifacts,
+        row_count=len(results),
+        symbol_count=len(results),
+        freshness=freshness,
+        quality_checks=quality_checks,
+        calendar_quality=calendar_quality,
+        extra={
+            "venue": venue,
+            "expected_as_of": expected_as_of,
+            "allow_degraded": bool(args.allow_degraded),
+        },
+    )
+
     src_label = (
         "Yahoo Finance (yfinance, public zero-auth)"
         if yf is not None
@@ -551,7 +871,11 @@ def main() -> None:
     )
     payload: Dict[str, Any] = {
         "source": src_label,
-        "fetched_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "fetched_at_utc": fetched_utc_str,
+        "venue": venue,
+        "expected_as_of": expected_as_of,
+        "calendar_quality": calendar_quality,
+        "freshness": freshness,
         "fx_rates": fx_rates,
         "benchmark_rf_10y": rf_10y,
         "dividend_yield_spread": div_spread,
@@ -567,6 +891,15 @@ def main() -> None:
         print(f"[OK] wrote {out_p} ({len(results)} quotes, {len(peer_quotes)} peers, {len(errors)} errors)")
     else:
         print(text)
+
+    if not freshness["passed"] and not args.allow_degraded:
+        print(
+            f"[DATA_GATE_BLOCKED] 新鮮度／品質閘門未通過 (status={freshness['status']}, "
+            f"actual={freshness['actual_as_of']}, expected={freshness['expected_as_of']}, "
+            f"reasons={freshness['reasons']})",
+            file=sys.stderr,
+        )
+        sys.exit(data_guard.EXIT_DATA_GATE_BLOCKED)
 
 
 if __name__ == "__main__":
