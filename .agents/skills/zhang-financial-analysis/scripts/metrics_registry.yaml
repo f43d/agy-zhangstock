@@ -1,0 +1,429 @@
+# Apache Ossie (v0.3.0.dev0) Certified Metric Registry for f43d/agy-zhangstock
+# CPU-only, pure-stdlib verifiable contract certifying Zhang forensic accounting identities,
+# Core Profit, Core Profit Cash Realization, Asset Restructuring, True IBD, Standalone Quarter, and TTM formulas.
+# Proprietary red/amber flag heuristics and 8-type cash-flow portrait classifications remain untouched in verify_financials.py.
+
+version: "0.3.0.dev0"
+name: "agy_zhangstock_certified_metrics"
+description: "Certified A-share & HKEX forensic financial formulas, accounting identities, Zhang core profit & asset restructuring, standalone quarter derivation, and rolling TTM contracts for agy-zhangstock."
+
+ai_context:
+  instructions: "Use only these certified definitions for accounting identities, unrestricted cash, true interest-bearing debt (incl. leases), operating vs investment asset restructuring, Zhang core profit, core profit cash realization, standalone quarter derivation (Q2/Q3/Q4), and rolling TTM synthesis. Never perform mental math or substitute 0 for missing disclosures."
+  synonyms:
+    - "張氏法證指標註冊表"
+    - "agy-zhangstock semantic layer"
+    - "A-share HKEX certified financial metrics"
+
+datasets:
+  - name: "zhang_balance_sheet"
+    source: "workspace.<CODE>.raw_extracted.balance_sheet"
+    description: "Consolidated balance sheet normalized to Yuan (unit_multiplier applied), scaled to 億元 (YI = 1e8) for reporting."
+    fields:
+      - name: "total_assets"
+        description: "Consolidated Total Assets in Yuan."
+      - name: "total_liabilities"
+        description: "Consolidated Total Liabilities in Yuan."
+      - name: "total_equity"
+        description: "Consolidated Total Equity in Yuan."
+      - name: "monetary_funds"
+        description: "Total Cash & Monetary Funds in Yuan."
+      - name: "restricted_cash"
+        description: "Restricted cash and pledged deposits in Yuan."
+      - name: "short_term_borrowings"
+        description: "Short-term bank borrowings in Yuan."
+      - name: "non_current_liab_due_1y"
+        description: "Non-current liabilities due within one year in Yuan."
+      - name: "long_term_borrowings"
+        description: "Long-term bank borrowings in Yuan."
+      - name: "bonds_payable"
+        description: "Bonds payable in Yuan."
+      - name: "lease_liabilities"
+        description: "Non-current lease liabilities in Yuan."
+      - name: "goodwill"
+        description: "Goodwill in Yuan."
+
+  - name: "zhang_income_statement"
+    source: "workspace.<CODE>.raw_extracted.income_statement"
+    description: "Consolidated cumulative (Q1/H1/Q3/FY) or derived (standalone quarter / TTM) income statement normalized to Yuan."
+    fields:
+      - name: "revenue"
+        description: "Operating revenue in Yuan."
+      - name: "operating_cost"
+        description: "Operating cost (COGS) in Yuan."
+      - name: "taxes_and_surcharges"
+        description: "Taxes and surcharges in Yuan."
+      - name: "selling_expenses"
+        description: "Selling and distribution expenses in Yuan."
+      - name: "admin_expenses"
+        description: "General and administrative expenses in Yuan."
+      - name: "rd_expenses"
+        description: "Research and development expenses in Yuan."
+      - name: "finance_expenses"
+        description: "Net finance expenses in Yuan."
+      - name: "interest_expenses"
+        description: "Gross interest expenses in Yuan."
+      - name: "other_income"
+        description: "Other operating income (e.g., recurring government grants) in Yuan."
+
+  - name: "zhang_cash_flow"
+    source: "workspace.<CODE>.raw_extracted.cash_flow"
+    description: "Consolidated cash flow statement normalized to Yuan."
+    fields:
+      - name: "ocf"
+        description: "Operating Cash Flow in Yuan."
+      - name: "icf"
+        description: "Investing Cash Flow in Yuan."
+      - name: "fcf"
+        description: "Financing Cash Flow in Yuan."
+      - name: "fx_effect_on_cash"
+        description: "Effect of foreign exchange rate changes on cash in Yuan."
+      - name: "beginning_cash_equivalents"
+        description: "Cash and cash equivalents at beginning of period in Yuan."
+      - name: "ending_cash_equivalents"
+        description: "Cash and cash equivalents at end of period in Yuan."
+      - name: "capex_cash_paid"
+        description: "Cash paid for acquisition of fixed, intangible, and other long-term assets in Yuan."
+
+metrics:
+  - name: "accounting_identity_bs_balance"
+    label: "Balance Sheet Accounting Identity (A = L + E)"
+    description: "Consolidated Total Assets must equal Total Liabilities plus Total Equity within unit-scaled rounding tolerance max(10000, unit_multiplier * 2)."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "ABS(zhang_balance_sheet.total_assets - (zhang_balance_sheet.total_liabilities + zhang_balance_sheet.total_equity)) <= GREATEST(10000.0, unit_multiplier * 2.0)"
+        - dialect: "PYTHON_STDLIB"
+          expression: "abs(ta - (tl + te)) <= max(10000.0, mult * 2.0)"
+    ai_context:
+      instructions: "Hard gate: any FAIL blocks report generation and triggers MinerU re-extraction."
+      synonyms:
+        - "資產負債表平衡"
+        - "BS identity"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yuan"
+          output_json_path: "periods_verified[].identity_checks"
+          tolerance: 10000.0
+          min_tolerance_yuan: 10000.0
+          unit_rounding_factor: 2.0
+          null_policy: "skip_only_if_component_missing"
+          proprietary_boundary: "certified_accounting_identity"
+
+  - name: "accounting_identity_cash_reconciliation"
+    label: "Cash & Restricted Cash Reconciliation Identity"
+    description: "Balance-sheet Monetary Funds minus Restricted Cash must equal Cash Flow Statement Ending Cash & Equivalents within tolerance."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "ABS((zhang_balance_sheet.monetary_funds - zhang_balance_sheet.restricted_cash) - zhang_cash_flow.ending_cash_equivalents) <= GREATEST(10000.0, unit_multiplier * 2.0)"
+        - dialect: "PYTHON_STDLIB"
+          expression: "abs((monetary_funds - restricted_cash) - ending_cash_equivalents) <= max(10000.0, mult * 2.0)"
+    ai_context:
+      instructions: "Catches hidden restricted/pledged cash discrepancies between the balance sheet and cash flow statement."
+      synonyms:
+        - "貨幣資金鉤稽"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yuan"
+          output_json_path: "periods_verified[].identity_checks"
+          tolerance: 10000.0
+          null_policy: "skip_only_if_component_missing"
+          proprietary_boundary: "certified_accounting_identity"
+
+  - name: "accounting_identity_cashflow_closure"
+    label: "Cash Flow Closure Identity (OCF + ICF + FCF + FX = ΔCash)"
+    description: "Sum of OCF, ICF, FCF, and FX effect on cash must equal Ending Cash minus Beginning Cash within tolerance."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "ABS((zhang_cash_flow.ocf + zhang_cash_flow.icf + zhang_cash_flow.fcf + COALESCE(zhang_cash_flow.fx_effect_on_cash, 0.0)) - (zhang_cash_flow.ending_cash_equivalents - zhang_cash_flow.beginning_cash_equivalents)) <= GREATEST(10000.0, unit_multiplier * 2.0)"
+        - dialect: "PYTHON_STDLIB"
+          expression: "abs((ocf + icf + fcf + (fx or 0.0)) - (cce_end - cce_beg)) <= max(10000.0, mult * 2.0)"
+    ai_context:
+      instructions: "Ensures OCR extraction did not drop or flip the sign on any cash flow section."
+      synonyms:
+        - "現金流閉環"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yuan"
+          output_json_path: "periods_verified[].identity_checks"
+          tolerance: 10000.0
+          null_policy: "skip_only_if_component_missing"
+          proprietary_boundary: "certified_accounting_identity"
+
+  - name: "unrestricted_cash"
+    label: "Unrestricted Cash (億元)"
+    description: "Monetary Funds minus Restricted Cash, reported in 億元 (1e8 Yuan)."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "(zhang_balance_sheet.monetary_funds - COALESCE(zhang_balance_sheet.restricted_cash, 0.0)) / 100000000.0"
+        - dialect: "PYTHON_STDLIB"
+          expression: "round((monetary_funds - restricted_cash) / 1e8, 4)"
+    ai_context:
+      instructions: "Always subtract restricted/pledged cash before evaluating short-term debt coverage."
+      synonyms:
+        - "非受限貨幣資金"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yi_yuan"
+          yi_divisor: 100000000.0
+          output_json_path: "periods_verified[].scale_yi.unrestricted_cash"
+          tolerance: 0.001
+          null_policy: "strict_null_if_missing_monetary_funds"
+          proprietary_boundary: "certified_public_formula"
+
+  - name: "true_st_ibd"
+    label: "True Short-Term Interest-Bearing Debt (億元)"
+    description: "Short-term borrowings plus interest-bearing portion of non-current liabilities due within one year: st_borrow + max(0, nc_due_1y - nc_due_1y_non_interest)."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "(COALESCE(zhang_balance_sheet.short_term_borrowings, 0.0) + GREATEST(0.0, COALESCE(zhang_balance_sheet.non_current_liab_due_1y, 0.0) - COALESCE(nc_liab_due_1y_non_interest, 0.0))) / 100000000.0"
+        - dialect: "PYTHON_STDLIB"
+          expression: "round((st_borrow + max(0.0, nc_due_1y - nc_due_1y_non_interest)) / 1e8, 4)"
+    ai_context:
+      instructions: "Strips verified non-interest-bearing items (e.g. non-interest accruals) from non-current liabilities due within 1 year using footnotes."
+      synonyms:
+        - "真實短期有息負債"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yi_yuan"
+          output_json_path: "periods_verified[].scale_yi.true_st_ibd"
+          tolerance: 0.001
+          null_policy: "zero_default_for_unreported_debt_lines"
+          proprietary_boundary: "certified_adjustment_contract"
+
+  - name: "true_ibd_incl_lease"
+    label: "True Total Interest-Bearing Debt Incl. Leases (億元)"
+    description: "True short-term IBD plus long-term borrowings, bonds payable, and lease liabilities, reported in 億元."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "(true_st_ibd_yuan + COALESCE(zhang_balance_sheet.long_term_borrowings, 0.0) + COALESCE(zhang_balance_sheet.bonds_payable, 0.0) + COALESCE(zhang_balance_sheet.lease_liabilities, 0.0)) / 100000000.0"
+        - dialect: "PYTHON_STDLIB"
+          expression: "round((st_ibd + lt_borrow + bonds + lease_lt) / 1e8, 4)"
+    ai_context:
+      instructions: "Includes IFRS 16 / CAS 21 lease liabilities as interest-bearing obligations."
+      synonyms:
+        - "真實有息負債（含租賃）"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yi_yuan"
+          output_json_path: "periods_verified[].scale_yi.true_ibd_incl_lease"
+          tolerance: 0.001
+          null_policy: "zero_default_for_unreported_debt_lines"
+          proprietary_boundary: "certified_adjustment_contract"
+
+  - name: "unrestricted_cash_to_st_debt_x"
+    label: "Unrestricted Cash to Short-Term Debt Coverage (x)"
+    description: "Unrestricted cash divided by true short-term interest-bearing debt."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "unrestricted_cash / NULLIF(true_st_ibd, 0)"
+        - dialect: "PYTHON_STDLIB"
+          expression: "round(unrestricted_cash / st_ibd, 2)"
+    ai_context:
+      instructions: "Measures immediate liquidity safety margin using unrestricted cash only."
+      synonyms:
+        - "非受限現金短債比"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "x"
+          output_json_path: "periods_verified[].ratios.unrestricted_cash_to_st_debt_x"
+          tolerance: 0.02
+          null_policy: "strict_null_when_st_debt_zero_or_missing"
+          proprietary_boundary: "certified_public_formula"
+
+  - name: "operating_assets_broad"
+    label: "Broad Operating Assets (Zhang Asset Restructuring, 億元)"
+    description: "Total Assets minus Investment Assets (7 financial/equity investment line items) minus Goodwill, in 億元."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "(zhang_balance_sheet.total_assets - investment_assets - COALESCE(zhang_balance_sheet.goodwill, 0.0)) / 100000000.0"
+        - dialect: "PYTHON_STDLIB"
+          expression: "round((total_assets - investment_assets - goodwill) / 1e8, 4)"
+    ai_context:
+      instructions: "Core Zhang balance-sheet restructuring identity: Operating Assets + Investment Assets + Goodwill = Total Assets."
+      synonyms:
+        - "廣義經營性資產"
+        - "資產重構"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yi_yuan"
+          output_json_path: "periods_verified[].scale_yi.operating_assets_broad"
+          tolerance: 0.001
+          null_policy: "strict_null_if_missing_total_assets"
+          proprietary_boundary: "certified_zhang_identity"
+
+  - name: "core_profit_full_fin"
+    label: "Zhang Core Profit (Full Finance Expense, 億元)"
+    description: "Revenue - COGS - Taxes & Surcharges - Selling - Admin - R&D - Finance Expenses, in 億元."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "(zhang_income_statement.revenue - zhang_income_statement.operating_cost - COALESCE(zhang_income_statement.taxes_and_surcharges, 0.0) - COALESCE(zhang_income_statement.selling_expenses, 0.0) - COALESCE(zhang_income_statement.admin_expenses, 0.0) - COALESCE(zhang_income_statement.rd_expenses, 0.0) - COALESCE(zhang_income_statement.finance_expenses, 0.0)) / 100000000.0"
+        - dialect: "PYTHON_STDLIB"
+          expression: "round((rev - cogs - tax_sur - sell - admin - rd - fin) / 1e8, 4)"
+    ai_context:
+      instructions: "Excludes investment income, fair-value gains, and asset disposal gains to isolate core business earnings."
+      synonyms:
+        - "核心利潤（全額財務費用口徑）"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yi_yuan"
+          output_json_path: "periods_verified[].scale_yi.core_profit_full_fin"
+          tolerance: 0.001
+          null_policy: "strict_null_if_missing_rev_or_cogs"
+          proprietary_boundary: "certified_zhang_formula"
+
+  - name: "core_profit_int_only"
+    label: "Zhang Core Profit (Gross Interest Expense Only, 億元)"
+    description: "Revenue - COGS - Taxes & Surcharges - Selling - Admin - R&D - Interest Expenses (excluding interest income & FX swings), in 億元."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "(zhang_income_statement.revenue - zhang_income_statement.operating_cost - COALESCE(zhang_income_statement.taxes_and_surcharges, 0.0) - COALESCE(zhang_income_statement.selling_expenses, 0.0) - COALESCE(zhang_income_statement.admin_expenses, 0.0) - COALESCE(zhang_income_statement.rd_expenses, 0.0) - zhang_income_statement.interest_expenses) / 100000000.0"
+        - dialect: "PYTHON_STDLIB"
+          expression: "round((rev - cogs - tax_sur - sell - admin - rd - int_exp) / 1e8, 4)"
+    ai_context:
+      instructions: "Prevents cash-rich companies' interest income from artificially inflating core operating profitability."
+      synonyms:
+        - "核心利潤（僅扣利息費用口徑）"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yi_yuan"
+          output_json_path: "periods_verified[].scale_yi.core_profit_int_only"
+          tolerance: 0.001
+          null_policy: "strict_null_if_missing_interest_expenses"
+          proprietary_boundary: "certified_zhang_formula"
+
+  - name: "core_profit_cash_realization_x"
+    label: "Core Profit Cash Realization Ratio (核心利潤獲現率, x)"
+    description: "Operating Cash Flow divided by (Core Profit Full Finance + Other Income); strictly null if denominator <= 0."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "CASE WHEN (core_profit_full_fin_yuan + COALESCE(zhang_income_statement.other_income, 0.0)) > 0 THEN zhang_cash_flow.ocf / (core_profit_full_fin_yuan + COALESCE(zhang_income_statement.other_income, 0.0)) ELSE NULL END"
+        - dialect: "PYTHON_STDLIB"
+          expression: "round(ocf / (core_profit_full_fin + other_inc), 2) if ((core_profit_full_fin + other_inc) > 0) else None"
+    ai_context:
+      instructions: "Loss-safety guardrail: never divide negative OCF by negative core profit to produce a misleading positive cash-conversion ratio."
+      synonyms:
+        - "核心利潤獲現率"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "x"
+          output_json_path: "periods_verified[].ratios.core_profit_cash_realization_x"
+          tolerance: 0.02
+          null_policy: "strict_null_when_denominator_nonpositive"
+          proprietary_boundary: "certified_zhang_formula"
+
+  - name: "free_cash_flow"
+    label: "Free Cash Flow (OCF - CapEx, 億元)"
+    description: "Operating Cash Flow minus Cash Paid for Capital Expenditures, reported in 億元."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "(zhang_cash_flow.ocf - zhang_cash_flow.capex_cash_paid) / 100000000.0"
+        - dialect: "PYTHON_STDLIB"
+          expression: "round((ocf - capex_cash_paid) / 1e8, 4)"
+    ai_context:
+      instructions: "Uses cash-flow-statement capex_cash_paid (購建固定資產、無形資產和其他長期資產支付的現金)."
+      synonyms:
+        - "自由現金流"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yi_yuan"
+          output_json_path: "periods_verified[].scale_yi.free_cash_flow"
+          tolerance: 0.001
+          null_policy: "strict_null_if_missing_ocf_or_capex"
+          proprietary_boundary: "certified_public_formula"
+
+  - name: "standalone_quarter_flow_contract"
+    label: "Standalone Quarter Flow Derivation Contract (Q2/Q3/Q4)"
+    description: "Deterministic cumulative-to-standalone quarter flow subtraction: Q2 = H1 - Q1, Q3 = Q3cum - H1, Q4 = FY - Q3cum."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "curr_cumulative_flow - prev_cumulative_flow"
+        - dialect: "PYTHON_STDLIB"
+          expression: "Q2 = H1 - Q1; Q3 = Q3cum - H1; Q4 = FY - Q3cum"
+    ai_context:
+      instructions: "Applies strictly to income-statement and cash-flow flow items; balance-sheet stocks remain end-of-quarter point-in-time values."
+      synonyms:
+        - "單季倒推契約"
+        - "standalone quarter subtraction"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yi_yuan"
+          output_json_path: "standalone_quarters_verified[].scale_yi.revenue"
+          tolerance: 0.001
+          null_policy: "derive_only_when_both_cumulative_periods_exist"
+          proprietary_boundary: "certified_period_contract"
+
+  - name: "rolling_ttm_flow_contract"
+    label: "Rolling TTM Flow Synthesis Contract"
+    description: "Deterministic trailing-twelve-month flow synthesis: TTM(Y, p) = (Y-1)FY - (Y-1)p + Yp for p in {Q1, H1, Q3}."
+    expression:
+      dialects:
+        - dialect: "ANSI_SQL"
+          expression: "prev_fy_flow - prev_same_period_flow + curr_period_flow"
+        - dialect: "PYTHON_STDLIB"
+          expression: "ttm_flow = prev_fy - prev_same + curr"
+    ai_context:
+      instructions: "Synthesizes rolling 12-month flows paired with the latest balance sheet without mixing fiscal-year boundaries."
+      synonyms:
+        - "TTM 滾動合成契約"
+        - "rolling TTM formula"
+    custom_extensions:
+      - vendor_name: "AGY_CERTIFIED"
+        data:
+          tier: "certified"
+          owner: "agy-zhangstock"
+          unit: "yi_yuan"
+          output_json_path: "ttm_verified[].scale_yi.revenue"
+          tolerance: 0.001
+          null_policy: "derive_only_when_prev_fy_and_prev_same_exist"
+          proprietary_boundary: "certified_period_contract"
